@@ -79,6 +79,48 @@
       "file": "series/los_trotamusicos.csv"
     },
     {
+      "slug": "que_grande_es_el_cine_2003_2005",
+      "title": "¡Qué grande es el cine! (2003–2005)",
+      "tvdbId": 344943,
+      "episodes": 86,
+      "file": "series/que_grande_es_el_cine_2003_2005.csv"
+    },
+    {
+      "slug": "que_grande_es_el_cine_1996_1998",
+      "title": "¡Qué grande es el cine! (1996–1998)",
+      "tvdbId": 344943,
+      "episodes": 93,
+      "file": "series/que_grande_es_el_cine_1996_1998.csv"
+    },
+    {
+      "slug": "que_grande_es_el_cine_1999_2000",
+      "title": "¡Qué grande es el cine! (1999–2000)",
+      "tvdbId": 344943,
+      "episodes": 99,
+      "file": "series/que_grande_es_el_cine_1999_2000.csv"
+    },
+    {
+      "slug": "que_grande_es_el_cine_2001_2002",
+      "title": "¡Qué grande es el cine! (2001–2002)",
+      "tvdbId": 344943,
+      "episodes": 99,
+      "file": "series/que_grande_es_el_cine_2001_2002.csv"
+    },
+    {
+      "slug": "rebelde_s03",
+      "title": "Rebelde — Temporada 3",
+      "tvdbId": 80401,
+      "episodes": 105,
+      "file": "series/rebelde_s03.csv"
+    },
+    {
+      "slug": "rebelde_s02",
+      "title": "Rebelde — Temporada 2",
+      "tvdbId": 80401,
+      "episodes": 120,
+      "file": "series/rebelde_s02.csv"
+    },
+    {
       "slug": "phineas_y_ferb",
       "title": "Phineas y Ferb (Streaming Order)",
       "tvdbId": 81848,
