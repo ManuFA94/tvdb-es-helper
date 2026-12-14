@@ -79,6 +79,20 @@
       "file": "series/los_trotamusicos.csv"
     },
     {
+      "slug": "diario_de_un_nomada_s01_s06",
+      "title": "Diario de un nómada (S01–S06)",
+      "tvdbId": 428922,
+      "episodes": 70,
+      "file": "series/diario_de_un_nomada_s01_s06.csv"
+    },
+    {
+      "slug": "diario_de_un_nomada_s07_s11",
+      "title": "Diario de un nómada (S07–S11)",
+      "tvdbId": 428922,
+      "episodes": 76,
+      "file": "series/diario_de_un_nomada_s07_s11.csv"
+    },
+    {
       "slug": "que_grande_es_el_cine_2003_2005",
       "title": "¡Qué grande es el cine! (2003–2005)",
       "tvdbId": 344943,
