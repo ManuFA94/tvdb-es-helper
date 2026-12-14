@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TheTVDB - Asistente de traducciones ES (GitHub + CSV)
 // @namespace    https://github.com/ManuFA94/tvdb-es-helper
-// @version      2.2.0
+// @version      2.3.0
 // @description  Panel reutilizable para TheTVDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español y salta al siguiente episodio. Nunca envía el formulario automáticamente.
 // @updateURL    https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
@@ -23,6 +23,7 @@
   const K_REPO = 'tvdb_es_helper_repo_raw_v2';
   const K_CATALOG = 'tvdb_es_helper_catalog_v2';
   const K_ACTIVE_SERIES = 'tvdb_es_helper_active_series_v2';
+  const K_ACTIVE_LANG = 'tvdb_es_helper_active_lang_v2';
 
   // ── Persistencia ──────────────────────────────────────────────────────────
   function loadJSON(key, fallback) {
@@ -46,13 +47,19 @@
   const setRepoRaw = (u) => localStorage.setItem(K_REPO, u.trim().replace(/\/+$/, ''));
   const getActiveSeries = () => localStorage.getItem(K_ACTIVE_SERIES) || '';
   const setActiveSeries = (s) => localStorage.setItem(K_ACTIVE_SERIES, s || '');
+  const getActiveLang = () => localStorage.getItem(K_ACTIVE_LANG) || 'spa';
+  const setActiveLang = (l) => localStorage.setItem(K_ACTIVE_LANG, (l || 'spa').toLowerCase());
   const isAutoFill = () => localStorage.getItem(K_AUTO) !== '0';
   const setAutoFill = (v) => localStorage.setItem(K_AUTO, v ? '1' : '0');
   const isMinimized = () => localStorage.getItem(K_MIN) === '1';
   const setMinimized = (v) => localStorage.setItem(K_MIN, v ? '1' : '0');
-  const getTpl = () => localStorage.getItem(K_TPL) || '';
-  const saveTpl = (t) => {
-    if (t && t.includes('{id}')) localStorage.setItem(K_TPL, t);
+  const getTpl = (lang) => {
+    const l = (lang || getActiveLang() || 'spa').toLowerCase();
+    return localStorage.getItem(`${K_TPL}_${l}`) || (l === 'spa' ? localStorage.getItem(K_TPL) || '' : '');
+  };
+  const saveTpl = (t, lang) => {
+    const l = (lang || getActiveLang() || 'spa').toLowerCase();
+    if (t && t.includes('{id}')) localStorage.setItem(`${K_TPL}_${l}`, t);
   };
 
   // ── Parser CSV / JSON ─────────────────────────────────────────────────────
@@ -99,8 +106,8 @@
     const iId = idx(['tvdb_id', 'tvdbid', 'id', 'episode_id']);
     const iCode = idx(['season_episode', 'code', 'ep', 'episodio']);
     const iSeries = idx(['serie', 'series', 'show']);
-    const iTitle = idx(['titulo_es', 'title_es', 'titulo', 'title', 'name']);
-    const iOv = idx(['sinopsis_es', 'overview_es', 'sinopsis', 'overview']);
+    const iTitle = idx(['titulo_es', 'titulo_en', 'title_es', 'title_en', 'titulo', 'title', 'name']);
+    const iOv = idx(['sinopsis_es', 'sinopsis_en', 'overview_es', 'overview_en', 'sinopsis', 'overview']);
 
     if (iId === -1) throw new Error('Falta columna tvdb_id en el CSV');
 
@@ -179,14 +186,15 @@
     el.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
-  function findTranslationFields() {
-    const spaContainers = [
-      document.querySelector('[data-language="spa"]'),
-      document.querySelector('#spa, #translation-spa, .translation-spa'),
-      document.querySelector('form[action*="spa"]'),
+  function findTranslationFields(lang) {
+    const l = (lang || getActiveLang() || 'spa').toLowerCase();
+    const langContainers = [
+      document.querySelector(`[data-language="${l}"]`),
+      document.querySelector(`#${l}, #translation-${l}, .translation-${l}`),
+      document.querySelector(`form[action*="${l}"]`),
     ].filter(Boolean);
 
-    const scopes = [...spaContainers, document];
+    const scopes = [...langContainers, document];
     let titleEl = null;
     let overviewEl = null;
 
@@ -194,7 +202,7 @@
       if (!overviewEl) {
         overviewEl = [
           ...scope.querySelectorAll(
-            'textarea[name*="overview"][name*="spa"], textarea[id*="spa"][id*="overview"], ' +
+            `textarea[name*="overview"][name*="${l}"], textarea[id*="${l}"][id*="overview"], ` +
             'textarea[name="overview"], textarea[name="translation[overview]"], textarea[id="overview"], textarea'
           ),
         ].find((el) => !el.disabled && isVisible(el));
@@ -208,7 +216,7 @@
     for (const scope of titleScopes) {
       titleEl = [
         ...scope.querySelectorAll(
-          'input[name*="name"][name*="spa"], input[id*="spa"][id*="name"], ' +
+          `input[name*="name"][name*="${l}"], input[id*="${l}"][id*="name"], ` +
           'input[name="name"], input[name="translation[name]"], input[name*="name"], input[name*="title"], input[id*="name"], input[id*="title"]'
         ),
       ].find(
@@ -240,13 +248,15 @@
     return { titleEl, overviewEl, langSelect };
   }
 
-  function findTranslationLink(epId) {
+  function findTranslationLink(epId, lang) {
+    const l = (lang || getActiveLang() || 'spa').toLowerCase();
+    const langRe = new RegExp(l, 'i');
     const links = [...document.querySelectorAll('a[href]')];
-    const directSpa = links.find((a) => {
+    const directLang = links.find((a) => {
       const h = a.getAttribute('href') || '';
-      return h.includes(epId) && /translat/i.test(h) && /spa/i.test(h);
+      return h.includes(epId) && /translat/i.test(h) && langRe.test(h);
     });
-    if (directSpa) return directSpa.href;
+    if (directLang) return directLang.href;
 
     const anyTrans = links.find((a) => {
       const h = a.getAttribute('href') || '';
@@ -256,17 +266,19 @@
   }
 
   function fillForm(entry) {
-    const { titleEl, overviewEl, langSelect } = findTranslationFields();
+    const lang = getActiveLang();
+    const { titleEl, overviewEl, langSelect } = findTranslationFields(lang);
     const notes = [];
 
     if (langSelect) {
+      const labelRe = lang === 'eng' ? /english|ingl[eé]s/i : /español|spanish/i;
       const opt = [...langSelect.options].find(
-        (o) => o.value.toLowerCase() === 'spa' || /español|spanish/i.test(o.text)
+        (o) => o.value.toLowerCase() === lang || labelRe.test(o.text)
       );
       if (opt && langSelect.value !== opt.value) {
         langSelect.value = opt.value;
         langSelect.dispatchEvent(new Event('change', { bubbles: true }));
-        notes.push('idioma=spa');
+        notes.push(`idioma=${lang}`);
       }
     }
 
@@ -305,21 +317,28 @@
     }
   }
 
+  function doneKey(id, lang) {
+    const l = (lang || getActiveLang() || 'spa').toLowerCase();
+    return l === 'spa' ? String(id) : `${l}:${id}`;
+  }
+
   function nextPending(queue, done, afterId) {
+    const lang = getActiveLang();
     const startIdx = afterId ? queue.findIndex((x) => x.id === afterId) : -1;
     for (let i = startIdx + 1; i < queue.length; i++) {
-      if (!done.has(queue[i].id)) return queue[i];
+      if (!done.has(doneKey(queue[i].id, lang))) return queue[i];
     }
     for (let i = 0; i <= startIdx; i++) {
-      if (!done.has(queue[i].id)) return queue[i];
+      if (!done.has(doneKey(queue[i].id, lang))) return queue[i];
     }
     return null;
   }
 
   function buildNextUrl(nextId, epId) {
-    const tpl = getTpl();
+    const lang = getActiveLang();
+    const tpl = getTpl(lang);
     if (tpl) return tpl.replace('{id}', nextId);
-    if (epId && /translat|edit/i.test(location.href)) {
+    if (epId && /translat|edit/i.test(location.href) && new RegExp(lang, 'i').test(location.href)) {
       return location.href.replace(new RegExp(`/${epId}(?=[/?#]|$)`), `/${nextId}`);
     }
     return `https://thetvdb.com/episodes/${nextId}`;
@@ -336,9 +355,9 @@
 
     const initialFields = entry ? findTranslationFields() : { titleEl: null, overviewEl: null };
     const onFormPage = !!(initialFields.titleEl || initialFields.overviewEl);
-    if (entry && onFormPage && /translat|edit/i.test(location.href)) {
+    if (entry && onFormPage && /translat|edit/i.test(location.href) && new RegExp(getActiveLang(), 'i').test(location.href)) {
       const tpl = location.href.replace(new RegExp(`/${epId}(?=[/?#]|$)`), '/{id}');
-      saveTpl(tpl);
+      saveTpl(tpl, getActiveLang());
     }
 
     if (entry && !onFormPage && sessionStorage.getItem('tvdb_es_auto_open') === epId) {
@@ -396,7 +415,8 @@
     }
 
     function doneInQueueCount() {
-      return queue.filter((x) => done.has(x.id)).length;
+      const lang = getActiveLang();
+      return queue.filter((x) => done.has(doneKey(x.id, lang))).length;
     }
 
     function render(statusMsg, statusColor) {
@@ -497,8 +517,9 @@
             queue = await fetchSeriesCSV(meta);
             saveQueue(queue);
             setActiveSeries(meta.title);
+            setActiveLang(meta.lang || 'spa');
             mode = 'main';
-            render(`Cargados ${queue.length} episodios de ${meta.title}.`, '#3fb950');
+            render(`Cargados ${queue.length} episodios de ${meta.title} (${(meta.lang || 'spa').toUpperCase()}).`, '#3fb950');
           } catch (err) {
             render(`Error: ${err.message}`, '#f85149');
           }
@@ -591,8 +612,10 @@
       }
 
       // ── Vista Principal (episodio en la cola) ─────────────────────────────
-      const isDone = done.has(epId);
-      const transLink = !onFormPage ? findTranslationLink(epId) : null;
+      const activeLang = getActiveLang();
+      const epDoneKey = doneKey(epId, activeLang);
+      const isDone = done.has(epDoneKey);
+      const transLink = !onFormPage ? findTranslationLink(epId, activeLang) : null;
 
       box.innerHTML = `
         ${header}
@@ -601,14 +624,14 @@
           <div style="color:#c9d1d9;max-height:95px;overflow:auto;font-size:12px" id="th-ov"></div>
         </div>
         <div id="th-status" style="font-size:11px;color:${statusColor || '#8b949e'};margin-bottom:8px;min-height:14px">
-          ${statusMsg || (onFormPage ? 'Formulario detectado.' : 'Abre la traducción Español (spa) o pulsa el botón.')}
+          ${statusMsg || (onFormPage ? `Formulario detectado (${activeLang.toUpperCase()}).` : `Abre la traducción (${activeLang.toUpperCase()}) o pulsa el botón.`)}
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
           ${
             onFormPage
               ? `<button id="th-fill" style="${primaryStyle}">Rellenar</button>`
               : transLink
-                ? `<a href="${transLink}" style="${primaryStyle};text-decoration:none">Abrir traducción ES</a>`
+                ? `<a href="${transLink}" style="${primaryStyle};text-decoration:none">Abrir traducción ${activeLang.toUpperCase()}</a>`
                 : `<button id="th-fill" style="${primaryStyle}">Rellenar</button>`
           }
           <button id="th-copy-t" style="${btnStyle}">Copiar título</button>
@@ -644,8 +667,8 @@
       const btnO = box.querySelector('#th-copy-o');
       btnO.addEventListener('click', () => copyText(entry.overview, btnO));
       box.querySelector('#th-toggle-done').addEventListener('click', () => {
-        if (done.has(epId)) done.delete(epId);
-        else done.add(epId);
+        if (done.has(epDoneKey)) done.delete(epDoneKey);
+        else done.add(epDoneKey);
         saveDone(done);
         render();
       });
@@ -658,7 +681,7 @@
         if (form.dataset.thHooked) return;
         form.dataset.thHooked = '1';
         form.addEventListener('submit', () => {
-          done.add(epId);
+          done.add(doneKey(epId, getActiveLang()));
           saveDone(done);
         });
       });

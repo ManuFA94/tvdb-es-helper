@@ -1,6 +1,23 @@
 {
   "updated": "2026-12-14",
-  "series": [],
+  "series": [
+    {
+      "slug": "la_peste_2024_es",
+      "title": "La Peste (2024) [ES]",
+      "tvdbId": 446134,
+      "lang": "spa",
+      "episodes": 4,
+      "file": "series/la_peste_2024_es.csv"
+    },
+    {
+      "slug": "la_peste_2024_en",
+      "title": "The Plague (2024) [EN]",
+      "tvdbId": 446134,
+      "lang": "eng",
+      "episodes": 4,
+      "file": "series/la_peste_2024_en.csv"
+    }
+  ],
   "archived": [
     {
       "slug": "el_asesino_de_tiktok",
