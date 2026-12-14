@@ -1,6 +1,420 @@
 {
   "updated": "2026-12-14",
-  "series": [],
+  "series": [
+    {
+      "slug": "bluey",
+      "title": "Bluey",
+      "tvdbId": 353546,
+      "episodes": 1,
+      "file": "series/bluey.csv"
+    },
+    {
+      "slug": "homeland",
+      "title": "Homeland",
+      "tvdbId": 247897,
+      "episodes": 1,
+      "file": "series/homeland.csv"
+    },
+    {
+      "slug": "la_habitacion_del_crimen_misterios_del_verdadero_sherlock_holmes",
+      "title": "La habitación del crimen: Misterios del verdadero Sherlock Holmes",
+      "tvdbId": 80464,
+      "episodes": 1,
+      "file": "series/la_habitacion_del_crimen_misterios_del_verdadero_sherlock_holmes.csv"
+    },
+    {
+      "slug": "mienteme",
+      "title": "Miénteme",
+      "tvdbId": 83602,
+      "episodes": 1,
+      "file": "series/mienteme.csv"
+    },
+    {
+      "slug": "rick_y_morty",
+      "title": "Rick y Morty",
+      "tvdbId": 275274,
+      "episodes": 1,
+      "file": "series/rick_y_morty.csv"
+    },
+    {
+      "slug": "yo_claudio",
+      "title": "Yo, Claudio",
+      "tvdbId": 71046,
+      "episodes": 1,
+      "file": "series/yo_claudio.csv"
+    },
+    {
+      "slug": "como_conoci_a_vuestra_madre",
+      "title": "Cómo conocí a vuestra madre",
+      "tvdbId": 75760,
+      "episodes": 2,
+      "file": "series/como_conoci_a_vuestra_madre.csv"
+    },
+    {
+      "slug": "el_gabinete_de_curiosidades_de_guillermo_del_toro",
+      "title": "El gabinete de curiosidades de Guillermo del Toro",
+      "tvdbId": 409559,
+      "episodes": 2,
+      "file": "series/el_gabinete_de_curiosidades_de_guillermo_del_toro.csv"
+    },
+    {
+      "slug": "el_senor_de_los_anillos_los_anillos_de_poder",
+      "title": "El Señor de los Anillos: Los Anillos de Poder",
+      "tvdbId": 367506,
+      "episodes": 2,
+      "file": "series/el_senor_de_los_anillos_los_anillos_de_poder.csv"
+    },
+    {
+      "slug": "enjambre",
+      "title": "Enjambre",
+      "tvdbId": 430547,
+      "episodes": 2,
+      "file": "series/enjambre.csv"
+    },
+    {
+      "slug": "halt_and_catch_fire",
+      "title": "Halt and Catch Fire",
+      "tvdbId": 271910,
+      "episodes": 2,
+      "file": "series/halt_and_catch_fire.csv"
+    },
+    {
+      "slug": "los_ensayos",
+      "title": "Los ensayos",
+      "tvdbId": 405593,
+      "episodes": 2,
+      "file": "series/los_ensayos.csv"
+    },
+    {
+      "slug": "task",
+      "title": "Task",
+      "tvdbId": 451873,
+      "episodes": 2,
+      "file": "series/task.csv"
+    },
+    {
+      "slug": "taylor_swift_vs_scooter_braun_bad_blood",
+      "title": "Taylor Swift vs Scooter Braun: Bad Blood",
+      "tvdbId": 451309,
+      "episodes": 2,
+      "file": "series/taylor_swift_vs_scooter_braun_bad_blood.csv"
+    },
+    {
+      "slug": "brothers",
+      "title": "Brothers",
+      "tvdbId": 448114,
+      "episodes": 3,
+      "file": "series/brothers.csv"
+    },
+    {
+      "slug": "crashing_2017",
+      "title": "Crashing (2017)",
+      "tvdbId": 319153,
+      "episodes": 3,
+      "file": "series/crashing_2017.csv"
+    },
+    {
+      "slug": "inspector_morse",
+      "title": "Inspector Morse",
+      "tvdbId": 76582,
+      "episodes": 3,
+      "file": "series/inspector_morse.csv"
+    },
+    {
+      "slug": "invencible",
+      "title": "Invencible",
+      "tvdbId": 368207,
+      "episodes": 3,
+      "file": "series/invencible.csv"
+    },
+    {
+      "slug": "margo_tiene_problemas_de_dinero",
+      "title": "Margo tiene problemas de dinero",
+      "tvdbId": 445651,
+      "episodes": 3,
+      "file": "series/margo_tiene_problemas_de_dinero.csv"
+    },
+    {
+      "slug": "michael_jackson_el_veredicto",
+      "title": "Michael Jackson: El Veredicto",
+      "tvdbId": 478240,
+      "episodes": 3,
+      "file": "series/michael_jackson_el_veredicto.csv"
+    },
+    {
+      "slug": "mourinho",
+      "title": "MOURINHO",
+      "tvdbId": 447580,
+      "episodes": 3,
+      "file": "series/mourinho.csv"
+    },
+    {
+      "slug": "pompeya_antes_del_desastre_con_tom_hiddleston",
+      "title": "Pompeya antes del desastre, con Tom Hiddleston",
+      "tvdbId": 456869,
+      "episodes": 3,
+      "file": "series/pompeya_antes_del_desastre_con_tom_hiddleston.csv"
+    },
+    {
+      "slug": "ronaldinho",
+      "title": "Ronaldinho",
+      "tvdbId": 475363,
+      "episodes": 3,
+      "file": "series/ronaldinho.csv"
+    },
+    {
+      "slug": "the_idaho_murders_college_nightmare",
+      "title": "The Idaho Murders: College Nightmare",
+      "tvdbId": 480250,
+      "episodes": 3,
+      "file": "series/the_idaho_murders_college_nightmare.csv"
+    },
+    {
+      "slug": "yaga",
+      "title": "Yaga",
+      "tvdbId": 464467,
+      "episodes": 3,
+      "file": "series/yaga.csv"
+    },
+    {
+      "slug": "marines",
+      "title": "MARINES",
+      "tvdbId": 469353,
+      "episodes": 4,
+      "file": "series/marines.csv"
+    },
+    {
+      "slug": "marshals_una_historia_de_yellowstone",
+      "title": "Marshals: Una historia de Yellowstone",
+      "tvdbId": 463433,
+      "episodes": 4,
+      "file": "series/marshals_una_historia_de_yellowstone.csv"
+    },
+    {
+      "slug": "percy_jackson_y_los_dioses_del_olimpo",
+      "title": "Percy Jackson y los Dioses del Olimpo",
+      "tvdbId": 415151,
+      "episodes": 4,
+      "file": "series/percy_jackson_y_los_dioses_del_olimpo.csv"
+    },
+    {
+      "slug": "cupertino",
+      "title": "Cupertino",
+      "tvdbId": 463435,
+      "episodes": 5,
+      "file": "series/cupertino.csv"
+    },
+    {
+      "slug": "el_instituto",
+      "title": "El instituto",
+      "tvdbId": 451177,
+      "episodes": 5,
+      "file": "series/el_instituto.csv"
+    },
+    {
+      "slug": "fargo",
+      "title": "Fargo",
+      "tvdbId": 269613,
+      "episodes": 5,
+      "file": "series/fargo.csv"
+    },
+    {
+      "slug": "farsante",
+      "title": "Farsante",
+      "tvdbId": 455844,
+      "episodes": 5,
+      "file": "series/farsante.csv"
+    },
+    {
+      "slug": "lockerbie_en_busqueda_de_la_verdad",
+      "title": "Lockerbie: En búsqueda de la verdad",
+      "tvdbId": 455496,
+      "episodes": 5,
+      "file": "series/lockerbie_en_busqueda_de_la_verdad.csv"
+    },
+    {
+      "slug": "the_audacity",
+      "title": "The Audacity",
+      "tvdbId": 459000,
+      "episodes": 5,
+      "file": "series/the_audacity.csv"
+    },
+    {
+      "slug": "blue_lights",
+      "title": "Blue Lights",
+      "tvdbId": 400187,
+      "episodes": 6,
+      "file": "series/blue_lights.csv"
+    },
+    {
+      "slug": "blue_planet_iii",
+      "title": "Blue Planet III",
+      "tvdbId": 423909,
+      "episodes": 6,
+      "file": "series/blue_planet_iii.csv"
+    },
+    {
+      "slug": "earthflight",
+      "title": "Earthflight",
+      "tvdbId": 254572,
+      "episodes": 6,
+      "file": "series/earthflight.csv"
+    },
+    {
+      "slug": "industry",
+      "title": "Industry",
+      "tvdbId": 371796,
+      "episodes": 6,
+      "file": "series/industry.csv"
+    },
+    {
+      "slug": "la_leyenda_de_vox_machina",
+      "title": "La leyenda de Vox Machina",
+      "tvdbId": 368316,
+      "episodes": 6,
+      "file": "series/la_leyenda_de_vox_machina.csv"
+    },
+    {
+      "slug": "tesoros_perdidos_de_la_biblia",
+      "title": "Tesoros perdidos de La Biblia",
+      "tvdbId": 457525,
+      "episodes": 6,
+      "file": "series/tesoros_perdidos_de_la_biblia.csv"
+    },
+    {
+      "slug": "the_no_1_ladies_detective_agency",
+      "title": "The No. 1 Ladies' Detective Agency",
+      "tvdbId": 81606,
+      "episodes": 6,
+      "file": "series/the_no_1_ladies_detective_agency.csv"
+    },
+    {
+      "slug": "al_este_del_eden_2026",
+      "title": "Al este del Edén (2026)",
+      "tvdbId": 430034,
+      "episodes": 7,
+      "file": "series/al_este_del_eden_2026.csv"
+    },
+    {
+      "slug": "sexo_en_nueva_york",
+      "title": "Sexo en Nueva York",
+      "tvdbId": 76648,
+      "episodes": 7,
+      "file": "series/sexo_en_nueva_york.csv"
+    },
+    {
+      "slug": "war",
+      "title": "War",
+      "tvdbId": 467092,
+      "episodes": 7,
+      "file": "series/war.csv"
+    },
+    {
+      "slug": "elle",
+      "title": "Elle",
+      "tvdbId": 450048,
+      "episodes": 8,
+      "file": "series/elle.csv"
+    },
+    {
+      "slug": "sunny_nights",
+      "title": "Sunny Nights",
+      "tvdbId": 452149,
+      "episodes": 8,
+      "file": "series/sunny_nights.csv"
+    },
+    {
+      "slug": "the_westies",
+      "title": "The Westies",
+      "tvdbId": 461627,
+      "episodes": 8,
+      "file": "series/the_westies.csv"
+    },
+    {
+      "slug": "crime_in_progress",
+      "title": "Crime in Progress",
+      "tvdbId": 471523,
+      "episodes": 9,
+      "file": "series/crime_in_progress.csv"
+    },
+    {
+      "slug": "banshee",
+      "title": "Banshee",
+      "tvdbId": 259765,
+      "episodes": 10,
+      "file": "series/banshee.csv"
+    },
+    {
+      "slug": "luther",
+      "title": "Luther",
+      "tvdbId": 159591,
+      "episodes": 10,
+      "file": "series/luther.csv"
+    },
+    {
+      "slug": "mi_vida_con_los_chicos_walter",
+      "title": "Mi vida con los chicos Walter",
+      "tvdbId": 405817,
+      "episodes": 10,
+      "file": "series/mi_vida_con_los_chicos_walter.csv"
+    },
+    {
+      "slug": "maxima",
+      "title": "MÁXIMA",
+      "tvdbId": 440293,
+      "episodes": 10,
+      "file": "series/maxima.csv"
+    },
+    {
+      "slug": "the_americans",
+      "title": "The Americans",
+      "tvdbId": 261690,
+      "episodes": 10,
+      "file": "series/the_americans.csv"
+    },
+    {
+      "slug": "archer",
+      "title": "Archer",
+      "tvdbId": 110381,
+      "episodes": 11,
+      "file": "series/archer.csv"
+    },
+    {
+      "slug": "chad_powers",
+      "title": "Chad Powers",
+      "tvdbId": 446526,
+      "episodes": 11,
+      "file": "series/chad_powers.csv"
+    },
+    {
+      "slug": "las_esposas_cazadoras",
+      "title": "Las esposas cazadoras",
+      "tvdbId": 440472,
+      "episodes": 11,
+      "file": "series/las_esposas_cazadoras.csv"
+    },
+    {
+      "slug": "retorno_a_brideshead_1981",
+      "title": "Retorno a Brideshead (1981)",
+      "tvdbId": 71414,
+      "episodes": 11,
+      "file": "series/retorno_a_brideshead_1981.csv"
+    },
+    {
+      "slug": "adults",
+      "title": "Adults",
+      "tvdbId": 449390,
+      "episodes": 12,
+      "file": "series/adults.csv"
+    },
+    {
+      "slug": "mil_golpes",
+      "title": "Mil golpes",
+      "tvdbId": 423901,
+      "episodes": 12,
+      "file": "series/mil_golpes.csv"
+    }
+  ],
   "archived": [
     {
       "slug": "el_asesino_de_tiktok",
