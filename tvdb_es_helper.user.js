@@ -1,0 +1,683 @@
+// ==UserScript==
+// @name         TheTVDB - Asistente de traducciones ES (GitHub + CSV)
+// @namespace    https://github.com/ManuFA94/tvdb-es-helper
+// @version      2.1.0
+// @description  Panel reutilizable para TheTVDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español y salta al siguiente episodio. Nunca envía el formulario automáticamente.
+// @updateURL    https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
+// @downloadURL  https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
+// @match        https://thetvdb.com/*
+// @match        https://www.thetvdb.com/*
+// @grant        none
+// ==/UserScript==
+
+(function () {
+  'use strict';
+
+  const DEFAULT_REPO_RAW = 'https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main';
+
+  const K_QUEUE = 'tvdb_es_helper_queue_v2';
+  const K_DONE = 'tvdb_es_helper_done_v2';
+  const K_TPL = 'tvdb_es_helper_url_tpl_v2';
+  const K_AUTO = 'tvdb_es_helper_autofill_v2';
+  const K_MIN = 'tvdb_es_helper_minimized_v2';
+  const K_REPO = 'tvdb_es_helper_repo_raw_v2';
+  const K_CATALOG = 'tvdb_es_helper_catalog_v2';
+  const K_ACTIVE_SERIES = 'tvdb_es_helper_active_series_v2';
+
+  // ── Persistencia ──────────────────────────────────────────────────────────
+  function loadJSON(key, fallback) {
+    try {
+      const v = JSON.parse(localStorage.getItem(key) || 'null');
+      return v === null ? fallback : v;
+    } catch {
+      return fallback;
+    }
+  }
+  const loadQueue = () => {
+    const arr = loadJSON(K_QUEUE, []);
+    return Array.isArray(arr) ? arr : [];
+  };
+  const saveQueue = (arr) => localStorage.setItem(K_QUEUE, JSON.stringify(arr));
+  const loadDone = () => new Set(loadJSON(K_DONE, []));
+  const saveDone = (set) => localStorage.setItem(K_DONE, JSON.stringify([...set]));
+  const loadCatalog = () => loadJSON(K_CATALOG, []);
+  const saveCatalog = (arr) => localStorage.setItem(K_CATALOG, JSON.stringify(arr));
+  const getRepoRaw = () => (localStorage.getItem(K_REPO) || DEFAULT_REPO_RAW).replace(/\/+$/, '');
+  const setRepoRaw = (u) => localStorage.setItem(K_REPO, u.trim().replace(/\/+$/, ''));
+  const getActiveSeries = () => localStorage.getItem(K_ACTIVE_SERIES) || '';
+  const setActiveSeries = (s) => localStorage.setItem(K_ACTIVE_SERIES, s || '');
+  const isAutoFill = () => localStorage.getItem(K_AUTO) !== '0';
+  const setAutoFill = (v) => localStorage.setItem(K_AUTO, v ? '1' : '0');
+  const isMinimized = () => localStorage.getItem(K_MIN) === '1';
+  const setMinimized = (v) => localStorage.setItem(K_MIN, v ? '1' : '0');
+  const getTpl = () => localStorage.getItem(K_TPL) || '';
+  const saveTpl = (t) => {
+    if (t && t.includes('{id}')) localStorage.setItem(K_TPL, t);
+  };
+
+  // ── Parser CSV / JSON ─────────────────────────────────────────────────────
+  function parseCSV(text, fallbackSeries) {
+    const rows = [];
+    let row = [];
+    let field = '';
+    let inQuotes = false;
+    const s = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (inQuotes) {
+        if (ch === '"' && s[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = false;
+        } else {
+          field += ch;
+        }
+      } else {
+        if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ',') {
+          row.push(field);
+          field = '';
+        } else if (ch === '\n') {
+          row.push(field);
+          if (row.some((c) => c.trim() !== '')) rows.push(row);
+          row = [];
+          field = '';
+        } else {
+          field += ch;
+        }
+      }
+    }
+    row.push(field);
+    if (row.some((c) => c.trim() !== '')) rows.push(row);
+    if (rows.length < 2) return [];
+
+    const headers = rows[0].map((h) => h.trim().toLowerCase());
+    const idx = (names) => headers.findIndex((h) => names.includes(h));
+    const iId = idx(['tvdb_id', 'tvdbid', 'id', 'episode_id']);
+    const iCode = idx(['season_episode', 'code', 'ep', 'episodio']);
+    const iSeries = idx(['serie', 'series', 'show']);
+    const iTitle = idx(['titulo_es', 'title_es', 'titulo', 'title', 'name']);
+    const iOv = idx(['sinopsis_es', 'overview_es', 'sinopsis', 'overview']);
+
+    if (iId === -1) throw new Error('Falta columna tvdb_id en el CSV');
+
+    const items = [];
+    for (let r = 1; r < rows.length; r++) {
+      const cols = rows[r];
+      const id = String(cols[iId] || '').trim();
+      if (!/^\d+$/.test(id)) continue;
+      items.push({
+        id,
+        series: (iSeries >= 0 ? (cols[iSeries] || '').trim() : '') || fallbackSeries || '',
+        code: iCode >= 0 ? (cols[iCode] || '').trim() : `TVDB ${id}`,
+        title: iTitle >= 0 ? (cols[iTitle] || '').trim() : '',
+        overview: iOv >= 0 ? (cols[iOv] || '').trim() : '',
+      });
+    }
+    return items;
+  }
+
+  function parseInput(raw, fallbackSeries) {
+    const trimmed = raw.trim();
+    if (!trimmed) return [];
+    if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+      const parsed = JSON.parse(trimmed);
+      const arr = Array.isArray(parsed)
+        ? parsed
+        : Object.entries(parsed).map(([id, v]) => ({ id, ...v }));
+      return arr
+        .map((x) => ({
+          id: String(x.tvdb_id || x.tvdbId || x.id || '').trim(),
+          series: String(x.serie || x.series || fallbackSeries || '').trim(),
+          code: String(x.season_episode || x.code || '').trim(),
+          title: String(x.titulo_es || x.title || x.name || '').trim(),
+          overview: String(x.sinopsis_es || x.overview || '').trim(),
+        }))
+        .filter((x) => /^\d+$/.test(x.id));
+    }
+    return parseCSV(trimmed, fallbackSeries);
+  }
+
+  // ── GitHub Sync ───────────────────────────────────────────────────────────
+  async function fetchIndex() {
+    const url = `${getRepoRaw()}/index.json?t=${Date.now()}`;
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status} al leer index.json`);
+    const json = await res.json();
+    const list = Array.isArray(json.series) ? json.series : [];
+    saveCatalog(list);
+    return list;
+  }
+
+  async function fetchSeriesCSV(entryMeta) {
+    const url = `${getRepoRaw()}/${entryMeta.file.replace(/^\/+/, '')}?t=${Date.now()}`;
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status} al leer ${entryMeta.file}`);
+    const text = await res.text();
+    return parseInput(text, entryMeta.title);
+  }
+
+  // ── Utilidades DOM TheTVDB ────────────────────────────────────────────────
+  function currentEpisodeId() {
+    const m = location.pathname.match(/\/episodes\/(\d+)/);
+    return m ? m[1] : null;
+  }
+
+  function isVisible(el) {
+    return !!(el && (el.offsetParent !== null || el.getClientRects().length > 0));
+  }
+
+  function setNativeValue(el, value) {
+    const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    const setter = Object.getOwnPropertyDescriptor(proto, 'value')?.set;
+    if (setter) setter.call(el, value);
+    else el.value = value;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  function findTranslationFields() {
+    const spaContainers = [
+      document.querySelector('[data-language="spa"]'),
+      document.querySelector('#spa, #translation-spa, .translation-spa'),
+      document.querySelector('form[action*="spa"]'),
+    ].filter(Boolean);
+
+    const scopes = [...spaContainers, document];
+    let titleEl = null;
+    let overviewEl = null;
+
+    for (const scope of scopes) {
+      if (!overviewEl) {
+        overviewEl = [
+          ...scope.querySelectorAll(
+            'textarea[name*="overview"][name*="spa"], textarea[id*="spa"][id*="overview"], ' +
+            'textarea[name="overview"], textarea[name="translation[overview]"], textarea[id="overview"], textarea'
+          ),
+        ].find((el) => !el.disabled && isVisible(el));
+      }
+      if (overviewEl) break;
+    }
+
+    const formScope = overviewEl?.closest('form') || null;
+    const titleScopes = [formScope, ...scopes].filter(Boolean);
+
+    for (const scope of titleScopes) {
+      titleEl = [
+        ...scope.querySelectorAll(
+          'input[name*="name"][name*="spa"], input[id*="spa"][id*="name"], ' +
+          'input[name="name"], input[name="translation[name]"], input[name*="name"], input[name*="title"], input[id*="name"], input[id*="title"]'
+        ),
+      ].find(
+        (el) =>
+          (el.type === 'text' || el.type === '' || !el.type) &&
+          !el.disabled &&
+          !el.readOnly &&
+          el.name !== '_token' &&
+          isVisible(el)
+      );
+      if (titleEl) break;
+    }
+
+    if (!titleEl && formScope) {
+      titleEl = [...formScope.querySelectorAll('input')].find(
+        (el) =>
+          (el.type === 'text' || el.type === '') &&
+          !el.disabled &&
+          !el.readOnly &&
+          el.name !== '_token' &&
+          isVisible(el)
+      );
+    }
+
+    const langSelect = [
+      ...((formScope || document).querySelectorAll('select[name*="lang"], select[id*="lang"]')),
+    ].find((el) => !el.disabled && isVisible(el));
+
+    return { titleEl, overviewEl, langSelect };
+  }
+
+  function findTranslationLink(epId) {
+    const links = [...document.querySelectorAll('a[href]')];
+    const directSpa = links.find((a) => {
+      const h = a.getAttribute('href') || '';
+      return h.includes(epId) && /translat/i.test(h) && /spa/i.test(h);
+    });
+    if (directSpa) return directSpa.href;
+
+    const anyTrans = links.find((a) => {
+      const h = a.getAttribute('href') || '';
+      return (h.includes(epId) && /translat/i.test(h)) || /edit translations|add translation/i.test(a.textContent || '');
+    });
+    return anyTrans ? anyTrans.href : null;
+  }
+
+  function fillForm(entry) {
+    const { titleEl, overviewEl, langSelect } = findTranslationFields();
+    const notes = [];
+
+    if (langSelect) {
+      const opt = [...langSelect.options].find(
+        (o) => o.value.toLowerCase() === 'spa' || /español|spanish/i.test(o.text)
+      );
+      if (opt && langSelect.value !== opt.value) {
+        langSelect.value = opt.value;
+        langSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        notes.push('idioma=spa');
+      }
+    }
+
+    if (entry.title) {
+      if (titleEl) {
+        setNativeValue(titleEl, entry.title);
+        notes.push('título OK');
+      } else {
+        notes.push('título NO encontrado');
+      }
+    }
+
+    if (entry.overview) {
+      if (overviewEl) {
+        setNativeValue(overviewEl, entry.overview);
+        notes.push('sinopsis OK');
+      } else {
+        notes.push('sinopsis NO encontrada');
+      }
+    }
+
+    return {
+      ok: (!entry.title || !!titleEl) && (!entry.overview || !!overviewEl),
+      msg: notes.join(' · ') || 'nada que rellenar',
+    };
+  }
+
+  async function copyText(text, btn) {
+    try {
+      await navigator.clipboard.writeText(text);
+      const prev = btn.textContent;
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => (btn.textContent = prev), 1200);
+    } catch {
+      prompt('Copia manualmente:', text);
+    }
+  }
+
+  function nextPending(queue, done, afterId) {
+    const startIdx = afterId ? queue.findIndex((x) => x.id === afterId) : -1;
+    for (let i = startIdx + 1; i < queue.length; i++) {
+      if (!done.has(queue[i].id)) return queue[i];
+    }
+    for (let i = 0; i <= startIdx; i++) {
+      if (!done.has(queue[i].id)) return queue[i];
+    }
+    return null;
+  }
+
+  function buildNextUrl(nextId, epId) {
+    const tpl = getTpl();
+    if (tpl) return tpl.replace('{id}', nextId);
+    if (epId && /translat|edit/i.test(location.href)) {
+      return location.href.replace(new RegExp(`/${epId}(?=[/?#]|$)`), `/${nextId}`);
+    }
+    return `https://thetvdb.com/episodes/${nextId}`;
+  }
+
+  // ── Interfaz flotante ─────────────────────────────────────────────────────
+  function buildUI() {
+    let queue = loadQueue();
+    let done = loadDone();
+    let catalog = loadCatalog();
+    const epId = currentEpisodeId();
+    const byId = () => new Map(queue.map((x) => [x.id, x]));
+    let entry = epId ? byId().get(epId) || null : null;
+
+    const initialFields = entry ? findTranslationFields() : { titleEl: null, overviewEl: null };
+    const onFormPage = !!(initialFields.titleEl || initialFields.overviewEl);
+    if (entry && onFormPage && /translat|edit/i.test(location.href)) {
+      const tpl = location.href.replace(new RegExp(`/${epId}(?=[/?#]|$)`), '/{id}');
+      saveTpl(tpl);
+    }
+
+    if (entry && !onFormPage && sessionStorage.getItem('tvdb_es_auto_open') === epId) {
+      const hopKey = `tvdb_es_hopped_${epId}`;
+      if (!sessionStorage.getItem(hopKey)) {
+        const transLink = findTranslationLink(epId);
+        if (transLink && transLink !== location.href) {
+          sessionStorage.setItem(hopKey, '1');
+          location.href = transLink;
+          return;
+        }
+      }
+      sessionStorage.removeItem('tvdb_es_auto_open');
+    }
+
+    const box = document.createElement('div');
+    box.id = 'tvdb-es-generic-helper';
+    Object.assign(box.style, {
+      position: 'fixed',
+      right: '16px',
+      bottom: '16px',
+      zIndex: '999999',
+      width: '380px',
+      maxWidth: '94vw',
+      background: '#161b22',
+      color: '#e6edf3',
+      border: '1px solid #30363d',
+      borderRadius: '10px',
+      boxShadow: '0 8px 28px rgba(0,0,0,0.45)',
+      fontFamily: 'system-ui, -apple-system, sans-serif',
+      fontSize: '13px',
+      padding: '10px 12px',
+      lineHeight: '1.35',
+    });
+
+    const btnStyle =
+      'cursor:pointer;border:1px solid #30363d;background:#21262d;color:#e6edf3;' +
+      'border-radius:6px;padding:5px 9px;font-size:12px;font-weight:600;';
+    const primaryStyle =
+      'cursor:pointer;border:1px solid #2ea043;background:#238636;color:#fff;' +
+      'border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;';
+    const dangerStyle =
+      'cursor:pointer;border:1px solid #da3633;background:#21262d;color:#f85149;' +
+      'border-radius:6px;padding:5px 9px;font-size:12px;font-weight:600;';
+    const inputStyle =
+      'background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:6px;padding:5px 7px;font-size:12px;';
+
+    let mode = queue.length === 0 ? 'github' : 'main'; // 'main' | 'github' | 'csv'
+
+    function goNext(target) {
+      if (!target) return;
+      sessionStorage.setItem('tvdb_es_auto_open', target.id);
+      sessionStorage.removeItem(`tvdb_es_hopped_${target.id}`);
+      location.href = buildNextUrl(target.id, epId);
+    }
+
+    function doneInQueueCount() {
+      return queue.filter((x) => done.has(x.id)).length;
+    }
+
+    function render(statusMsg, statusColor) {
+      entry = epId ? byId().get(epId) || null : null;
+      const doneCount = doneInQueueCount();
+      const nextItem = nextPending(queue, done, epId);
+
+      if (isMinimized()) {
+        box.style.width = 'auto';
+        box.innerHTML = `
+          <div style="display:flex;gap:8px;align-items:center">
+            <strong style="font-size:12px">TVDB ES (${doneCount}/${queue.length})</strong>
+            <button id="th-expand" style="${btnStyle}">Abrir</button>
+          </div>
+        `;
+        box.querySelector('#th-expand').addEventListener('click', () => {
+          setMinimized(false);
+          render();
+        });
+        return;
+      }
+
+      box.style.width = '380px';
+      const header = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px">
+          <strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${
+            entry ? `${entry.code} · ${entry.series || 'TVDB ' + epId}` : getActiveSeries() || 'TVDB ES Helper'
+          }</strong>
+          <div style="display:flex;align-items:center;gap:4px;flex-shrink:0">
+            <span style="color:#8b949e;font-size:12px">${doneCount}/${queue.length}</span>
+            <button id="th-gh-tab" style="${btnStyle}" title="Cargar desde GitHub">GitHub</button>
+            <button id="th-csv-tab" style="${btnStyle}" title="Pegar o abrir CSV">CSV</button>
+            <button id="th-min" style="${btnStyle}" title="Minimizar">–</button>
+          </div>
+        </div>
+      `;
+
+      const bindHeader = () => {
+        box.querySelector('#th-min').addEventListener('click', () => {
+          setMinimized(true);
+          render();
+        });
+        box.querySelector('#th-gh-tab').addEventListener('click', () => {
+          mode = mode === 'github' ? 'main' : 'github';
+          render();
+        });
+        box.querySelector('#th-csv-tab').addEventListener('click', () => {
+          mode = mode === 'csv' ? 'main' : 'csv';
+          render();
+        });
+      };
+
+      // ── Vista GitHub ──────────────────────────────────────────────────────
+      if (mode === 'github') {
+        const activeSlug = getActiveSeries();
+        const optionsHtml = catalog.length
+          ? catalog
+              .map(
+                (s) =>
+                  `<option value="${s.slug}" ${s.title === activeSlug ? 'selected' : ''}>${s.title} (${s.episodes})</option>`
+              )
+              .join('')
+          : '<option value="">(Pulsa Sincronizar para cargar index.json)</option>';
+
+        box.innerHTML = `
+          ${header}
+          <div style="display:flex;gap:6px;margin-bottom:6px">
+            <input id="th-repo-url" type="text" value="${getRepoRaw()}" style="${inputStyle};flex:1;font-size:11px" />
+            <button id="th-sync" style="${btnStyle}">Sincronizar</button>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:8px">
+            <select id="th-series-sel" style="${inputStyle};flex:1">${optionsHtml}</select>
+            <button id="th-load-series" style="${primaryStyle}" ${catalog.length ? '' : 'disabled'}>Cargar</button>
+          </div>
+          <div style="font-size:11px;color:${statusColor || '#8b949e'};min-height:14px">${
+            statusMsg || 'Sincroniza index.json y elige una serie para cargar su cola.'
+          }</div>
+        `;
+        bindHeader();
+
+        box.querySelector('#th-sync').addEventListener('click', async () => {
+          setRepoRaw(box.querySelector('#th-repo-url').value);
+          render('Sincronizando index.json…', '#8b949e');
+          try {
+            catalog = await fetchIndex();
+            render(`Catálogo cargado: ${catalog.length} series disponibles.`, '#3fb950');
+          } catch (err) {
+            render(`Error: ${err.message}`, '#f85149');
+          }
+        });
+
+        box.querySelector('#th-load-series').addEventListener('click', async () => {
+          const slug = box.querySelector('#th-series-sel').value;
+          const meta = catalog.find((s) => s.slug === slug);
+          if (!meta) return;
+          render(`Descargando ${meta.file}…`, '#8b949e');
+          try {
+            queue = await fetchSeriesCSV(meta);
+            saveQueue(queue);
+            setActiveSeries(meta.title);
+            mode = 'main';
+            render(`Cargados ${queue.length} episodios de ${meta.title}.`, '#3fb950');
+          } catch (err) {
+            render(`Error: ${err.message}`, '#f85149');
+          }
+        });
+        return;
+      }
+
+      // ── Vista CSV manual ──────────────────────────────────────────────────
+      if (mode === 'csv') {
+        box.innerHTML = `
+          ${header}
+          <div style="font-size:12px;color:#8b949e;margin-bottom:6px">
+            Pega un CSV/JSON (columnas: <code>season_episode,tvdb_id,titulo_es,sinopsis_es</code>) o abre archivo:
+          </div>
+          <textarea id="th-csv-text" rows="5" placeholder="season_episode,tvdb_id,titulo_es,sinopsis_es"
+            style="width:100%;box-sizing:border-box;${inputStyle};font-size:11px;font-family:monospace;margin-bottom:6px"></textarea>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+            <button id="th-load-replace" style="${primaryStyle}">Cargar</button>
+            <button id="th-load-append" style="${btnStyle}">Añadir</button>
+            <label style="${btnStyle};display:inline-block">
+              Archivo…
+              <input id="th-file" type="file" accept=".csv,.json,.txt" style="display:none" />
+            </label>
+            ${queue.length ? `<button id="th-clear" style="${dangerStyle}">Vaciar</button>` : ''}
+          </div>
+          <div style="font-size:11px;color:${statusColor || '#8b949e'}">${statusMsg || ''}</div>
+        `;
+        bindHeader();
+
+        const handleImport = (raw, append) => {
+          try {
+            const parsed = parseInput(raw);
+            if (!parsed.length) {
+              render('No se detectó ninguna fila válida con tvdb_id.', '#f85149');
+              return;
+            }
+            if (append) {
+              const map = new Map(queue.map((x) => [x.id, x]));
+              for (const item of parsed) map.set(item.id, item);
+              queue = [...map.values()];
+            } else {
+              queue = parsed;
+              setActiveSeries(parsed[0]?.series || 'CSV manual');
+            }
+            saveQueue(queue);
+            mode = 'main';
+            render(`Cargados ${parsed.length} episodios (cola total: ${queue.length}).`, '#3fb950');
+          } catch (err) {
+            render(`Error: ${err.message}`, '#f85149');
+          }
+        };
+
+        const ta = box.querySelector('#th-csv-text');
+        box.querySelector('#th-load-replace').addEventListener('click', () => handleImport(ta.value, false));
+        box.querySelector('#th-load-append').addEventListener('click', () => handleImport(ta.value, true));
+        box.querySelector('#th-file').addEventListener('change', (ev) => {
+          const file = ev.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => handleImport(String(reader.result || ''), false);
+          reader.readAsText(file, 'utf-8');
+        });
+        box.querySelector('#th-clear')?.addEventListener('click', () => {
+          queue = [];
+          saveQueue(queue);
+          setActiveSeries('');
+          render('Cola vaciada.', '#8b949e');
+        });
+        return;
+      }
+
+      // ── Vista Principal (página fuera de la cola) ─────────────────────────
+      if (!entry) {
+        box.innerHTML = `
+          ${header}
+          <div style="font-size:12px;color:${statusColor || '#8b949e'};margin-bottom:8px">
+            ${statusMsg || 'Esta página no está en la cola activa.'}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${
+              nextItem
+                ? `<button id="th-next" style="${primaryStyle}">Ir al siguiente (${nextItem.code}) →</button>`
+                : `<span style="color:#3fb950">¡Todos los episodios de la cola completados!</span>`
+            }
+          </div>
+        `;
+        bindHeader();
+        box.querySelector('#th-next')?.addEventListener('click', () => goNext(nextItem));
+        return;
+      }
+
+      // ── Vista Principal (episodio en la cola) ─────────────────────────────
+      const isDone = done.has(epId);
+      const transLink = !onFormPage ? findTranslationLink(epId) : null;
+
+      box.innerHTML = `
+        ${header}
+        <div style="background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:8px;margin-bottom:8px">
+          <div style="font-weight:600;color:#58a6ff;margin-bottom:4px" id="th-title"></div>
+          <div style="color:#c9d1d9;max-height:95px;overflow:auto;font-size:12px" id="th-ov"></div>
+        </div>
+        <div id="th-status" style="font-size:11px;color:${statusColor || '#8b949e'};margin-bottom:8px;min-height:14px">
+          ${statusMsg || (onFormPage ? 'Formulario detectado.' : 'Abre la traducción Español (spa) o pulsa el botón.')}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+          ${
+            onFormPage
+              ? `<button id="th-fill" style="${primaryStyle}">Rellenar</button>`
+              : transLink
+                ? `<a href="${transLink}" style="${primaryStyle};text-decoration:none">Abrir traducción ES</a>`
+                : `<button id="th-fill" style="${primaryStyle}">Rellenar</button>`
+          }
+          <button id="th-copy-t" style="${btnStyle}">Copiar título</button>
+          <button id="th-copy-o" style="${btnStyle}">Copiar sinopsis</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
+          <button id="th-toggle-done" style="${btnStyle}">${isDone ? '✓ Hecho' : 'Marcar hecho'}</button>
+          ${
+            nextItem
+              ? `<button id="th-next" style="${btnStyle}">Siguiente (${nextItem.code}) →</button>`
+              : `<span style="color:#3fb950;font-size:12px">¡Último!</span>`
+          }
+          <a href="https://thetvdb.com/episodes/${epId}" style="color:#8b949e;font-size:11px;margin-left:auto">Ficha</a>
+        </div>
+        <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#8b949e;cursor:pointer">
+          <input type="checkbox" id="th-auto" ${isAutoFill() ? 'checked' : ''} />
+          Auto-rellenar al abrir formulario (sin pulsar Guardar)
+        </label>
+      `;
+
+      box.querySelector('#th-title').textContent = entry.title || '(sin cambio de título)';
+      box.querySelector('#th-ov').textContent = entry.overview || '(sin cambio de sinopsis)';
+      bindHeader();
+
+      const statusEl = box.querySelector('#th-status');
+      box.querySelector('#th-fill')?.addEventListener('click', () => {
+        const res = fillForm(entry);
+        statusEl.textContent = res.msg;
+        statusEl.style.color = res.ok ? '#3fb950' : '#f85149';
+      });
+      const btnT = box.querySelector('#th-copy-t');
+      btnT.addEventListener('click', () => copyText(entry.title, btnT));
+      const btnO = box.querySelector('#th-copy-o');
+      btnO.addEventListener('click', () => copyText(entry.overview, btnO));
+      box.querySelector('#th-toggle-done').addEventListener('click', () => {
+        if (done.has(epId)) done.delete(epId);
+        else done.add(epId);
+        saveDone(done);
+        render();
+      });
+      box.querySelector('#th-next')?.addEventListener('click', () => goNext(nextItem));
+      box.querySelector('#th-auto').addEventListener('change', (ev) => {
+        setAutoFill(ev.target.checked);
+      });
+
+      document.querySelectorAll('form').forEach((form) => {
+        if (form.dataset.thHooked) return;
+        form.dataset.thHooked = '1';
+        form.addEventListener('submit', () => {
+          done.add(epId);
+          saveDone(done);
+        });
+      });
+    }
+
+    render();
+    document.body.appendChild(box);
+
+    if (entry && onFormPage && isAutoFill()) {
+      setTimeout(() => {
+        const res = fillForm(entry);
+        render(`Auto-rellenado (${res.msg}). Revisa y pulsa Guardar.`, res.ok ? '#3fb950' : '#f85149');
+      }, 250);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', buildUI);
+  } else {
+    buildUI();
+  }
+})();

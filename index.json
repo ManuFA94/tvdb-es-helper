@@ -1,0 +1,19 @@
+{
+  "updated": "2026-12-14",
+  "series": [
+    {
+      "slug": "marcial_maciel",
+      "title": "Marcial Maciel: El Lobo de Dios (2025)",
+      "tvdbId": 466485,
+      "episodes": 4,
+      "file": "series/marcial_maciel.csv"
+    },
+    {
+      "slug": "phineas_y_ferb",
+      "title": "Phineas y Ferb (Streaming Order)",
+      "tvdbId": 81848,
+      "episodes": 128,
+      "file": "series/phineas_y_ferb.csv"
+    }
+  ]
+}
