@@ -14,5 +14,6 @@ Asistente en Tampermonkey + catálogo de traducciones al español (`ES`) para re
 ## Estructura
 
 - `tvdb_es_helper.user.js` — userscript genérico con `@updateURL` / `@downloadURL` y sincronización contra `index.json`.
-- `index.json` — listado de series disponibles.
-- `series/<slug>.csv` — CSV por serie con columnas `serie,season_episode,tvdb_id,titulo_es,sinopsis_es` (opcionalmente `tvdb_url` y `titulo_en`).
+- `index.json` — listado de series pendientes (`series`) y completadas (`archived`).
+- `series/<slug>.csv` — CSV por serie pendiente con columnas `serie,season_episode,tvdb_id,titulo_es,sinopsis_es` (opcionalmente `tvdb_url` y `titulo_en`).
+- `archived/<slug>.csv` — CSVs ya procesados y subidos a TheTVDB.

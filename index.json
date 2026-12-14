@@ -1,145 +1,166 @@
 {
   "updated": "2026-12-14",
-  "series": [
+  "series": [],
+  "archived": [
     {
       "slug": "el_asesino_de_tiktok",
       "title": "El Asesino de TikTok",
       "tvdbId": 473615,
       "episodes": 2,
-      "file": "series/el_asesino_de_tiktok.csv"
+      "file": "archived/el_asesino_de_tiktok.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "vincent_finch_10_anos_despues",
       "title": "Vincent Finch: 10 años después",
       "tvdbId": 471567,
       "episodes": 3,
-      "file": "series/vincent_finch_10_anos_despues.csv"
+      "file": "archived/vincent_finch_10_anos_despues.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "la_ultima_llamada",
       "title": "La última llamada",
       "tvdbId": 469358,
       "episodes": 4,
-      "file": "series/la_ultima_llamada.csv"
+      "file": "archived/la_ultima_llamada.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "marcial_maciel",
       "title": "Marcial Maciel: El Lobo de Dios (2025)",
       "tvdbId": 466485,
       "episodes": 4,
-      "file": "series/marcial_maciel.csv"
+      "file": "archived/marcial_maciel.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "el_elegido",
       "title": "El Elegido (2023)",
       "tvdbId": 392935,
       "episodes": 6,
-      "file": "series/el_elegido.csv"
+      "file": "archived/el_elegido.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "vincent_finch_diario_de_un_ego",
       "title": "Vincent Finch: Diario de un ego",
       "tvdbId": 292875,
       "episodes": 6,
-      "file": "series/vincent_finch_diario_de_un_ego.csv"
+      "file": "archived/vincent_finch_diario_de_un_ego.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "estado_de_fuga_1986",
       "title": "Estado de fuga 1986",
       "tvdbId": 466515,
       "episodes": 8,
-      "file": "series/estado_de_fuga_1986.csv"
+      "file": "archived/estado_de_fuga_1986.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "la_peor_vuelta_al_mundo",
       "title": "La peor vuelta al mundo",
       "tvdbId": 470143,
       "episodes": 8,
-      "file": "series/la_peor_vuelta_al_mundo.csv"
+      "file": "archived/la_peor_vuelta_al_mundo.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "la_abadia_de_northanger",
       "title": "La Abadía De Northanger",
       "tvdbId": 382336,
       "episodes": 10,
-      "file": "series/la_abadia_de_northanger.csv"
+      "file": "archived/la_abadia_de_northanger.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "lol_last_one_laughing",
       "title": "LOL: Last One Laughing",
       "tvdbId": 357018,
       "episodes": 17,
-      "file": "series/lol_last_one_laughing.csv"
+      "file": "archived/lol_last_one_laughing.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "los_trotamusicos",
       "title": "Los trotamúsicos",
       "tvdbId": 250971,
       "episodes": 26,
-      "file": "series/los_trotamusicos.csv"
+      "file": "archived/los_trotamusicos.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "diario_de_un_nomada_s01_s06",
       "title": "Diario de un nómada (S01–S06)",
       "tvdbId": 428922,
       "episodes": 70,
-      "file": "series/diario_de_un_nomada_s01_s06.csv"
+      "file": "archived/diario_de_un_nomada_s01_s06.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "diario_de_un_nomada_s07_s11",
       "title": "Diario de un nómada (S07–S11)",
       "tvdbId": 428922,
       "episodes": 76,
-      "file": "series/diario_de_un_nomada_s07_s11.csv"
+      "file": "archived/diario_de_un_nomada_s07_s11.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "que_grande_es_el_cine_2003_2005",
       "title": "¡Qué grande es el cine! (2003–2005)",
       "tvdbId": 344943,
       "episodes": 86,
-      "file": "series/que_grande_es_el_cine_2003_2005.csv"
+      "file": "archived/que_grande_es_el_cine_2003_2005.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "que_grande_es_el_cine_1996_1998",
       "title": "¡Qué grande es el cine! (1996–1998)",
       "tvdbId": 344943,
       "episodes": 93,
-      "file": "series/que_grande_es_el_cine_1996_1998.csv"
+      "file": "archived/que_grande_es_el_cine_1996_1998.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "que_grande_es_el_cine_1999_2000",
       "title": "¡Qué grande es el cine! (1999–2000)",
       "tvdbId": 344943,
       "episodes": 99,
-      "file": "series/que_grande_es_el_cine_1999_2000.csv"
+      "file": "archived/que_grande_es_el_cine_1999_2000.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "que_grande_es_el_cine_2001_2002",
       "title": "¡Qué grande es el cine! (2001–2002)",
       "tvdbId": 344943,
       "episodes": 99,
-      "file": "series/que_grande_es_el_cine_2001_2002.csv"
+      "file": "archived/que_grande_es_el_cine_2001_2002.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "rebelde_s03",
       "title": "Rebelde — Temporada 3",
       "tvdbId": 80401,
       "episodes": 105,
-      "file": "series/rebelde_s03.csv"
+      "file": "archived/rebelde_s03.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "rebelde_s02",
       "title": "Rebelde — Temporada 2",
       "tvdbId": 80401,
       "episodes": 120,
-      "file": "series/rebelde_s02.csv"
+      "file": "archived/rebelde_s02.csv",
+      "completed": "2026-12-14"
     },
     {
       "slug": "phineas_y_ferb",
       "title": "Phineas y Ferb (Streaming Order)",
       "tvdbId": 81848,
       "episodes": 128,
-      "file": "series/phineas_y_ferb.csv"
+      "file": "archived/phineas_y_ferb.csv",
+      "completed": "2026-12-14"
     }
   ]
 }
