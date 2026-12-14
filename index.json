@@ -1,23 +1,6 @@
 {
   "updated": "2026-12-14",
-  "series": [
-    {
-      "slug": "la_peste_2024_es",
-      "title": "La Peste (2024) [ES]",
-      "tvdbId": 446134,
-      "lang": "spa",
-      "episodes": 4,
-      "file": "series/la_peste_2024_es.csv"
-    },
-    {
-      "slug": "la_peste_2024_en",
-      "title": "The Plague (2024) [EN]",
-      "tvdbId": 446134,
-      "lang": "eng",
-      "episodes": 4,
-      "file": "series/la_peste_2024_en.csv"
-    }
-  ],
+  "series": [],
   "archived": [
     {
       "slug": "el_asesino_de_tiktok",
@@ -36,6 +19,15 @@
       "completed": "2026-12-14"
     },
     {
+      "slug": "la_peste_2024_es",
+      "title": "La Peste (2024) [ES]",
+      "tvdbId": 446134,
+      "lang": "spa",
+      "episodes": 4,
+      "file": "archived/la_peste_2024_es.csv",
+      "completed": "2026-12-14"
+    },
+    {
       "slug": "la_ultima_llamada",
       "title": "La última llamada",
       "tvdbId": 469358,
@@ -49,6 +41,15 @@
       "tvdbId": 466485,
       "episodes": 4,
       "file": "archived/marcial_maciel.csv",
+      "completed": "2026-12-14"
+    },
+    {
+      "slug": "la_peste_2024_en",
+      "title": "The Plague (2024) [EN]",
+      "tvdbId": 446134,
+      "lang": "eng",
+      "episodes": 4,
+      "file": "archived/la_peste_2024_en.csv",
       "completed": "2026-12-14"
     },
     {
