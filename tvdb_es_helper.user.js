@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TheTVDB - Asistente de traducciones ES (GitHub + CSV)
 // @namespace    https://github.com/ManuFA94/tvdb-es-helper
-// @version      2.1.0
+// @version      2.2.0
 // @description  Panel reutilizable para TheTVDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español y salta al siguiente episodio. Nunca envía el formulario automáticamente.
 // @updateURL    https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
@@ -580,7 +580,7 @@
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             ${
               nextItem
-                ? `<button id="th-next" style="${primaryStyle}">Ir al siguiente (${nextItem.code}) →</button>`
+                ? `<button id="th-next" style="${primaryStyle}" title="Atajo: Alt+N">Ir al siguiente (${nextItem.code}) → [Alt+N]</button>`
                 : `<span style="color:#3fb950">¡Todos los episodios de la cola completados!</span>`
             }
           </div>
@@ -618,7 +618,7 @@
           <button id="th-toggle-done" style="${btnStyle}">${isDone ? '✓ Hecho' : 'Marcar hecho'}</button>
           ${
             nextItem
-              ? `<button id="th-next" style="${btnStyle}">Siguiente (${nextItem.code}) →</button>`
+              ? `<button id="th-next" style="${btnStyle}" title="Atajo: Alt+N">Siguiente (${nextItem.code}) → [Alt+N]</button>`
               : `<span style="color:#3fb950;font-size:12px">¡Último!</span>`
           }
           <a href="https://thetvdb.com/episodes/${epId}" style="color:#8b949e;font-size:11px;margin-left:auto">Ficha</a>
@@ -666,6 +666,15 @@
 
     render();
     document.body.appendChild(box);
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.altKey && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && ev.code === 'KeyN') {
+        const nextItem = nextPending(queue, done, epId);
+        if (!nextItem) return;
+        ev.preventDefault();
+        goNext(nextItem);
+      }
+    });
 
     if (entry && onFormPage && isAutoFill()) {
       setTimeout(() => {
