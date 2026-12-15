@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         TheTVDB - Asistente de traducciones ES (GitHub + CSV)
 // @namespace    https://github.com/ManuFA94/tvdb-es-helper
-// @version      2.5.5
-// @description  Panel reutilizable para TheTVDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español y salta al siguiente episodio. Nunca envía el formulario automáticamente.
+// @version      2.6.0
+// @description  Panel reutilizable para TheTVDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español, auto-guarda opcional tras 4s (cancelable con cualquier input) y salta al siguiente episodio con Alt+N.
 // @updateURL    https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @match        https://thetvdb.com/*
@@ -19,6 +19,7 @@
   const K_DONE = 'tvdb_es_helper_done_v2';
   const K_TPL = 'tvdb_es_helper_url_tpl_v2';
   const K_AUTO = 'tvdb_es_helper_autofill_v2';
+  const K_AUTOSAVE = 'tvdb_es_helper_autosave_v2';
   const K_MIN = 'tvdb_es_helper_minimized_v2';
   const K_REPO = 'tvdb_es_helper_repo_raw_v2';
   const K_CATALOG = 'tvdb_es_helper_catalog_v2';
@@ -60,6 +61,8 @@
   const setActiveEntity = (e) => localStorage.setItem(K_ACTIVE_ENTITY, e === 'series' ? 'series' : 'episode');
   const isAutoFill = () => localStorage.getItem(K_AUTO) !== '0';
   const setAutoFill = (v) => localStorage.setItem(K_AUTO, v ? '1' : '0');
+  const isAutoSave = () => localStorage.getItem(K_AUTOSAVE) !== '0';
+  const setAutoSave = (v) => localStorage.setItem(K_AUTOSAVE, v ? '1' : '0');
   const isMinimized = () => localStorage.getItem(K_MIN) === '1';
   const setMinimized = (v) => localStorage.setItem(K_MIN, v ? '1' : '0');
   const extractEpSuffix = (tpl) => {
@@ -353,6 +356,7 @@
     }
 
     const ok = (!entry.title || !!titleEl) && (!entry.overview || !!overviewEl) && !overviewTooLong;
+    let saveBtn = null;
     if (ok) {
       const form = (overviewEl || titleEl)?.closest('form');
       const isIgnoredBtn = (el) =>
@@ -363,7 +367,7 @@
           )
         : [];
       const submitCandidates = candidates.filter((el) => el.type === 'submit');
-      const saveBtn =
+      saveBtn =
         candidates.find((el) => /\b(save|guardar|submit|update)\b/i.test((el.textContent || el.value || '').trim())) ||
         submitCandidates[submitCandidates.length - 1] ||
         null;
@@ -377,6 +381,7 @@
 
     return {
       ok,
+      saveBtn,
       msg: notes.join(' · ') || 'nada que rellenar',
     };
   }
@@ -852,9 +857,13 @@
           }
           <a href="${fichaUrl}" style="color:#8b949e;font-size:11px;margin-left:auto">Ficha</a>
         </div>
-        <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#8b949e;cursor:pointer">
+        <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#8b949e;cursor:pointer;margin-bottom:3px">
           <input type="checkbox" id="th-auto" ${isAutoFill() ? 'checked' : ''} />
-          Auto-rellenar al abrir formulario (sin pulsar Guardar)
+          Auto-rellenar al abrir formulario
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#8b949e;cursor:pointer">
+          <input type="checkbox" id="th-autosave" ${isAutoSave() ? 'checked' : ''} />
+          Auto-guardar en 4s tras rellenar (cualquier tecla/clic cancela)
         </label>
       `;
 
@@ -864,6 +873,7 @@
 
       const statusEl = box.querySelector('#th-status');
       box.querySelector('#th-fill')?.addEventListener('click', () => {
+        cancelAutoSave();
         const res = fillForm(entry);
         statusEl.textContent = res.msg;
         statusEl.style.color = res.ok ? '#3fb950' : '#f85149';
@@ -883,11 +893,16 @@
       box.querySelector('#th-auto').addEventListener('change', (ev) => {
         setAutoFill(ev.target.checked);
       });
+      box.querySelector('#th-autosave').addEventListener('change', (ev) => {
+        setAutoSave(ev.target.checked);
+        if (!ev.target.checked) cancelAutoSave('Auto-guardado desactivado.');
+      });
 
       document.querySelectorAll('form').forEach((form) => {
         if (form.dataset.thHooked) return;
         form.dataset.thHooked = '1';
         form.addEventListener('submit', () => {
+          cancelAutoSave();
           sessionStorage.removeItem('tvdb_es_auto_open');
           done.add(doneKey(epId, getActiveLang(), getActiveEntity()));
           saveDone(done);
@@ -895,11 +910,80 @@
       });
     }
 
+    const AUTO_SAVE_SECONDS = 4;
+    let autoSaveInterval = null;
+    let autoSaveListeners = null;
+
+    function cancelAutoSave(msg) {
+      if (autoSaveInterval) {
+        clearInterval(autoSaveInterval);
+        autoSaveInterval = null;
+      }
+      if (autoSaveListeners) {
+        for (const [evt, fn] of autoSaveListeners) {
+          document.removeEventListener(evt, fn, true);
+        }
+        autoSaveListeners = null;
+      }
+      if (msg) {
+        const st = box.querySelector('#th-status');
+        if (st) {
+          st.textContent = msg;
+          st.style.color = '#d29922';
+        }
+      }
+    }
+
+    function scheduleAutoSave(saveBtn, baseMsg) {
+      cancelAutoSave();
+      if (!saveBtn || !isAutoSave()) return;
+      let remaining = AUTO_SAVE_SECONDS;
+
+      const updateStatus = () => {
+        const st = box.querySelector('#th-status');
+        if (st) {
+          st.textContent = `${baseMsg} · Guardando en ${remaining}s… (cualquier tecla/clic cancela)`;
+          st.style.color = '#d29922';
+        }
+      };
+
+      const onUserInput = (ev) => {
+        if (!ev.isTrusted) return;
+        cancelAutoSave(`${baseMsg} · Auto-guardado cancelado (revisa y pulsa Save/Enter).`);
+      };
+
+      const evts = ['keydown', 'mousedown', 'pointerdown', 'wheel', 'touchstart', 'input'];
+      autoSaveListeners = evts.map((e) => [e, onUserInput]);
+      for (const [evt, fn] of autoSaveListeners) {
+        document.addEventListener(evt, fn, true);
+      }
+
+      updateStatus();
+      autoSaveInterval = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          cancelAutoSave();
+          const st = box.querySelector('#th-status');
+          if (st) {
+            st.textContent = 'Guardando automáticamente…';
+            st.style.color = '#3fb950';
+          }
+          sessionStorage.removeItem('tvdb_es_auto_open');
+          done.add(doneKey(epId, getActiveLang(), getActiveEntity()));
+          saveDone(done);
+          saveBtn.click();
+        } else {
+          updateStatus();
+        }
+      }, 1000);
+    }
+
     render();
     document.body.appendChild(box);
 
     document.addEventListener('keydown', (ev) => {
       if (ev.altKey && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && ev.code === 'KeyN') {
+        cancelAutoSave();
         const nextItem = nextPending(queue, done, epId);
         ev.preventDefault();
         if (nextItem) goNext(nextItem);
@@ -910,7 +994,13 @@
     if (entry && onFormPage && isAutoFill()) {
       setTimeout(() => {
         const res = fillForm(entry);
-        render(`Auto-rellenado (${res.msg}). Revisa y pulsa Guardar.`, res.ok ? '#3fb950' : '#f85149');
+        const alreadyDoneNow = done.has(doneKey(epId, getActiveLang(), getActiveEntity()));
+        if (res.ok && res.saveBtn && isAutoSave() && !alreadyDoneNow) {
+          render(`Auto-rellenado (${res.msg}).`, '#3fb950');
+          scheduleAutoSave(res.saveBtn, `Auto-rellenado (${res.msg})`);
+        } else {
+          render(`Auto-rellenado (${res.msg}). Revisa y pulsa Guardar.`, res.ok ? '#3fb950' : '#f85149');
+        }
       }, 250);
     }
   }
