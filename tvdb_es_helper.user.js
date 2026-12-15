@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TheTVDB - Asistente de traducciones ES (GitHub + CSV)
 // @namespace    https://github.com/ManuFA94/tvdb-es-helper
-// @version      2.4.0
+// @version      2.4.1
 // @description  Panel reutilizable para TheTVDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español y salta al siguiente episodio. Nunca envía el formulario automáticamente.
 // @updateURL    https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
@@ -403,6 +403,7 @@
       zIndex: '999999',
       width: '380px',
       maxWidth: '94vw',
+      boxSizing: 'border-box',
       background: '#161b22',
       color: '#e6edf3',
       border: '1px solid #30363d',
@@ -506,12 +507,12 @@
         box.innerHTML = `
           ${header}
           <div style="display:flex;gap:6px;margin-bottom:6px">
-            <input id="th-repo-url" type="text" value="${getRepoRaw()}" style="${inputStyle};flex:1;font-size:11px" />
-            <button id="th-sync" style="${btnStyle}">Sincronizar</button>
+            <input id="th-repo-url" type="text" value="${getRepoRaw()}" style="${inputStyle};flex:1;min-width:0;width:0;font-size:11px" />
+            <button id="th-sync" style="${btnStyle};flex-shrink:0">Sincronizar</button>
           </div>
           <div style="display:flex;gap:6px;margin-bottom:8px">
-            <select id="th-series-sel" style="${inputStyle};flex:1">${optionsHtml}</select>
-            <button id="th-load-series" style="${primaryStyle}" ${catalog.length ? '' : 'disabled'}>Cargar</button>
+            <select id="th-series-sel" style="${inputStyle};flex:1;min-width:0;width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis">${optionsHtml}</select>
+            <button id="th-load-series" style="${primaryStyle};flex-shrink:0" ${catalog.length ? '' : 'disabled'}>Cargar</button>
           </div>
           <div style="font-size:11px;color:${statusColor || '#8b949e'};min-height:14px">${
             statusMsg || 'Sincroniza index.json y elige una serie para cargar su cola.'
