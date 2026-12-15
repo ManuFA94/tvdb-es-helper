@@ -553,6 +553,34 @@
       "tvdbId": 404491,
       "episodes": 68,
       "file": "series/spidey_y_su_superequipo.csv"
+    },
+    {
+      "slug": "los_pinguinos_de_madagascar_parte_2",
+      "title": "Los Pingüinos de Madagascar (Parte 2)",
+      "tvdbId": 85075,
+      "episodes": 69,
+      "file": "series/los_pinguinos_de_madagascar_parte_2.csv"
+    },
+    {
+      "slug": "los_pinguinos_de_madagascar_parte_1",
+      "title": "Los Pingüinos de Madagascar (Parte 1)",
+      "tvdbId": 85075,
+      "episodes": 70,
+      "file": "series/los_pinguinos_de_madagascar_parte_1.csv"
+    },
+    {
+      "slug": "colgados_en_filadelfia_parte_2",
+      "title": "Colgados en Filadelfia (Parte 2)",
+      "tvdbId": 75805,
+      "episodes": 88,
+      "file": "series/colgados_en_filadelfia_parte_2.csv"
+    },
+    {
+      "slug": "colgados_en_filadelfia_parte_1",
+      "title": "Colgados en Filadelfia (Parte 1)",
+      "tvdbId": 75805,
+      "episodes": 89,
+      "file": "series/colgados_en_filadelfia_parte_1.csv"
     }
   ],
   "archived": [
