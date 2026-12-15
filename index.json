@@ -2,67 +2,11 @@
   "updated": "2026-12-15",
   "series": [
     {
-      "slug": "las_aventuras_de_tintin",
-      "title": "Las aventuras de Tintin",
-      "tvdbId": 72668,
-      "episodes": 38,
-      "file": "series/las_aventuras_de_tintin.csv"
-    },
-    {
-      "slug": "dos_chicas_sin_blanca",
-      "title": "Dos Chicas sin blanca",
-      "tvdbId": 248741,
-      "episodes": 21,
-      "file": "series/dos_chicas_sin_blanca.csv"
-    },
-    {
-      "slug": "pippi_calzaslargas",
-      "title": "Pippi Calzaslargas",
-      "tvdbId": 82818,
-      "episodes": 21,
-      "file": "series/pippi_calzaslargas.csv"
-    },
-    {
-      "slug": "midnight_diner_tokyo_stories",
-      "title": "Midnight Diner: Tokyo Stories",
-      "tvdbId": 441486,
-      "episodes": 23,
-      "file": "series/midnight_diner_tokyo_stories.csv"
-    },
-    {
-      "slug": "futurama",
-      "title": "Futurama",
-      "tvdbId": 73871,
-      "episodes": 24,
-      "file": "series/futurama.csv"
-    },
-    {
-      "slug": "tres_cuerpos",
-      "title": "Tres cuerpos",
-      "tvdbId": 421555,
-      "episodes": 24,
-      "file": "series/tres_cuerpos.csv"
-    },
-    {
       "slug": "puffin_rock_joined",
       "title": "Puffin Rock (Joined Order)",
       "tvdbId": 299994,
       "episodes": 26,
       "file": "series/puffin_rock_joined.csv"
-    },
-    {
-      "slug": "connections",
-      "title": "Connections",
-      "tvdbId": 78875,
-      "episodes": 45,
-      "file": "series/connections.csv"
-    },
-    {
-      "slug": "mickey_mouse",
-      "title": "Mickey Mouse",
-      "tvdbId": 346312,
-      "episodes": 48,
-      "file": "series/mickey_mouse.csv"
     },
     {
       "slug": "campeones_oliver_y_benji",
@@ -767,12 +711,76 @@
       "completed": "2026-12-15"
     },
     {
+      "slug": "dos_chicas_sin_blanca",
+      "title": "Dos Chicas sin blanca",
+      "tvdbId": 248741,
+      "episodes": 21,
+      "file": "archived/dos_chicas_sin_blanca.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "pippi_calzaslargas",
+      "title": "Pippi Calzaslargas",
+      "tvdbId": 82818,
+      "episodes": 21,
+      "file": "archived/pippi_calzaslargas.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "midnight_diner_tokyo_stories",
+      "title": "Midnight Diner: Tokyo Stories",
+      "tvdbId": 441486,
+      "episodes": 23,
+      "file": "archived/midnight_diner_tokyo_stories.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "futurama",
+      "title": "Futurama",
+      "tvdbId": 73871,
+      "episodes": 24,
+      "file": "archived/futurama.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "tres_cuerpos",
+      "title": "Tres cuerpos",
+      "tvdbId": 421555,
+      "episodes": 24,
+      "file": "archived/tres_cuerpos.csv",
+      "completed": "2026-12-15"
+    },
+    {
       "slug": "los_trotamusicos",
       "title": "Los trotamúsicos",
       "tvdbId": 250971,
       "episodes": 26,
       "file": "archived/los_trotamusicos.csv",
       "completed": "2026-12-14"
+    },
+    {
+      "slug": "las_aventuras_de_tintin",
+      "title": "Las aventuras de Tintin",
+      "tvdbId": 72668,
+      "episodes": 38,
+      "file": "archived/las_aventuras_de_tintin.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "connections",
+      "title": "Connections",
+      "tvdbId": 78875,
+      "episodes": 45,
+      "file": "archived/connections.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "mickey_mouse",
+      "title": "Mickey Mouse",
+      "tvdbId": 346312,
+      "episodes": 48,
+      "file": "archived/mickey_mouse.csv",
+      "completed": "2026-12-15"
     },
     {
       "slug": "diario_de_un_nomada_s01_s06",
