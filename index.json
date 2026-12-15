@@ -1,6 +1,35 @@
 {
   "updated": "2026-12-15",
-  "series": [],
+  "series": [
+    {
+      "slug": "anthony_bourdain_no_reservations_s00e06",
+      "title": "Anthony Bourdain: No Reservations (Especial S00E06)",
+      "tvdbId": 79668,
+      "episodes": 1,
+      "file": "series/anthony_bourdain_no_reservations_s00e06.csv"
+    },
+    {
+      "slug": "nathan_al_rescate_t2",
+      "title": "Nathan al rescate (S01E04)",
+      "tvdbId": 267002,
+      "episodes": 1,
+      "file": "series/nathan_al_rescate_t2.csv"
+    },
+    {
+      "slug": "scrubs_2026_t2",
+      "title": "Scrubs (2026) (S02E10)",
+      "tvdbId": 465690,
+      "episodes": 1,
+      "file": "series/scrubs_2026_t2.csv"
+    },
+    {
+      "slug": "puffin_rock_s03",
+      "title": "Puffin Rock (Temporada 3)",
+      "tvdbId": 299994,
+      "episodes": 21,
+      "file": "series/puffin_rock_s03.csv"
+    }
+  ],
   "archived": [
     {
       "slug": "bluey",
