@@ -44,6 +44,13 @@
       "file": "series/tres_cuerpos.csv"
     },
     {
+      "slug": "puffin_rock_joined",
+      "title": "Puffin Rock (Joined Order)",
+      "tvdbId": 299994,
+      "episodes": 26,
+      "file": "series/puffin_rock_joined.csv"
+    },
+    {
       "slug": "connections",
       "title": "Connections",
       "tvdbId": 78875,
