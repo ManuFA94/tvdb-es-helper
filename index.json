@@ -1,63 +1,6 @@
 {
   "updated": "2026-12-15",
-  "series": [
-    {
-      "slug": "spidey_y_su_superequipo_dvd_t4_t5",
-      "title": "Spidey y su Superequipo (DVD Order T4–T5)",
-      "tvdbId": 404491,
-      "episodes": 29,
-      "file": "series/spidey_y_su_superequipo_dvd_t4_t5.csv"
-    },
-    {
-      "slug": "lucky_luke",
-      "title": "Lucky Luke",
-      "tvdbId": 71558,
-      "episodes": 52,
-      "file": "series/lucky_luke.csv"
-    },
-    {
-      "slug": "los_pinguinos_de_madagascar_parte_2",
-      "title": "Los Pingüinos de Madagascar (Parte 2)",
-      "tvdbId": 85075,
-      "episodes": 69,
-      "file": "series/los_pinguinos_de_madagascar_parte_2.csv"
-    },
-    {
-      "slug": "los_pinguinos_de_madagascar_parte_1",
-      "title": "Los Pingüinos de Madagascar (Parte 1)",
-      "tvdbId": 85075,
-      "episodes": 70,
-      "file": "series/los_pinguinos_de_madagascar_parte_1.csv"
-    },
-    {
-      "slug": "detectives_animales",
-      "title": "Detectives animales",
-      "tvdbId": 418091,
-      "episodes": 77,
-      "file": "series/detectives_animales.csv"
-    },
-    {
-      "slug": "spidey_y_su_superequipo_dvd",
-      "title": "Spidey y su Superequipo (DVD Order T1–T3)",
-      "tvdbId": 404491,
-      "episodes": 84,
-      "file": "series/spidey_y_su_superequipo_dvd.csv"
-    },
-    {
-      "slug": "colgados_en_filadelfia_parte_2",
-      "title": "Colgados en Filadelfia (Parte 2)",
-      "tvdbId": 75805,
-      "episodes": 88,
-      "file": "series/colgados_en_filadelfia_parte_2.csv"
-    },
-    {
-      "slug": "colgados_en_filadelfia_parte_1",
-      "title": "Colgados en Filadelfia (Parte 1)",
-      "tvdbId": 75805,
-      "episodes": 89,
-      "file": "series/colgados_en_filadelfia_parte_1.csv"
-    }
-  ],
+  "series": [],
   "archived": [
     {
       "slug": "bluey",
@@ -760,6 +703,14 @@
       "completed": "2026-12-15"
     },
     {
+      "slug": "spidey_y_su_superequipo_dvd_t4_t5",
+      "title": "Spidey y su Superequipo (DVD Order T4–T5)",
+      "tvdbId": 404491,
+      "episodes": 29,
+      "file": "archived/spidey_y_su_superequipo_dvd_t4_t5.csv",
+      "completed": "2026-12-15"
+    },
+    {
       "slug": "las_aventuras_de_tintin",
       "title": "Las aventuras de Tintin",
       "tvdbId": 72668,
@@ -792,12 +743,36 @@
       "completed": "2026-12-15"
     },
     {
+      "slug": "lucky_luke",
+      "title": "Lucky Luke",
+      "tvdbId": 71558,
+      "episodes": 52,
+      "file": "archived/lucky_luke.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "los_pinguinos_de_madagascar_parte_2",
+      "title": "Los Pingüinos de Madagascar (Parte 2)",
+      "tvdbId": 85075,
+      "episodes": 69,
+      "file": "archived/los_pinguinos_de_madagascar_parte_2.csv",
+      "completed": "2026-12-15"
+    },
+    {
       "slug": "diario_de_un_nomada_s01_s06",
       "title": "Diario de un nómada (S01–S06)",
       "tvdbId": 428922,
       "episodes": 70,
       "file": "archived/diario_de_un_nomada_s01_s06.csv",
       "completed": "2026-12-14"
+    },
+    {
+      "slug": "los_pinguinos_de_madagascar_parte_1",
+      "title": "Los Pingüinos de Madagascar (Parte 1)",
+      "tvdbId": 85075,
+      "episodes": 70,
+      "file": "archived/los_pinguinos_de_madagascar_parte_1.csv",
+      "completed": "2026-12-15"
     },
     {
       "slug": "diario_de_un_nomada_s07_s11",
@@ -808,12 +783,44 @@
       "completed": "2026-12-14"
     },
     {
+      "slug": "detectives_animales",
+      "title": "Detectives animales",
+      "tvdbId": 418091,
+      "episodes": 77,
+      "file": "archived/detectives_animales.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "spidey_y_su_superequipo_dvd",
+      "title": "Spidey y su Superequipo (DVD Order T1–T3)",
+      "tvdbId": 404491,
+      "episodes": 84,
+      "file": "archived/spidey_y_su_superequipo_dvd.csv",
+      "completed": "2026-12-15"
+    },
+    {
       "slug": "que_grande_es_el_cine_2003_2005",
       "title": "¡Qué grande es el cine! (2003–2005)",
       "tvdbId": 344943,
       "episodes": 86,
       "file": "archived/que_grande_es_el_cine_2003_2005.csv",
       "completed": "2026-12-14"
+    },
+    {
+      "slug": "colgados_en_filadelfia_parte_2",
+      "title": "Colgados en Filadelfia (Parte 2)",
+      "tvdbId": 75805,
+      "episodes": 88,
+      "file": "archived/colgados_en_filadelfia_parte_2.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "colgados_en_filadelfia_parte_1",
+      "title": "Colgados en Filadelfia (Parte 1)",
+      "tvdbId": 75805,
+      "episodes": 89,
+      "file": "archived/colgados_en_filadelfia_parte_1.csv",
+      "completed": "2026-12-15"
     },
     {
       "slug": "que_grande_es_el_cine_1996_1998",
