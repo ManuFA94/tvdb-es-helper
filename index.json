@@ -1,6 +1,751 @@
 {
   "updated": "2026-12-15",
-  "series": [],
+  "series": [
+    {
+      "slug": "_fichas_de_series_es_tanda2",
+      "title": "[FICHAS DE SERIE] Sinopsis principales ES (Tanda 2)",
+      "tvdbId": 0,
+      "lang": "spa",
+      "entity": "series",
+      "episodes": 29,
+      "file": "series/_fichas_de_series_es_tanda2.csv"
+    },
+    {
+      "slug": "bob_s_burgers",
+      "title": "Bob's Burgers",
+      "tvdbId": 194031,
+      "episodes": 1,
+      "file": "series/bob_s_burgers.csv"
+    },
+    {
+      "slug": "daniel_sloss_live_shows",
+      "title": "Daniel Sloss: Live Shows",
+      "tvdbId": 352188,
+      "episodes": 1,
+      "file": "series/daniel_sloss_live_shows.csv"
+    },
+    {
+      "slug": "from_aristotle_to_hawking",
+      "title": "From Aristotle to Hawking",
+      "tvdbId": 264922,
+      "episodes": 1,
+      "file": "series/from_aristotle_to_hawking.csv"
+    },
+    {
+      "slug": "gravity_falls",
+      "title": "Gravity Falls",
+      "tvdbId": 259972,
+      "episodes": 1,
+      "file": "series/gravity_falls.csv"
+    },
+    {
+      "slug": "hannibal",
+      "title": "Hannibal",
+      "tvdbId": 259063,
+      "episodes": 1,
+      "file": "series/hannibal.csv"
+    },
+    {
+      "slug": "informe_robinson",
+      "title": "Informe Robinson",
+      "tvdbId": 158451,
+      "episodes": 1,
+      "file": "series/informe_robinson.csv"
+    },
+    {
+      "slug": "invencible_t2",
+      "title": "Invencible",
+      "tvdbId": 368207,
+      "episodes": 1,
+      "file": "series/invencible_t2.csv"
+    },
+    {
+      "slug": "nine_perfect_strangers",
+      "title": "Nine Perfect Strangers",
+      "tvdbId": 376815,
+      "episodes": 1,
+      "file": "series/nine_perfect_strangers.csv"
+    },
+    {
+      "slug": "operativo_lioness",
+      "title": "Operativo: Lioness",
+      "tvdbId": 388589,
+      "episodes": 1,
+      "file": "series/operativo_lioness.csv"
+    },
+    {
+      "slug": "ozark",
+      "title": "Ozark",
+      "tvdbId": 329089,
+      "episodes": 1,
+      "file": "series/ozark.csv"
+    },
+    {
+      "slug": "star_wars_la_remesa_mala",
+      "title": "Star Wars: La remesa mala",
+      "tvdbId": 385376,
+      "episodes": 1,
+      "file": "series/star_wars_la_remesa_mala.csv"
+    },
+    {
+      "slug": "the_afterparty",
+      "title": "The Afterparty",
+      "tvdbId": 384495,
+      "episodes": 1,
+      "file": "series/the_afterparty.csv"
+    },
+    {
+      "slug": "the_bear",
+      "title": "The Bear",
+      "tvdbId": 403294,
+      "episodes": 1,
+      "file": "series/the_bear.csv"
+    },
+    {
+      "slug": "the_boys",
+      "title": "The Boys",
+      "tvdbId": 355567,
+      "episodes": 1,
+      "file": "series/the_boys.csv"
+    },
+    {
+      "slug": "the_sorrow_and_the_pity",
+      "title": "The Sorrow and the Pity",
+      "tvdbId": 464428,
+      "episodes": 1,
+      "file": "series/the_sorrow_and_the_pity.csv"
+    },
+    {
+      "slug": "tres_cuerpos_t2",
+      "title": "Tres cuerpos",
+      "tvdbId": 421555,
+      "episodes": 1,
+      "file": "series/tres_cuerpos_t2.csv"
+    },
+    {
+      "slug": "un_caballero_en_moscu",
+      "title": "Un caballero en Moscú",
+      "tvdbId": 417619,
+      "episodes": 1,
+      "file": "series/un_caballero_en_moscu.csv"
+    },
+    {
+      "slug": "que_pasaria_si",
+      "title": "¿Qué pasaría si...?",
+      "tvdbId": 367147,
+      "episodes": 1,
+      "file": "series/que_pasaria_si.csv"
+    },
+    {
+      "slug": "american_murder_gabby_petito",
+      "title": "American Murder: Gabby Petito",
+      "tvdbId": 459466,
+      "episodes": 2,
+      "file": "series/american_murder_gabby_petito.csv"
+    },
+    {
+      "slug": "cult_massacre_one_day_in_jonestown",
+      "title": "Cult Massacre: One Day In Jonestown",
+      "tvdbId": 450570,
+      "episodes": 2,
+      "file": "series/cult_massacre_one_day_in_jonestown.csv"
+    },
+    {
+      "slug": "entre_las_llamas_la_hija_perdida",
+      "title": "Entre las llamas: La hija perdida",
+      "tvdbId": 453315,
+      "episodes": 2,
+      "file": "series/entre_las_llamas_la_hija_perdida.csv"
+    },
+    {
+      "slug": "george_harrison_living_in_the_material_world",
+      "title": "George Harrison: Living in the Material World",
+      "tvdbId": 470444,
+      "episodes": 2,
+      "file": "series/george_harrison_living_in_the_material_world.csv"
+    },
+    {
+      "slug": "mono_malo",
+      "title": "Mono malo",
+      "tvdbId": 408436,
+      "episodes": 2,
+      "file": "series/mono_malo.csv"
+    },
+    {
+      "slug": "perdidos",
+      "title": "Perdidos",
+      "tvdbId": 73739,
+      "episodes": 2,
+      "file": "series/perdidos.csv"
+    },
+    {
+      "slug": "solo_asesinatos_en_el_edificio",
+      "title": "Solo asesinatos en el edificio",
+      "tvdbId": 399959,
+      "episodes": 2,
+      "file": "series/solo_asesinatos_en_el_edificio.csv"
+    },
+    {
+      "slug": "a_history_of_horror_with_mark_gatiss",
+      "title": "A History of Horror with Mark Gatiss",
+      "tvdbId": 197081,
+      "episodes": 3,
+      "file": "series/a_history_of_horror_with_mark_gatiss.csv"
+    },
+    {
+      "slug": "bailar_para_el_diablo_la_secta_de_7m_en_tiktok",
+      "title": "Bailar para el diablo. La secta de 7M en TikTok",
+      "tvdbId": 449674,
+      "episodes": 3,
+      "file": "series/bailar_para_el_diablo_la_secta_de_7m_en_tiktok.csv"
+    },
+    {
+      "slug": "comando_monster",
+      "title": "Comando Monster",
+      "tvdbId": 430518,
+      "episodes": 3,
+      "file": "series/comando_monster.csv"
+    },
+    {
+      "slug": "como_sobrevivimos_a_la_caida_de_los_black_hawk",
+      "title": "Cómo sobrevivimos a la caída de los Black Hawk",
+      "tvdbId": 459014,
+      "episodes": 3,
+      "file": "series/como_sobrevivimos_a_la_caida_de_los_black_hawk.csv"
+    },
+    {
+      "slug": "el_diablo_en_la_familia_la_caida_de_ruby_franke",
+      "title": "El diablo en la familia: La caída de Ruby Franke",
+      "tvdbId": 458636,
+      "episodes": 3,
+      "file": "series/el_diablo_en_la_familia_la_caida_de_ruby_franke.csv"
+    },
+    {
+      "slug": "exploring_quantum_history_with_brian_greene",
+      "title": "Exploring Quantum History With Brian Greene",
+      "tvdbId": 318900,
+      "episodes": 3,
+      "file": "series/exploring_quantum_history_with_brian_greene.csv"
+    },
+    {
+      "slug": "fred_and_rose_west_a_british_horror_story",
+      "title": "Fred and Rose West: A British Horror Story",
+      "tvdbId": 462666,
+      "episodes": 3,
+      "file": "series/fred_and_rose_west_a_british_horror_story.csv"
+    },
+    {
+      "slug": "la_tormenta_del_siglo_de_stephen_king",
+      "title": "La Tormenta del Siglo de Stephen King",
+      "tvdbId": 85538,
+      "episodes": 3,
+      "file": "series/la_tormenta_del_siglo_de_stephen_king.csv"
+    },
+    {
+      "slug": "mit_meinen_hei_en_tranen",
+      "title": "Mit meinen heißen Tränen",
+      "tvdbId": 345544,
+      "episodes": 3,
+      "file": "series/mit_meinen_hei_en_tranen.csv"
+    },
+    {
+      "slug": "taken_together_who_killed_lyric_and_elizabeth",
+      "title": "Taken Together: Who Killed Lyric and Elizabeth?",
+      "tvdbId": 452559,
+      "episodes": 3,
+      "file": "series/taken_together_who_killed_lyric_and_elizabeth.csv"
+    },
+    {
+      "slug": "asesinato_en_middle_beach",
+      "title": "Asesinato en Middle Beach",
+      "tvdbId": 389941,
+      "episodes": 4,
+      "file": "series/asesinato_en_middle_beach.csv"
+    },
+    {
+      "slug": "atentado_en_londres",
+      "title": "Atentado en Londres",
+      "tvdbId": 453616,
+      "episodes": 4,
+      "file": "series/atentado_en_londres.csv"
+    },
+    {
+      "slug": "brawn_gp_una_escuderia_imposible",
+      "title": "Brawn GP: una escudería imposible",
+      "tvdbId": 438650,
+      "episodes": 4,
+      "file": "series/brawn_gp_una_escuderia_imposible.csv"
+    },
+    {
+      "slug": "circulo_cerrado",
+      "title": "Círculo cerrado",
+      "tvdbId": 409142,
+      "episodes": 4,
+      "file": "series/circulo_cerrado.csv"
+    },
+    {
+      "slug": "ed_sheeran_the_sum_of_it_all",
+      "title": "Ed Sheeran: The Sum of It All",
+      "tvdbId": 432644,
+      "episodes": 4,
+      "file": "series/ed_sheeran_the_sum_of_it_all.csv"
+    },
+    {
+      "slug": "el_destripador_de_yorkshire",
+      "title": "El destripador de Yorkshire",
+      "tvdbId": 392096,
+      "episodes": 4,
+      "file": "series/el_destripador_de_yorkshire.csv"
+    },
+    {
+      "slug": "el_imperio_de_los_chimpances",
+      "title": "El imperio de los chimpancés",
+      "tvdbId": 432868,
+      "episodes": 4,
+      "file": "series/el_imperio_de_los_chimpances.csv"
+    },
+    {
+      "slug": "el_monstruo_de_florencia",
+      "title": "El monstruo de Florencia",
+      "tvdbId": 440698,
+      "episodes": 4,
+      "file": "series/el_monstruo_de_florencia.csv"
+    },
+    {
+      "slug": "el_tejido_del_cosmos",
+      "title": "El tejido del cosmos",
+      "tvdbId": 257422,
+      "episodes": 4,
+      "file": "series/el_tejido_del_cosmos.csv"
+    },
+    {
+      "slug": "gilly_and_keeves",
+      "title": "Gilly and Keeves",
+      "tvdbId": 410071,
+      "episodes": 4,
+      "file": "series/gilly_and_keeves.csv"
+    },
+    {
+      "slug": "hasta_que_te_mate",
+      "title": "Hasta que te mate",
+      "tvdbId": 431155,
+      "episodes": 4,
+      "file": "series/hasta_que_te_mate.csv"
+    },
+    {
+      "slug": "james_acaster_repertoire",
+      "title": "James Acaster: Repertoire",
+      "tvdbId": 345143,
+      "episodes": 4,
+      "file": "series/james_acaster_repertoire.csv"
+    },
+    {
+      "slug": "ladron_de_guante_blanco",
+      "title": "Ladrón de Guante Blanco",
+      "tvdbId": 108611,
+      "episodes": 4,
+      "file": "series/ladron_de_guante_blanco.csv"
+    },
+    {
+      "slug": "siete_mundos_un_planeta",
+      "title": "Siete mundos, un planeta",
+      "tvdbId": 359251,
+      "episodes": 4,
+      "file": "series/siete_mundos_un_planeta.csv"
+    },
+    {
+      "slug": "sticks_cracks_del_golf",
+      "title": "Sticks: Cracks del golf",
+      "tvdbId": 455562,
+      "episodes": 4,
+      "file": "series/sticks_cracks_del_golf.csv"
+    },
+    {
+      "slug": "the_defiant_ones",
+      "title": "The Defiant Ones",
+      "tvdbId": 329079,
+      "episodes": 4,
+      "file": "series/the_defiant_ones.csv"
+    },
+    {
+      "slug": "desde_otro_lugar",
+      "title": "Desde Otro Lugar",
+      "tvdbId": 371820,
+      "episodes": 5,
+      "file": "series/desde_otro_lugar.csv"
+    },
+    {
+      "slug": "ladrones_de_drogas",
+      "title": "Ladrones de drogas",
+      "tvdbId": 423332,
+      "episodes": 5,
+      "file": "series/ladrones_de_drogas.csv"
+    },
+    {
+      "slug": "las_buenas_madres",
+      "title": "Las buenas madres",
+      "tvdbId": 427457,
+      "episodes": 5,
+      "file": "series/las_buenas_madres.csv"
+    },
+    {
+      "slug": "the_big_cigar_la_gran_fuga",
+      "title": "The Big Cigar: la gran fuga",
+      "tvdbId": 418756,
+      "episodes": 5,
+      "file": "series/the_big_cigar_la_gran_fuga.csv"
+    },
+    {
+      "slug": "the_office_us",
+      "title": "The Office (US)",
+      "tvdbId": 73244,
+      "episodes": 5,
+      "file": "series/the_office_us.csv"
+    },
+    {
+      "slug": "the_yara_gambirasio_case_beyond_reasonable_doubt",
+      "title": "The Yara Gambirasio Case: Beyond Reasonable Doubt",
+      "tvdbId": 451914,
+      "episodes": 5,
+      "file": "series/the_yara_gambirasio_case_beyond_reasonable_doubt.csv"
+    },
+    {
+      "slug": "tokyo_vice",
+      "title": "Tokyo Vice",
+      "tvdbId": 366624,
+      "episodes": 5,
+      "file": "series/tokyo_vice.csv"
+    },
+    {
+      "slug": "believer_with_reza_aslan",
+      "title": "Believer with Reza Aslan",
+      "tvdbId": 324634,
+      "episodes": 6,
+      "file": "series/believer_with_reza_aslan.csv"
+    },
+    {
+      "slug": "ironheart",
+      "title": "Ironheart",
+      "tvdbId": 393204,
+      "episodes": 6,
+      "file": "series/ironheart.csv"
+    },
+    {
+      "slug": "john_carpenter_s_suburban_screams",
+      "title": "John Carpenter's Suburban Screams",
+      "tvdbId": 439561,
+      "episodes": 6,
+      "file": "series/john_carpenter_s_suburban_screams.csv"
+    },
+    {
+      "slug": "long_way_down",
+      "title": "Long way down",
+      "tvdbId": 80731,
+      "episodes": 6,
+      "file": "series/long_way_down.csv"
+    },
+    {
+      "slug": "long_way_round",
+      "title": "Long way round",
+      "tvdbId": 75233,
+      "episodes": 6,
+      "file": "series/long_way_round.csv"
+    },
+    {
+      "slug": "rey_lobo",
+      "title": "Rey lobo",
+      "tvdbId": 450945,
+      "episodes": 6,
+      "file": "series/rey_lobo.csv"
+    },
+    {
+      "slug": "the_jinx_el_gafe",
+      "title": "The Jinx (El gafe)",
+      "tvdbId": 289946,
+      "episodes": 6,
+      "file": "series/the_jinx_el_gafe.csv"
+    },
+    {
+      "slug": "wild_wild_country",
+      "title": "Wild Wild Country",
+      "tvdbId": 473667,
+      "episodes": 6,
+      "file": "series/wild_wild_country.csv"
+    },
+    {
+      "slug": "duster",
+      "title": "Duster",
+      "tvdbId": 381221,
+      "episodes": 7,
+      "file": "series/duster.csv"
+    },
+    {
+      "slug": "el_simpatizante",
+      "title": "El simpatizante",
+      "tvdbId": 406620,
+      "episodes": 7,
+      "file": "series/el_simpatizante.csv"
+    },
+    {
+      "slug": "government_cheese",
+      "title": "Government Cheese",
+      "tvdbId": 421809,
+      "episodes": 7,
+      "file": "series/government_cheese.csv"
+    },
+    {
+      "slug": "m_el_hijo_del_siglo",
+      "title": "M. El hijo del siglo",
+      "tvdbId": 427770,
+      "episodes": 7,
+      "file": "series/m_el_hijo_del_siglo.csv"
+    },
+    {
+      "slug": "no_digas_nada",
+      "title": "No digas nada",
+      "tvdbId": 445610,
+      "episodes": 7,
+      "file": "series/no_digas_nada.csv"
+    },
+    {
+      "slug": "the_keepers",
+      "title": "The Keepers",
+      "tvdbId": 327175,
+      "episodes": 7,
+      "file": "series/the_keepers.csv"
+    },
+    {
+      "slug": "colegio_abbott",
+      "title": "Colegio Abbott",
+      "tvdbId": 402910,
+      "episodes": 8,
+      "file": "series/colegio_abbott.csv"
+    },
+    {
+      "slug": "devil_in_disguise_john_wayne_gacy",
+      "title": "Devil in Disguise: John Wayne Gacy",
+      "tvdbId": 446150,
+      "episodes": 8,
+      "file": "series/devil_in_disguise_john_wayne_gacy.csv"
+    },
+    {
+      "slug": "el_jurado",
+      "title": "El Jurado",
+      "tvdbId": 432093,
+      "episodes": 8,
+      "file": "series/el_jurado.csv"
+    },
+    {
+      "slug": "expedientes_de_lo_inexplicable",
+      "title": "Expedientes de lo inexplicable",
+      "tvdbId": 447413,
+      "episodes": 8,
+      "file": "series/expedientes_de_lo_inexplicable.csv"
+    },
+    {
+      "slug": "fachadas",
+      "title": "Fachadas",
+      "tvdbId": 419779,
+      "episodes": 8,
+      "file": "series/fachadas.csv"
+    },
+    {
+      "slug": "legitima_defensa",
+      "title": "Legítima defensa",
+      "tvdbId": 451143,
+      "episodes": 8,
+      "file": "series/legitima_defensa.csv"
+    },
+    {
+      "slug": "suburr_terna",
+      "title": "Suburræterna",
+      "tvdbId": 425768,
+      "episodes": 8,
+      "file": "series/suburr_terna.csv"
+    },
+    {
+      "slug": "tomb_raider_la_leyenda_de_lara_croft",
+      "title": "Tomb Raider: La leyenda de Lara Croft",
+      "tvdbId": 409591,
+      "episodes": 8,
+      "file": "series/tomb_raider_la_leyenda_de_lara_croft.csv"
+    },
+    {
+      "slug": "tour_de_francia_en_el_corazon_del_peloton",
+      "title": "Tour de Francia. En el corazón del pelotón",
+      "tvdbId": 431800,
+      "episodes": 8,
+      "file": "series/tour_de_francia_en_el_corazon_del_peloton.csv"
+    },
+    {
+      "slug": "un_hombre_infiltrado",
+      "title": "Un hombre infiltrado",
+      "tvdbId": 445646,
+      "episodes": 8,
+      "file": "series/un_hombre_infiltrado.csv"
+    },
+    {
+      "slug": "under_the_bridge_el_asesinato_de_reena_virk",
+      "title": "Under the Bridge: El asesinato de Reena Virk",
+      "tvdbId": 425386,
+      "episodes": 8,
+      "file": "series/under_the_bridge_el_asesinato_de_reena_virk.csv"
+    },
+    {
+      "slug": "memoria_de_un_asesino",
+      "title": "Memoria de un asesino",
+      "tvdbId": 463592,
+      "episodes": 9,
+      "file": "series/memoria_de_un_asesino.csv"
+    },
+    {
+      "slug": "gannibal",
+      "title": "Gannibal",
+      "tvdbId": 411470,
+      "episodes": 10,
+      "file": "series/gannibal.csv"
+    },
+    {
+      "slug": "public_morals",
+      "title": "Public Morals",
+      "tvdbId": 281707,
+      "episodes": 10,
+      "file": "series/public_morals.csv"
+    },
+    {
+      "slug": "the_day_the_universe_changed",
+      "title": "The Day the Universe Changed",
+      "tvdbId": 79634,
+      "episodes": 10,
+      "file": "series/the_day_the_universe_changed.csv"
+    },
+    {
+      "slug": "normal_people",
+      "title": "Normal People",
+      "tvdbId": 371806,
+      "episodes": 11,
+      "file": "series/normal_people.csv"
+    },
+    {
+      "slug": "black_monday",
+      "title": "Black Monday",
+      "tvdbId": 349338,
+      "episodes": 12,
+      "file": "series/black_monday.csv"
+    },
+    {
+      "slug": "la_noche_ha_llegado",
+      "title": "La Noche Ha Llegado",
+      "tvdbId": 436644,
+      "episodes": 12,
+      "file": "series/la_noche_ha_llegado.csv"
+    },
+    {
+      "slug": "scavengers_reign",
+      "title": "Scavengers Reign",
+      "tvdbId": 421287,
+      "episodes": 12,
+      "file": "series/scavengers_reign.csv"
+    },
+    {
+      "slug": "through_the_darkness",
+      "title": "Through the Darkness",
+      "tvdbId": 413520,
+      "episodes": 12,
+      "file": "series/through_the_darkness.csv"
+    },
+    {
+      "slug": "english_teacher",
+      "title": "English Teacher",
+      "tvdbId": 421968,
+      "episodes": 14,
+      "file": "series/english_teacher.csv"
+    },
+    {
+      "slug": "lovesick",
+      "title": "Lovesick",
+      "tvdbId": 286126,
+      "episodes": 14,
+      "file": "series/lovesick.csv"
+    },
+    {
+      "slug": "hacks",
+      "title": "Hacks",
+      "tvdbId": 401582,
+      "episodes": 18,
+      "file": "series/hacks.csv"
+    },
+    {
+      "slug": "loot",
+      "title": "Loot",
+      "tvdbId": 417559,
+      "episodes": 19,
+      "file": "series/loot.csv"
+    },
+    {
+      "slug": "detroiters",
+      "title": "Detroiters",
+      "tvdbId": 320196,
+      "episodes": 20,
+      "file": "series/detroiters.csv"
+    },
+    {
+      "slug": "anatomia_de_grey",
+      "title": "Anatomía de Grey",
+      "tvdbId": 73762,
+      "episodes": 23,
+      "file": "series/anatomia_de_grey.csv"
+    },
+    {
+      "slug": "sobre_ruedas",
+      "title": "Sobre ruedas",
+      "tvdbId": 446718,
+      "episodes": 30,
+      "file": "series/sobre_ruedas.csv"
+    },
+    {
+      "slug": "hora_de_aventuras_parte_2",
+      "title": "Hora de aventuras (Parte 2)",
+      "tvdbId": 152831,
+      "episodes": 52,
+      "file": "series/hora_de_aventuras_parte_2.csv"
+    },
+    {
+      "slug": "hora_de_aventuras_parte_1",
+      "title": "Hora de aventuras (Parte 1)",
+      "tvdbId": 152831,
+      "episodes": 53,
+      "file": "series/hora_de_aventuras_parte_1.csv"
+    },
+    {
+      "slug": "anthony_bourdain_no_reservations_parte_1",
+      "title": "Anthony Bourdain: No Reservations (Parte 1)",
+      "tvdbId": 79668,
+      "episodes": 65,
+      "file": "series/anthony_bourdain_no_reservations_parte_1.csv"
+    },
+    {
+      "slug": "anthony_bourdain_no_reservations_parte_2",
+      "title": "Anthony Bourdain: No Reservations (Parte 2)",
+      "tvdbId": 79668,
+      "episodes": 65,
+      "file": "series/anthony_bourdain_no_reservations_parte_2.csv"
+    },
+    {
+      "slug": "brooklyn_nine_nine",
+      "title": "Brooklyn Nine-Nine",
+      "tvdbId": 269586,
+      "episodes": 66,
+      "file": "series/brooklyn_nine_nine.csv"
+    },
+    {
+      "slug": "anthony_bourdain_parts_unknown",
+      "title": "Anthony Bourdain: Parts Unknown",
+      "tvdbId": 264108,
+      "episodes": 86,
+      "file": "series/anthony_bourdain_parts_unknown.csv"
+    }
+  ],
   "archived": [
     {
       "slug": "bluey",
