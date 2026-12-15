@@ -2,122 +2,10 @@
   "updated": "2026-12-15",
   "series": [
     {
-      "slug": "maxima",
-      "title": "MÁXIMA",
-      "tvdbId": 440293,
-      "episodes": 10,
-      "file": "series/maxima.csv"
-    },
-    {
-      "slug": "the_americans",
-      "title": "The Americans",
-      "tvdbId": 261690,
-      "episodes": 10,
-      "file": "series/the_americans.csv"
-    },
-    {
-      "slug": "archer",
-      "title": "Archer",
-      "tvdbId": 110381,
-      "episodes": 11,
-      "file": "series/archer.csv"
-    },
-    {
-      "slug": "chad_powers",
-      "title": "Chad Powers",
-      "tvdbId": 446526,
-      "episodes": 11,
-      "file": "series/chad_powers.csv"
-    },
-    {
-      "slug": "las_esposas_cazadoras",
-      "title": "Las esposas cazadoras",
-      "tvdbId": 440472,
-      "episodes": 11,
-      "file": "series/las_esposas_cazadoras.csv"
-    },
-    {
-      "slug": "retorno_a_brideshead_1981",
-      "title": "Retorno a Brideshead (1981)",
-      "tvdbId": 71414,
-      "episodes": 11,
-      "file": "series/retorno_a_brideshead_1981.csv"
-    },
-    {
-      "slug": "adults",
-      "title": "Adults",
-      "tvdbId": 449390,
-      "episodes": 12,
-      "file": "series/adults.csv"
-    },
-    {
-      "slug": "mil_golpes",
-      "title": "Mil golpes",
-      "tvdbId": 423901,
-      "episodes": 12,
-      "file": "series/mil_golpes.csv"
-    },
-    {
-      "slug": "dark_winds",
-      "title": "Dark Winds",
-      "tvdbId": 406179,
-      "episodes": 15,
-      "file": "series/dark_winds.csv"
-    },
-    {
-      "slug": "backrooms",
-      "title": "Backrooms",
-      "tvdbId": 420847,
-      "episodes": 16,
-      "file": "series/backrooms.csv"
-    },
-    {
-      "slug": "la_granja_de_clarkson",
-      "title": "La granja de Clarkson",
-      "tvdbId": 378165,
-      "episodes": 16,
-      "file": "series/la_granja_de_clarkson.csv"
-    },
-    {
-      "slug": "bluey_cortos",
-      "title": "Bluey: Cortos",
-      "tvdbId": 451293,
-      "episodes": 18,
-      "file": "series/bluey_cortos.csv"
-    },
-    {
-      "slug": "el_jefe_de_kingstown",
-      "title": "El Jefe de Kingstown",
-      "tvdbId": 386630,
-      "episodes": 18,
-      "file": "series/el_jefe_de_kingstown.csv"
-    },
-    {
-      "slug": "scrubs",
-      "title": "Scrubs",
-      "tvdbId": 76156,
-      "episodes": 18,
-      "file": "series/scrubs.csv"
-    },
-    {
-      "slug": "scrubs_2026",
-      "title": "Scrubs (2026)",
-      "tvdbId": 465690,
-      "episodes": 18,
-      "file": "series/scrubs_2026.csv"
-    },
-    {
-      "slug": "nathan_al_rescate",
-      "title": "Nathan al rescate",
-      "tvdbId": 267002,
-      "episodes": 19,
-      "file": "series/nathan_al_rescate.csv"
-    },
-    {
       "slug": "las_aventuras_de_tintin",
       "title": "Las aventuras de Tintin",
       "tvdbId": 72668,
-      "episodes": 20,
+      "episodes": 38,
       "file": "series/las_aventuras_de_tintin.csv"
     },
     {
@@ -736,12 +624,140 @@
       "completed": "2026-12-15"
     },
     {
+      "slug": "maxima",
+      "title": "MÁXIMA",
+      "tvdbId": 440293,
+      "episodes": 10,
+      "file": "archived/maxima.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "the_americans",
+      "title": "The Americans",
+      "tvdbId": 261690,
+      "episodes": 10,
+      "file": "archived/the_americans.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "archer",
+      "title": "Archer",
+      "tvdbId": 110381,
+      "episodes": 11,
+      "file": "archived/archer.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "chad_powers",
+      "title": "Chad Powers",
+      "tvdbId": 446526,
+      "episodes": 11,
+      "file": "archived/chad_powers.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "las_esposas_cazadoras",
+      "title": "Las esposas cazadoras",
+      "tvdbId": 440472,
+      "episodes": 11,
+      "file": "archived/las_esposas_cazadoras.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "retorno_a_brideshead_1981",
+      "title": "Retorno a Brideshead (1981)",
+      "tvdbId": 71414,
+      "episodes": 11,
+      "file": "archived/retorno_a_brideshead_1981.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "adults",
+      "title": "Adults",
+      "tvdbId": 449390,
+      "episodes": 12,
+      "file": "archived/adults.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "mil_golpes",
+      "title": "Mil golpes",
+      "tvdbId": 423901,
+      "episodes": 12,
+      "file": "archived/mil_golpes.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "dark_winds",
+      "title": "Dark Winds",
+      "tvdbId": 406179,
+      "episodes": 15,
+      "file": "archived/dark_winds.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "backrooms",
+      "title": "Backrooms",
+      "tvdbId": 420847,
+      "episodes": 16,
+      "file": "archived/backrooms.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "la_granja_de_clarkson",
+      "title": "La granja de Clarkson",
+      "tvdbId": 378165,
+      "episodes": 16,
+      "file": "archived/la_granja_de_clarkson.csv",
+      "completed": "2026-12-15"
+    },
+    {
       "slug": "lol_last_one_laughing",
       "title": "LOL: Last One Laughing",
       "tvdbId": 357018,
       "episodes": 17,
       "file": "archived/lol_last_one_laughing.csv",
       "completed": "2026-12-14"
+    },
+    {
+      "slug": "bluey_cortos",
+      "title": "Bluey: Cortos",
+      "tvdbId": 451293,
+      "episodes": 18,
+      "file": "archived/bluey_cortos.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "el_jefe_de_kingstown",
+      "title": "El Jefe de Kingstown",
+      "tvdbId": 386630,
+      "episodes": 18,
+      "file": "archived/el_jefe_de_kingstown.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "scrubs",
+      "title": "Scrubs",
+      "tvdbId": 76156,
+      "episodes": 18,
+      "file": "archived/scrubs.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "scrubs_2026",
+      "title": "Scrubs (2026)",
+      "tvdbId": 465690,
+      "episodes": 18,
+      "file": "archived/scrubs_2026.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "nathan_al_rescate",
+      "title": "Nathan al rescate",
+      "tvdbId": 267002,
+      "episodes": 19,
+      "file": "archived/nathan_al_rescate.csv",
+      "completed": "2026-12-15"
     },
     {
       "slug": "los_trotamusicos",
