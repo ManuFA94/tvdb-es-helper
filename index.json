@@ -2,258 +2,6 @@
   "updated": "2026-12-15",
   "series": [
     {
-      "slug": "bluey",
-      "title": "Bluey",
-      "tvdbId": 353546,
-      "episodes": 1,
-      "file": "series/bluey.csv"
-    },
-    {
-      "slug": "homeland",
-      "title": "Homeland",
-      "tvdbId": 247897,
-      "episodes": 1,
-      "file": "series/homeland.csv"
-    },
-    {
-      "slug": "la_habitacion_del_crimen_misterios_del_verdadero_sherlock_holmes",
-      "title": "La habitación del crimen: Misterios del verdadero Sherlock Holmes",
-      "tvdbId": 80464,
-      "episodes": 1,
-      "file": "series/la_habitacion_del_crimen_misterios_del_verdadero_sherlock_holmes.csv"
-    },
-    {
-      "slug": "mienteme",
-      "title": "Miénteme",
-      "tvdbId": 83602,
-      "episodes": 1,
-      "file": "series/mienteme.csv"
-    },
-    {
-      "slug": "rick_y_morty",
-      "title": "Rick y Morty",
-      "tvdbId": 275274,
-      "episodes": 1,
-      "file": "series/rick_y_morty.csv"
-    },
-    {
-      "slug": "yo_claudio",
-      "title": "Yo, Claudio",
-      "tvdbId": 71046,
-      "episodes": 1,
-      "file": "series/yo_claudio.csv"
-    },
-    {
-      "slug": "como_conoci_a_vuestra_madre",
-      "title": "Cómo conocí a vuestra madre",
-      "tvdbId": 75760,
-      "episodes": 2,
-      "file": "series/como_conoci_a_vuestra_madre.csv"
-    },
-    {
-      "slug": "el_gabinete_de_curiosidades_de_guillermo_del_toro",
-      "title": "El gabinete de curiosidades de Guillermo del Toro",
-      "tvdbId": 409559,
-      "episodes": 2,
-      "file": "series/el_gabinete_de_curiosidades_de_guillermo_del_toro.csv"
-    },
-    {
-      "slug": "el_senor_de_los_anillos_los_anillos_de_poder",
-      "title": "El Señor de los Anillos: Los Anillos de Poder",
-      "tvdbId": 367506,
-      "episodes": 2,
-      "file": "series/el_senor_de_los_anillos_los_anillos_de_poder.csv"
-    },
-    {
-      "slug": "enjambre",
-      "title": "Enjambre",
-      "tvdbId": 430547,
-      "episodes": 2,
-      "file": "series/enjambre.csv"
-    },
-    {
-      "slug": "halt_and_catch_fire",
-      "title": "Halt and Catch Fire",
-      "tvdbId": 271910,
-      "episodes": 2,
-      "file": "series/halt_and_catch_fire.csv"
-    },
-    {
-      "slug": "los_ensayos",
-      "title": "Los ensayos",
-      "tvdbId": 405593,
-      "episodes": 2,
-      "file": "series/los_ensayos.csv"
-    },
-    {
-      "slug": "task",
-      "title": "Task",
-      "tvdbId": 451873,
-      "episodes": 2,
-      "file": "series/task.csv"
-    },
-    {
-      "slug": "taylor_swift_vs_scooter_braun_bad_blood",
-      "title": "Taylor Swift vs Scooter Braun: Bad Blood",
-      "tvdbId": 451309,
-      "episodes": 2,
-      "file": "series/taylor_swift_vs_scooter_braun_bad_blood.csv"
-    },
-    {
-      "slug": "brothers",
-      "title": "Brothers",
-      "tvdbId": 448114,
-      "episodes": 3,
-      "file": "series/brothers.csv"
-    },
-    {
-      "slug": "crashing_2017",
-      "title": "Crashing (2017)",
-      "tvdbId": 319153,
-      "episodes": 3,
-      "file": "series/crashing_2017.csv"
-    },
-    {
-      "slug": "inspector_morse",
-      "title": "Inspector Morse",
-      "tvdbId": 76582,
-      "episodes": 3,
-      "file": "series/inspector_morse.csv"
-    },
-    {
-      "slug": "invencible",
-      "title": "Invencible",
-      "tvdbId": 368207,
-      "episodes": 3,
-      "file": "series/invencible.csv"
-    },
-    {
-      "slug": "margo_tiene_problemas_de_dinero",
-      "title": "Margo tiene problemas de dinero",
-      "tvdbId": 445651,
-      "episodes": 3,
-      "file": "series/margo_tiene_problemas_de_dinero.csv"
-    },
-    {
-      "slug": "michael_jackson_el_veredicto",
-      "title": "Michael Jackson: El Veredicto",
-      "tvdbId": 478240,
-      "episodes": 3,
-      "file": "series/michael_jackson_el_veredicto.csv"
-    },
-    {
-      "slug": "mourinho",
-      "title": "MOURINHO",
-      "tvdbId": 447580,
-      "episodes": 3,
-      "file": "series/mourinho.csv"
-    },
-    {
-      "slug": "pompeya_antes_del_desastre_con_tom_hiddleston",
-      "title": "Pompeya antes del desastre, con Tom Hiddleston",
-      "tvdbId": 456869,
-      "episodes": 3,
-      "file": "series/pompeya_antes_del_desastre_con_tom_hiddleston.csv"
-    },
-    {
-      "slug": "ronaldinho",
-      "title": "Ronaldinho",
-      "tvdbId": 475363,
-      "episodes": 3,
-      "file": "series/ronaldinho.csv"
-    },
-    {
-      "slug": "the_idaho_murders_college_nightmare",
-      "title": "The Idaho Murders: College Nightmare",
-      "tvdbId": 480250,
-      "episodes": 3,
-      "file": "series/the_idaho_murders_college_nightmare.csv"
-    },
-    {
-      "slug": "yaga",
-      "title": "Yaga",
-      "tvdbId": 464467,
-      "episodes": 3,
-      "file": "series/yaga.csv"
-    },
-    {
-      "slug": "marines",
-      "title": "MARINES",
-      "tvdbId": 469353,
-      "episodes": 4,
-      "file": "series/marines.csv"
-    },
-    {
-      "slug": "marshals_una_historia_de_yellowstone",
-      "title": "Marshals: Una historia de Yellowstone",
-      "tvdbId": 463433,
-      "episodes": 4,
-      "file": "series/marshals_una_historia_de_yellowstone.csv"
-    },
-    {
-      "slug": "percy_jackson_y_los_dioses_del_olimpo",
-      "title": "Percy Jackson y los Dioses del Olimpo",
-      "tvdbId": 415151,
-      "episodes": 4,
-      "file": "series/percy_jackson_y_los_dioses_del_olimpo.csv"
-    },
-    {
-      "slug": "cupertino",
-      "title": "Cupertino",
-      "tvdbId": 463435,
-      "episodes": 5,
-      "file": "series/cupertino.csv"
-    },
-    {
-      "slug": "el_instituto",
-      "title": "El instituto",
-      "tvdbId": 451177,
-      "episodes": 5,
-      "file": "series/el_instituto.csv"
-    },
-    {
-      "slug": "fargo",
-      "title": "Fargo",
-      "tvdbId": 269613,
-      "episodes": 5,
-      "file": "series/fargo.csv"
-    },
-    {
-      "slug": "farsante",
-      "title": "Farsante",
-      "tvdbId": 455844,
-      "episodes": 5,
-      "file": "series/farsante.csv"
-    },
-    {
-      "slug": "lockerbie_en_busqueda_de_la_verdad",
-      "title": "Lockerbie: En búsqueda de la verdad",
-      "tvdbId": 455496,
-      "episodes": 5,
-      "file": "series/lockerbie_en_busqueda_de_la_verdad.csv"
-    },
-    {
-      "slug": "the_audacity",
-      "title": "The Audacity",
-      "tvdbId": 459000,
-      "episodes": 5,
-      "file": "series/the_audacity.csv"
-    },
-    {
-      "slug": "blue_lights",
-      "title": "Blue Lights",
-      "tvdbId": 400187,
-      "episodes": 6,
-      "file": "series/blue_lights.csv"
-    },
-    {
-      "slug": "blue_planet_iii",
-      "title": "Blue Planet III",
-      "tvdbId": 423909,
-      "episodes": 6,
-      "file": "series/blue_planet_iii.csv"
-    },
-    {
       "slug": "earthflight",
       "title": "Earthflight",
       "tvdbId": 254572,
@@ -594,6 +342,62 @@
   ],
   "archived": [
     {
+      "slug": "bluey",
+      "title": "Bluey",
+      "tvdbId": 353546,
+      "episodes": 1,
+      "file": "archived/bluey.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "homeland",
+      "title": "Homeland",
+      "tvdbId": 247897,
+      "episodes": 1,
+      "file": "archived/homeland.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "la_habitacion_del_crimen_misterios_del_verdadero_sherlock_holmes",
+      "title": "La habitación del crimen: Misterios del verdadero Sherlock Holmes",
+      "tvdbId": 80464,
+      "episodes": 1,
+      "file": "archived/la_habitacion_del_crimen_misterios_del_verdadero_sherlock_holmes.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "mienteme",
+      "title": "Miénteme",
+      "tvdbId": 83602,
+      "episodes": 1,
+      "file": "archived/mienteme.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "rick_y_morty",
+      "title": "Rick y Morty",
+      "tvdbId": 275274,
+      "episodes": 1,
+      "file": "archived/rick_y_morty.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "yo_claudio",
+      "title": "Yo, Claudio",
+      "tvdbId": 71046,
+      "episodes": 1,
+      "file": "archived/yo_claudio.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "como_conoci_a_vuestra_madre",
+      "title": "Cómo conocí a vuestra madre",
+      "tvdbId": 75760,
+      "episodes": 2,
+      "file": "archived/como_conoci_a_vuestra_madre.csv",
+      "completed": "2026-12-15"
+    },
+    {
       "slug": "el_asesino_de_tiktok",
       "title": "El Asesino de TikTok",
       "tvdbId": 473615,
@@ -602,12 +406,156 @@
       "completed": "2026-12-14"
     },
     {
+      "slug": "el_gabinete_de_curiosidades_de_guillermo_del_toro",
+      "title": "El gabinete de curiosidades de Guillermo del Toro",
+      "tvdbId": 409559,
+      "episodes": 2,
+      "file": "archived/el_gabinete_de_curiosidades_de_guillermo_del_toro.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "el_senor_de_los_anillos_los_anillos_de_poder",
+      "title": "El Señor de los Anillos: Los Anillos de Poder",
+      "tvdbId": 367506,
+      "episodes": 2,
+      "file": "archived/el_senor_de_los_anillos_los_anillos_de_poder.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "enjambre",
+      "title": "Enjambre",
+      "tvdbId": 430547,
+      "episodes": 2,
+      "file": "archived/enjambre.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "halt_and_catch_fire",
+      "title": "Halt and Catch Fire",
+      "tvdbId": 271910,
+      "episodes": 2,
+      "file": "archived/halt_and_catch_fire.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "los_ensayos",
+      "title": "Los ensayos",
+      "tvdbId": 405593,
+      "episodes": 2,
+      "file": "archived/los_ensayos.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "task",
+      "title": "Task",
+      "tvdbId": 451873,
+      "episodes": 2,
+      "file": "archived/task.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "taylor_swift_vs_scooter_braun_bad_blood",
+      "title": "Taylor Swift vs Scooter Braun: Bad Blood",
+      "tvdbId": 451309,
+      "episodes": 2,
+      "file": "archived/taylor_swift_vs_scooter_braun_bad_blood.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "brothers",
+      "title": "Brothers",
+      "tvdbId": 448114,
+      "episodes": 3,
+      "file": "archived/brothers.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "crashing_2017",
+      "title": "Crashing (2017)",
+      "tvdbId": 319153,
+      "episodes": 3,
+      "file": "archived/crashing_2017.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "inspector_morse",
+      "title": "Inspector Morse",
+      "tvdbId": 76582,
+      "episodes": 3,
+      "file": "archived/inspector_morse.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "invencible",
+      "title": "Invencible",
+      "tvdbId": 368207,
+      "episodes": 3,
+      "file": "archived/invencible.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "margo_tiene_problemas_de_dinero",
+      "title": "Margo tiene problemas de dinero",
+      "tvdbId": 445651,
+      "episodes": 3,
+      "file": "archived/margo_tiene_problemas_de_dinero.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "michael_jackson_el_veredicto",
+      "title": "Michael Jackson: El Veredicto",
+      "tvdbId": 478240,
+      "episodes": 3,
+      "file": "archived/michael_jackson_el_veredicto.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "mourinho",
+      "title": "MOURINHO",
+      "tvdbId": 447580,
+      "episodes": 3,
+      "file": "archived/mourinho.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "pompeya_antes_del_desastre_con_tom_hiddleston",
+      "title": "Pompeya antes del desastre, con Tom Hiddleston",
+      "tvdbId": 456869,
+      "episodes": 3,
+      "file": "archived/pompeya_antes_del_desastre_con_tom_hiddleston.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "ronaldinho",
+      "title": "Ronaldinho",
+      "tvdbId": 475363,
+      "episodes": 3,
+      "file": "archived/ronaldinho.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "the_idaho_murders_college_nightmare",
+      "title": "The Idaho Murders: College Nightmare",
+      "tvdbId": 480250,
+      "episodes": 3,
+      "file": "archived/the_idaho_murders_college_nightmare.csv",
+      "completed": "2026-12-15"
+    },
+    {
       "slug": "vincent_finch_10_anos_despues",
       "title": "Vincent Finch: 10 años después",
       "tvdbId": 471567,
       "episodes": 3,
       "file": "archived/vincent_finch_10_anos_despues.csv",
       "completed": "2026-12-14"
+    },
+    {
+      "slug": "yaga",
+      "title": "Yaga",
+      "tvdbId": 464467,
+      "episodes": 3,
+      "file": "archived/yaga.csv",
+      "completed": "2026-12-15"
     },
     {
       "slug": "la_peste_2024_es",
@@ -635,6 +583,30 @@
       "completed": "2026-12-14"
     },
     {
+      "slug": "marines",
+      "title": "MARINES",
+      "tvdbId": 469353,
+      "episodes": 4,
+      "file": "archived/marines.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "marshals_una_historia_de_yellowstone",
+      "title": "Marshals: Una historia de Yellowstone",
+      "tvdbId": 463433,
+      "episodes": 4,
+      "file": "archived/marshals_una_historia_de_yellowstone.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "percy_jackson_y_los_dioses_del_olimpo",
+      "title": "Percy Jackson y los Dioses del Olimpo",
+      "tvdbId": 415151,
+      "episodes": 4,
+      "file": "archived/percy_jackson_y_los_dioses_del_olimpo.csv",
+      "completed": "2026-12-15"
+    },
+    {
       "slug": "la_peste_2024_en",
       "title": "The Plague (2024) [EN]",
       "tvdbId": 446134,
@@ -642,6 +614,70 @@
       "episodes": 4,
       "file": "archived/la_peste_2024_en.csv",
       "completed": "2026-12-14"
+    },
+    {
+      "slug": "cupertino",
+      "title": "Cupertino",
+      "tvdbId": 463435,
+      "episodes": 5,
+      "file": "archived/cupertino.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "el_instituto",
+      "title": "El instituto",
+      "tvdbId": 451177,
+      "episodes": 5,
+      "file": "archived/el_instituto.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "fargo",
+      "title": "Fargo",
+      "tvdbId": 269613,
+      "episodes": 5,
+      "file": "archived/fargo.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "farsante",
+      "title": "Farsante",
+      "tvdbId": 455844,
+      "episodes": 5,
+      "file": "archived/farsante.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "lockerbie_en_busqueda_de_la_verdad",
+      "title": "Lockerbie: En búsqueda de la verdad",
+      "tvdbId": 455496,
+      "episodes": 5,
+      "file": "archived/lockerbie_en_busqueda_de_la_verdad.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "the_audacity",
+      "title": "The Audacity",
+      "tvdbId": 459000,
+      "episodes": 5,
+      "file": "archived/the_audacity.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "blue_lights",
+      "title": "Blue Lights",
+      "tvdbId": 400187,
+      "episodes": 6,
+      "file": "archived/blue_lights.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "blue_planet_iii",
+      "title": "Blue Planet III",
+      "tvdbId": 423909,
+      "episodes": 6,
+      "file": "archived/blue_planet_iii.csv",
+      "completed": "2026-12-15"
     },
     {
       "slug": "el_elegido",
