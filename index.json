@@ -93,18 +93,11 @@
       "file": "series/detectives_animales.csv"
     },
     {
-      "slug": "spidey_y_su_superequipo_parte_1",
-      "title": "Spidey y su Superequipo (Parte 1)",
+      "slug": "spidey_y_su_superequipo_dvd",
+      "title": "Spidey y su Superequipo (DVD Order)",
       "tvdbId": 404491,
-      "episodes": 78,
-      "file": "series/spidey_y_su_superequipo_parte_1.csv"
-    },
-    {
-      "slug": "spidey_y_su_superequipo_parte_2",
-      "title": "Spidey y su Superequipo (Parte 2)",
-      "tvdbId": 404491,
-      "episodes": 78,
-      "file": "series/spidey_y_su_superequipo_parte_2.csv"
+      "episodes": 84,
+      "file": "series/spidey_y_su_superequipo_dvd.csv"
     },
     {
       "slug": "colgados_en_filadelfia_parte_2",
