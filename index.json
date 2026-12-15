@@ -704,38 +704,6 @@
       "file": "series/sobre_ruedas.csv"
     },
     {
-      "slug": "campeones_s06_es",
-      "title": "Campeones: Oliver y Benji (S06 / Captain Tsubasa J) [ES]",
-      "tvdbId": 84045,
-      "lang": "spa",
-      "episodes": 47,
-      "file": "series/campeones_s06_es.csv"
-    },
-    {
-      "slug": "campeones_s06_en",
-      "title": "Captain Tsubasa (S06 / Captain Tsubasa J) [EN]",
-      "tvdbId": 84045,
-      "lang": "eng",
-      "episodes": 47,
-      "file": "series/campeones_s06_en.csv"
-    },
-    {
-      "slug": "los_fruittis_e41_e91_es",
-      "title": "Los Fruittis (S01E41–E91) [ES]",
-      "tvdbId": 209651,
-      "lang": "spa",
-      "episodes": 51,
-      "file": "series/los_fruittis_e41_e91_es.csv"
-    },
-    {
-      "slug": "los_fruittis_e41_e91_en",
-      "title": "The Fruitties (S01E41–E91) [EN]",
-      "tvdbId": 209651,
-      "lang": "eng",
-      "episodes": 51,
-      "file": "series/los_fruittis_e41_e91_en.csv"
-    },
-    {
       "slug": "hora_de_aventuras_parte_2",
       "title": "Hora de aventuras (Parte 2)",
       "tvdbId": 152831,
@@ -776,6 +744,38 @@
       "tvdbId": 264108,
       "episodes": 86,
       "file": "series/anthony_bourdain_parts_unknown.csv"
+    },
+    {
+      "slug": "campeones_s06_es",
+      "title": "Campeones: Oliver y Benji (S06 / Captain Tsubasa J) [ES]",
+      "tvdbId": 84045,
+      "lang": "spa",
+      "episodes": 47,
+      "file": "series/campeones_s06_es.csv"
+    },
+    {
+      "slug": "campeones_s06_en",
+      "title": "Captain Tsubasa (S06 / Captain Tsubasa J) [EN]",
+      "tvdbId": 84045,
+      "lang": "eng",
+      "episodes": 47,
+      "file": "series/campeones_s06_en.csv"
+    },
+    {
+      "slug": "los_fruittis_e41_e91_es",
+      "title": "Los Fruittis (S01E41–E91) [ES]",
+      "tvdbId": 209651,
+      "lang": "spa",
+      "episodes": 51,
+      "file": "series/los_fruittis_e41_e91_es.csv"
+    },
+    {
+      "slug": "los_fruittis_e41_e91_en",
+      "title": "The Fruitties (S01E41–E91) [EN]",
+      "tvdbId": 209651,
+      "lang": "eng",
+      "episodes": 51,
+      "file": "series/los_fruittis_e41_e91_en.csv"
     }
   ],
   "archived": [
