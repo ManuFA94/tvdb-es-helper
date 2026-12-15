@@ -2,32 +2,60 @@
   "updated": "2026-12-15",
   "series": [
     {
-      "slug": "anthony_bourdain_no_reservations_s00e06",
-      "title": "Anthony Bourdain: No Reservations (Especial S00E06)",
-      "tvdbId": 79668,
-      "episodes": 1,
-      "file": "series/anthony_bourdain_no_reservations_s00e06.csv"
+      "slug": "looney_tunes_esp_1933_1935",
+      "title": "Looney Tunes (Especiales y 1933–1935)",
+      "tvdbId": 72514,
+      "episodes": 95,
+      "file": "series/looney_tunes_esp_1933_1935.csv"
     },
     {
-      "slug": "nathan_al_rescate_t2",
-      "title": "Nathan al rescate (S01E04)",
-      "tvdbId": 267002,
-      "episodes": 1,
-      "file": "series/nathan_al_rescate_t2.csv"
+      "slug": "looney_tunes_1936_1940",
+      "title": "Looney Tunes (1936–1940)",
+      "tvdbId": 72514,
+      "episodes": 109,
+      "file": "series/looney_tunes_1936_1940.csv"
     },
     {
-      "slug": "scrubs_2026_t2",
-      "title": "Scrubs (2026) (S02E10)",
-      "tvdbId": 465690,
-      "episodes": 1,
-      "file": "series/scrubs_2026_t2.csv"
+      "slug": "looney_tunes_1941_1945",
+      "title": "Looney Tunes (1941–1945)",
+      "tvdbId": 72514,
+      "episodes": 99,
+      "file": "series/looney_tunes_1941_1945.csv"
     },
     {
-      "slug": "puffin_rock_s03",
-      "title": "Puffin Rock (Temporada 3)",
-      "tvdbId": 299994,
-      "episodes": 21,
-      "file": "series/puffin_rock_s03.csv"
+      "slug": "looney_tunes_1946_1950",
+      "title": "Looney Tunes (1946–1950)",
+      "tvdbId": 72514,
+      "episodes": 104,
+      "file": "series/looney_tunes_1946_1950.csv"
+    },
+    {
+      "slug": "looney_tunes_1951_1955",
+      "title": "Looney Tunes (1951–1955)",
+      "tvdbId": 72514,
+      "episodes": 107,
+      "file": "series/looney_tunes_1951_1955.csv"
+    },
+    {
+      "slug": "looney_tunes_1956_1961",
+      "title": "Looney Tunes (1956–1961)",
+      "tvdbId": 72514,
+      "episodes": 102,
+      "file": "series/looney_tunes_1956_1961.csv"
+    },
+    {
+      "slug": "looney_tunes_1962_1982",
+      "title": "Looney Tunes (1962–1982)",
+      "tvdbId": 72514,
+      "episodes": 113,
+      "file": "series/looney_tunes_1962_1982.csv"
+    },
+    {
+      "slug": "looney_tunes_1983_2014",
+      "title": "Looney Tunes (1983–2014)",
+      "tvdbId": 72514,
+      "episodes": 34,
+      "file": "series/looney_tunes_1983_2014.csv"
     }
   ],
   "archived": [
@@ -1783,6 +1811,38 @@
       "lang": "eng",
       "episodes": 51,
       "file": "archived/los_fruittis_e41_e91_en.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "anthony_bourdain_no_reservations_s00e06",
+      "title": "Anthony Bourdain: No Reservations (Especial S00E06)",
+      "tvdbId": 79668,
+      "episodes": 1,
+      "file": "archived/anthony_bourdain_no_reservations_s00e06.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "nathan_al_rescate_t2",
+      "title": "Nathan al rescate (S01E04)",
+      "tvdbId": 267002,
+      "episodes": 1,
+      "file": "archived/nathan_al_rescate_t2.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "scrubs_2026_t2",
+      "title": "Scrubs (2026) (S02E10)",
+      "tvdbId": 465690,
+      "episodes": 1,
+      "file": "archived/scrubs_2026_t2.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "puffin_rock_s03",
+      "title": "Puffin Rock (Temporada 3)",
+      "tvdbId": 299994,
+      "episodes": 21,
+      "file": "archived/puffin_rock_s03.csv",
       "completed": "2026-12-15"
     }
   ]
