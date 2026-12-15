@@ -9,6 +9,13 @@
       "file": "series/puffin_rock_joined.csv"
     },
     {
+      "slug": "spidey_y_su_superequipo_dvd_t4_t5",
+      "title": "Spidey y su Superequipo (DVD Order T4–T5)",
+      "tvdbId": 404491,
+      "episodes": 29,
+      "file": "series/spidey_y_su_superequipo_dvd_t4_t5.csv"
+    },
+    {
       "slug": "campeones_oliver_y_benji",
       "title": "Campeones: Oliver y Benji",
       "tvdbId": 84045,
@@ -45,7 +52,7 @@
     },
     {
       "slug": "spidey_y_su_superequipo_dvd",
-      "title": "Spidey y su Superequipo (DVD Order)",
+      "title": "Spidey y su Superequipo (DVD Order T1–T3)",
       "tvdbId": 404491,
       "episodes": 84,
       "file": "series/spidey_y_su_superequipo_dvd.csv"
