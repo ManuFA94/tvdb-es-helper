@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TheTVDB - Asistente de traducciones ES (GitHub + CSV)
 // @namespace    https://github.com/ManuFA94/tvdb-es-helper
-// @version      2.5.2
+// @version      2.5.3
 // @description  Panel reutilizable para TheTVDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español y salta al siguiente episodio. Nunca envía el formulario automáticamente.
 // @updateURL    https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
@@ -62,18 +62,38 @@
   const setAutoFill = (v) => localStorage.setItem(K_AUTO, v ? '1' : '0');
   const isMinimized = () => localStorage.getItem(K_MIN) === '1';
   const setMinimized = (v) => localStorage.setItem(K_MIN, v ? '1' : '0');
-  const getTpl = (lang, entity) => {
+  const extractEpSuffix = (tpl) => {
+    const m = (tpl || '').match(/\/episodes\/\{id\}(\/[^?#]*)/);
+    return m && m[1] ? m[1] : '';
+  };
+  const getEpSuffix = (lang) => {
+    const l = (lang || getActiveLang() || 'spa').toLowerCase();
+    const saved = localStorage.getItem(`${K_TPL}_suffix_${l}`);
+    if (saved) return saved;
+    const legacy = localStorage.getItem(`${K_TPL}_${l}`) || (l === 'spa' ? localStorage.getItem(K_TPL) || '' : '');
+    return extractEpSuffix(legacy);
+  };
+  const getTpl = (lang, entity, seriesSlug) => {
     const l = (lang || getActiveLang() || 'spa').toLowerCase();
     const ent = entity || getActiveEntity() || 'episode';
     if (ent === 'series') return localStorage.getItem(`${K_TPL}_series_${l}`) || '';
-    return localStorage.getItem(`${K_TPL}_${l}`) || (l === 'spa' ? localStorage.getItem(K_TPL) || '' : '');
+    const slug = seriesSlug !== undefined ? seriesSlug : getActiveSlug();
+    return slug ? localStorage.getItem(`${K_TPL}_ep_${slug}_${l}`) || '' : '';
   };
-  const saveTpl = (t, lang, entity) => {
+  const saveTpl = (t, lang, entity, seriesSlug) => {
     const l = (lang || getActiveLang() || 'spa').toLowerCase();
     const ent = entity || getActiveEntity() || 'episode';
     if (!t || !t.includes('{id}')) return;
-    if (ent === 'series') localStorage.setItem(`${K_TPL}_series_${l}`, t);
-    else localStorage.setItem(`${K_TPL}_${l}`, t);
+    if (ent === 'series') {
+      localStorage.setItem(`${K_TPL}_series_${l}`, t);
+      return;
+    }
+    const suffix = extractEpSuffix(t);
+    if (suffix) localStorage.setItem(`${K_TPL}_suffix_${l}`, suffix);
+    const slug = seriesSlug !== undefined ? seriesSlug : getActiveSlug();
+    if (slug) localStorage.setItem(`${K_TPL}_ep_${slug}_${l}`, t);
+    localStorage.removeItem(`${K_TPL}_${l}`);
+    if (l === 'spa') localStorage.removeItem(K_TPL);
   };
 
   // ── Parser CSV / JSON ─────────────────────────────────────────────────────
@@ -392,15 +412,31 @@
     return null;
   }
 
-  function buildNextUrl(nextId, epId) {
+  function buildNextUrl(nextId, epId, opts = {}) {
     const lang = getActiveLang();
     const ent = getActiveEntity();
-    const tpl = getTpl(lang, ent);
-    if (tpl) return tpl.replace('{id}', nextId);
-    if (epId && /translat|edit/i.test(location.href) && new RegExp(lang, 'i').test(location.href)) {
-      return location.href.replace(new RegExp(`/${epId}(?=[/?#]|$)`), `/${nextId}`);
+    const slug = opts.seriesSlug !== undefined ? opts.seriesSlug : getActiveSlug();
+    const onActiveSeriesPage = !!opts.onActiveSeriesPage;
+
+    if (ent === 'series') {
+      const tpl = getTpl(lang, ent);
+      if (tpl) return tpl.replace('{id}', nextId);
+      return `https://thetvdb.com/series/${nextId}/translate`;
     }
-    if (ent === 'series') return `https://thetvdb.com/series/${nextId}/translate`;
+
+    if (onActiveSeriesPage) {
+      const curSeriesMatch = location.pathname.match(/^(\/series\/[^/]+)\/episodes\//);
+      if (curSeriesMatch) {
+        const suffix = getEpSuffix(lang);
+        if (suffix) return `${location.origin}${curSeriesMatch[1]}/episodes/${nextId}${suffix}`;
+      }
+      if (epId && /translat|edit/i.test(location.href) && new RegExp(lang, 'i').test(location.href)) {
+        return location.href.replace(new RegExp(`/${epId}(?=[/?#]|$)`), `/${nextId}`);
+      }
+    }
+
+    const seriesTpl = getTpl(lang, ent, slug);
+    if (seriesTpl) return seriesTpl.replace('{id}', nextId);
     return `https://thetvdb.com/episodes/${nextId}`;
   }
 
@@ -418,6 +454,12 @@
     if (entry && onFormPage && /translat|edit/i.test(location.href) && new RegExp(getActiveLang(), 'i').test(location.href)) {
       const tpl = location.href.replace(new RegExp(`/${epId}(?=[/?#]|$)`), '/{id}');
       saveTpl(tpl, getActiveLang(), getActiveEntity());
+    } else if (entry && !onFormPage && getActiveEntity() === 'episode') {
+      const m = location.pathname.match(/^(\/series\/[^/]+)\/episodes\//);
+      const suffix = getEpSuffix(getActiveLang());
+      if (m && suffix) {
+        saveTpl(`${location.origin}${m[1]}/episodes/{id}${suffix}`, getActiveLang(), 'episode');
+      }
     }
 
     if (entry && !onFormPage && sessionStorage.getItem('tvdb_es_auto_open') === epId) {
@@ -490,11 +532,15 @@
       return null;
     }
 
-    function goNext(target) {
+    function goNext(target, opts = {}) {
       if (!target) return;
       sessionStorage.setItem('tvdb_es_auto_open', target.id);
       sessionStorage.removeItem(`tvdb_es_hopped_${target.id}`);
-      location.href = buildNextUrl(target.id, epId);
+      const switching = !!opts.switchingSeries;
+      location.href = buildNextUrl(target.id, epId, {
+        seriesSlug: resolveActiveSlug(),
+        onActiveSeriesPage: !switching && !!entry,
+      });
     }
 
     async function goNextSeries() {
@@ -525,7 +571,7 @@
 
           const firstPending = nextQueue.find((x) => !done.has(doneKey(x.id, nextLang, nextEntity)));
           if (firstPending) {
-            goNext(firstPending);
+            goNext(firstPending, { switchingSeries: true });
             return;
           }
           doneSeries.add(nextMeta.slug);
