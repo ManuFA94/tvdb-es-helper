@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         TheTVDB - Asistente de traducciones ES (GitHub + CSV)
 // @namespace    https://github.com/ManuFA94/tvdb-es-helper
-// @version      2.6.0
-// @description  Panel reutilizable para TheTVDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español, auto-guarda opcional tras 4s (cancelable con cualquier input) y salta al siguiente episodio con Alt+N.
+// @version      2.7.0
+// @description  Panel reutilizable para TheTVDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español, auto-guarda tras 4s (cancelable con cualquier input) y pasa automáticamente al siguiente episodio/serie.
 // @updateURL    https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @match        https://thetvdb.com/*
@@ -863,7 +863,7 @@
         </label>
         <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#8b949e;cursor:pointer">
           <input type="checkbox" id="th-autosave" ${isAutoSave() ? 'checked' : ''} />
-          Auto-guardar en 4s tras rellenar (cualquier tecla/clic cancela)
+          Auto-guardar (4s) + siguiente auto (cualquier tecla/clic cancela)
         </label>
       `;
 
@@ -904,6 +904,7 @@
         form.addEventListener('submit', () => {
           cancelAutoSave();
           sessionStorage.removeItem('tvdb_es_auto_open');
+          if (isAutoSave() && epId) sessionStorage.setItem('tvdb_es_just_saved', epId);
           done.add(doneKey(epId, getActiveLang(), getActiveEntity()));
           saveDone(done);
         });
@@ -969,11 +970,51 @@
             st.style.color = '#3fb950';
           }
           sessionStorage.removeItem('tvdb_es_auto_open');
+          if (epId) sessionStorage.setItem('tvdb_es_just_saved', epId);
           done.add(doneKey(epId, getActiveLang(), getActiveEntity()));
           saveDone(done);
           saveBtn.click();
         } else {
           updateStatus();
+        }
+      }, 1000);
+    }
+
+    function scheduleAutoNext() {
+      cancelAutoSave();
+      if (!isAutoSave()) return;
+      const nextItem = nextPending(queue, done, epId);
+      const nextSeriesMeta = !nextItem ? nextSeriesInCatalog() : null;
+      if (!nextItem && !nextSeriesMeta) {
+        render('¡Todas las series completadas!', '#3fb950');
+        return;
+      }
+      const label = nextItem ? nextItem.code : `serie ${nextSeriesMeta.title}`;
+      let remaining = 1;
+
+      const onUserInput = (ev) => {
+        if (!ev.isTrusted) return;
+        cancelAutoSave(`Guardado ✓ · Auto-siguiente pausado (pulsa Alt+N para ir a ${label}).`);
+      };
+
+      const evts = ['keydown', 'mousedown', 'pointerdown', 'wheel', 'touchstart'];
+      autoSaveListeners = evts.map((e) => [e, onUserInput]);
+      for (const [evt, fn] of autoSaveListeners) {
+        document.addEventListener(evt, fn, true);
+      }
+
+      const st = box.querySelector('#th-status');
+      if (st) {
+        st.textContent = `Guardado ✓ · Saltando a ${label} en ${remaining}s… (cualquier tecla/clic pausa)`;
+        st.style.color = '#3fb950';
+      }
+
+      autoSaveInterval = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          cancelAutoSave();
+          if (nextItem) goNext(nextItem);
+          else goNextSeries();
         }
       }, 1000);
     }
@@ -992,6 +1033,7 @@
     });
 
     if (entry && onFormPage && isAutoFill()) {
+      sessionStorage.removeItem('tvdb_es_just_saved');
       setTimeout(() => {
         const res = fillForm(entry);
         const alreadyDoneNow = done.has(doneKey(epId, getActiveLang(), getActiveEntity()));
@@ -1002,6 +1044,9 @@
           render(`Auto-rellenado (${res.msg}). Revisa y pulsa Guardar.`, res.ok ? '#3fb950' : '#f85149');
         }
       }, 250);
+    } else if (entry && !onFormPage && isAutoSave() && sessionStorage.getItem('tvdb_es_just_saved') === epId) {
+      sessionStorage.removeItem('tvdb_es_just_saved');
+      scheduleAutoNext();
     }
   }
 
