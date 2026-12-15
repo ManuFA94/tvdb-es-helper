@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TheTVDB - Asistente de traducciones ES (GitHub + CSV)
 // @namespace    https://github.com/ManuFA94/tvdb-es-helper
-// @version      2.5.1
+// @version      2.5.2
 // @description  Panel reutilizable para TheTVDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español y salta al siguiente episodio. Nunca envía el formulario automáticamente.
 // @updateURL    https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
@@ -335,17 +335,18 @@
     const ok = (!entry.title || !!titleEl) && (!entry.overview || !!overviewEl) && !overviewTooLong;
     if (ok) {
       const form = (overviewEl || titleEl)?.closest('form');
-      const saveBtn = form
-        ? [...form.querySelectorAll('button[type="submit"], input[type="submit"], button:not([type="button"])')].find(
-            (el) =>
-              !el.disabled &&
-              isVisible(el) &&
-              /save|guardar|submit|add|update/i.test(el.textContent || el.value || '')
-          ) ||
-          [...form.querySelectorAll('button[type="submit"], input[type="submit"]')].find(
-            (el) => !el.disabled && isVisible(el)
+      const isIgnoredBtn = (el) =>
+        /add\s+another|a[ñn]adir\s+otro|alias|cancel|delete|remove|reset/i.test(el.textContent || el.value || '');
+      const candidates = form
+        ? [...form.querySelectorAll('button[type="submit"], input[type="submit"], button:not([type="button"])')].filter(
+            (el) => !el.disabled && isVisible(el) && !isIgnoredBtn(el)
           )
-        : null;
+        : [];
+      const submitCandidates = candidates.filter((el) => el.type === 'submit');
+      const saveBtn =
+        candidates.find((el) => /\b(save|guardar|submit|update)\b/i.test((el.textContent || el.value || '').trim())) ||
+        submitCandidates[submitCandidates.length - 1] ||
+        null;
       if (saveBtn) {
         saveBtn.focus({ preventScroll: false });
         saveBtn.style.outline = '2px solid #3fb950';
