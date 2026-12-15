@@ -1,14 +1,6 @@
 {
   "updated": "2026-12-15",
-  "series": [
-    {
-      "slug": "perdidos_s06e02",
-      "title": "Perdidos (S06E02)",
-      "tvdbId": 73739,
-      "episodes": 1,
-      "file": "series/perdidos_s06e02.csv"
-    }
-  ],
+  "series": [],
   "archived": [
     {
       "slug": "bluey",
@@ -1858,6 +1850,14 @@
       "tvdbId": 72514,
       "episodes": 34,
       "file": "archived/looney_tunes_1983_2014.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "perdidos_s06e02",
+      "title": "Perdidos (S06E02)",
+      "tvdbId": 73739,
+      "episodes": 1,
+      "file": "archived/perdidos_s06e02.csv",
       "completed": "2026-12-15"
     }
   ]
