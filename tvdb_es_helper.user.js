@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TheTVDB - Asistente de traducciones ES (GitHub + CSV)
 // @namespace    https://github.com/ManuFA94/tvdb-es-helper
-// @version      2.4.2
+// @version      2.5.0
 // @description  Panel reutilizable para TheTVDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español y salta al siguiente episodio. Nunca envía el formulario automáticamente.
 // @updateURL    https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
@@ -23,6 +23,8 @@
   const K_REPO = 'tvdb_es_helper_repo_raw_v2';
   const K_CATALOG = 'tvdb_es_helper_catalog_v2';
   const K_ACTIVE_SERIES = 'tvdb_es_helper_active_series_v2';
+  const K_ACTIVE_SLUG = 'tvdb_es_helper_active_slug_v2';
+  const K_DONE_SERIES = 'tvdb_es_helper_done_series_v2';
   const K_ACTIVE_LANG = 'tvdb_es_helper_active_lang_v2';
   const K_ACTIVE_ENTITY = 'tvdb_es_helper_active_entity_v2';
 
@@ -48,6 +50,10 @@
   const setRepoRaw = (u) => localStorage.setItem(K_REPO, u.trim().replace(/\/+$/, ''));
   const getActiveSeries = () => localStorage.getItem(K_ACTIVE_SERIES) || '';
   const setActiveSeries = (s) => localStorage.setItem(K_ACTIVE_SERIES, s || '');
+  const getActiveSlug = () => localStorage.getItem(K_ACTIVE_SLUG) || '';
+  const setActiveSlug = (s) => localStorage.setItem(K_ACTIVE_SLUG, s || '');
+  const loadDoneSeries = () => new Set(loadJSON(K_DONE_SERIES, []));
+  const saveDoneSeries = (set) => localStorage.setItem(K_DONE_SERIES, JSON.stringify([...set]));
   const getActiveLang = () => localStorage.getItem(K_ACTIVE_LANG) || 'spa';
   const setActiveLang = (l) => localStorage.setItem(K_ACTIVE_LANG, (l || 'spa').toLowerCase());
   const getActiveEntity = () => localStorage.getItem(K_ACTIVE_ENTITY) || 'episode';
@@ -450,12 +456,77 @@
       'background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:6px;padding:5px 7px;font-size:12px;';
 
     let mode = queue.length === 0 ? 'github' : 'main'; // 'main' | 'github' | 'csv'
+    let doneSeries = loadDoneSeries();
+    let loadingNextSeries = false;
+
+    function resolveActiveSlug() {
+      const saved = getActiveSlug();
+      if (saved && catalog.some((s) => s.slug === saved)) return saved;
+      const byTitle = catalog.find((s) => s.title === getActiveSeries());
+      return byTitle ? byTitle.slug : '';
+    }
+
+    function nextSeriesInCatalog() {
+      if (!catalog.length) return null;
+      const curSlug = resolveActiveSlug();
+      const startIdx = curSlug ? catalog.findIndex((s) => s.slug === curSlug) : -1;
+      for (let i = startIdx + 1; i < catalog.length; i++) {
+        if (!doneSeries.has(catalog[i].slug)) return catalog[i];
+      }
+      for (let i = 0; i < startIdx; i++) {
+        if (!doneSeries.has(catalog[i].slug)) return catalog[i];
+      }
+      return null;
+    }
 
     function goNext(target) {
       if (!target) return;
       sessionStorage.setItem('tvdb_es_auto_open', target.id);
       sessionStorage.removeItem(`tvdb_es_hopped_${target.id}`);
       location.href = buildNextUrl(target.id, epId);
+    }
+
+    async function goNextSeries() {
+      if (loadingNextSeries) return;
+      const curSlug = resolveActiveSlug();
+      if (curSlug && queue.length > 0 && doneInQueueCount() >= queue.length) {
+        doneSeries.add(curSlug);
+        saveDoneSeries(doneSeries);
+      }
+      let nextMeta = nextSeriesInCatalog();
+      if (!nextMeta) {
+        render('¡Todas las series del catálogo completadas!', '#3fb950');
+        return;
+      }
+      loadingNextSeries = true;
+      try {
+        while (nextMeta) {
+          render(`Cargando siguiente serie: ${nextMeta.title}…`, '#8b949e');
+          const nextQueue = await fetchSeriesCSV(nextMeta);
+          const nextLang = (nextMeta.lang || 'spa').toLowerCase();
+          const nextEntity = nextMeta.entity === 'series' ? 'series' : 'episode';
+          queue = nextQueue;
+          saveQueue(queue);
+          setActiveSeries(nextMeta.title);
+          setActiveSlug(nextMeta.slug);
+          setActiveLang(nextLang);
+          setActiveEntity(nextEntity);
+
+          const firstPending = nextQueue.find((x) => !done.has(doneKey(x.id, nextLang, nextEntity)));
+          if (firstPending) {
+            goNext(firstPending);
+            return;
+          }
+          doneSeries.add(nextMeta.slug);
+          saveDoneSeries(doneSeries);
+          nextMeta = nextSeriesInCatalog();
+        }
+        render('¡Todas las series del catálogo completadas!', '#3fb950');
+      } catch (err) {
+        render(`Error al cargar siguiente serie: ${err.message}`, '#f85149');
+      } finally {
+        loadingNextSeries = false;
+      }
     }
 
     function doneInQueueCount() {
@@ -516,12 +587,14 @@
 
       // ── Vista GitHub ──────────────────────────────────────────────────────
       if (mode === 'github') {
-        const activeSlug = getActiveSeries();
+        const activeSlug = resolveActiveSlug();
         const optionsHtml = catalog.length
           ? catalog
               .map(
                 (s) =>
-                  `<option value="${s.slug}" ${s.title === activeSlug ? 'selected' : ''}>${s.title} (${s.episodes})</option>`
+                  `<option value="${s.slug}" ${s.slug === activeSlug ? 'selected' : ''}>${
+                    doneSeries.has(s.slug) ? '✓ ' : ''
+                  }${s.title} (${s.episodes})</option>`
               )
               .join('')
           : '<option value="">(Pulsa Sincronizar para cargar index.json)</option>';
@@ -562,6 +635,7 @@
             queue = await fetchSeriesCSV(meta);
             saveQueue(queue);
             setActiveSeries(meta.title);
+            setActiveSlug(meta.slug);
             setActiveLang(meta.lang || 'spa');
             setActiveEntity(meta.entity || 'episode');
             mode = 'main';
@@ -640,6 +714,7 @@
 
       // ── Vista Principal (página fuera de la cola) ─────────────────────────
       if (!entry) {
+        const nextSeriesMeta = !nextItem ? nextSeriesInCatalog() : null;
         box.innerHTML = `
           ${header}
           <div style="font-size:12px;color:${statusColor || '#8b949e'};margin-bottom:8px">
@@ -649,12 +724,15 @@
             ${
               nextItem
                 ? `<button id="th-next" style="${primaryStyle}" title="Atajo: Alt+N">Ir al siguiente (${nextItem.code}) → [Alt+N]</button>`
-                : `<span style="color:#3fb950">¡Todos los episodios de la cola completados!</span>`
+                : nextSeriesMeta
+                  ? `<button id="th-next-series" style="${primaryStyle};max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Atajo: Alt+N">Siguiente serie (${nextSeriesMeta.title}) → [Alt+N]</button>`
+                  : `<span style="color:#3fb950">¡Todas las series completadas!</span>`
             }
           </div>
         `;
         bindHeader();
         box.querySelector('#th-next')?.addEventListener('click', () => goNext(nextItem));
+        box.querySelector('#th-next-series')?.addEventListener('click', () => goNextSeries());
         return;
       }
 
@@ -663,6 +741,7 @@
       const activeEntity = getActiveEntity();
       const epDoneKey = doneKey(epId, activeLang, activeEntity);
       const isDone = done.has(epDoneKey);
+      const nextSeriesMeta = !nextItem ? nextSeriesInCatalog() : null;
       const transLink = !onFormPage ? findTranslationLink(epId, activeLang) : null;
       const fichaUrl = activeEntity === 'series'
         ? `https://thetvdb.com/series/${epId}/translate`
@@ -693,7 +772,9 @@
           ${
             nextItem
               ? `<button id="th-next" style="${btnStyle}" title="Atajo: Alt+N">Siguiente (${nextItem.code}) → [Alt+N]</button>`
-              : `<span style="color:#3fb950;font-size:12px">¡Último!</span>`
+              : nextSeriesMeta
+                ? `<button id="th-next-series" style="${primaryStyle};max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${nextSeriesMeta.title} — Atajo: Alt+N">Sig. serie (${nextSeriesMeta.title}) → [Alt+N]</button>`
+                : `<span style="color:#3fb950;font-size:12px">¡Todo completado!</span>`
           }
           <a href="${fichaUrl}" style="color:#8b949e;font-size:11px;margin-left:auto">Ficha</a>
         </div>
@@ -724,6 +805,7 @@
         render();
       });
       box.querySelector('#th-next')?.addEventListener('click', () => goNext(nextItem));
+      box.querySelector('#th-next-series')?.addEventListener('click', () => goNextSeries());
       box.querySelector('#th-auto').addEventListener('change', (ev) => {
         setAutoFill(ev.target.checked);
       });
@@ -744,9 +826,9 @@
     document.addEventListener('keydown', (ev) => {
       if (ev.altKey && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && ev.code === 'KeyN') {
         const nextItem = nextPending(queue, done, epId);
-        if (!nextItem) return;
         ev.preventDefault();
-        goNext(nextItem);
+        if (nextItem) goNext(nextItem);
+        else goNextSeries();
       }
     });
 
