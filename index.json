@@ -72,20 +72,6 @@
       "file": "series/lucky_luke.csv"
     },
     {
-      "slug": "detectives_animales",
-      "title": "Detectives animales",
-      "tvdbId": 418091,
-      "episodes": 59,
-      "file": "series/detectives_animales.csv"
-    },
-    {
-      "slug": "spidey_y_su_superequipo",
-      "title": "Spidey y su Superequipo",
-      "tvdbId": 404491,
-      "episodes": 68,
-      "file": "series/spidey_y_su_superequipo.csv"
-    },
-    {
       "slug": "los_pinguinos_de_madagascar_parte_2",
       "title": "Los Pingüinos de Madagascar (Parte 2)",
       "tvdbId": 85075,
@@ -98,6 +84,27 @@
       "tvdbId": 85075,
       "episodes": 70,
       "file": "series/los_pinguinos_de_madagascar_parte_1.csv"
+    },
+    {
+      "slug": "detectives_animales",
+      "title": "Detectives animales",
+      "tvdbId": 418091,
+      "episodes": 77,
+      "file": "series/detectives_animales.csv"
+    },
+    {
+      "slug": "spidey_y_su_superequipo_parte_1",
+      "title": "Spidey y su Superequipo (Parte 1)",
+      "tvdbId": 404491,
+      "episodes": 78,
+      "file": "series/spidey_y_su_superequipo_parte_1.csv"
+    },
+    {
+      "slug": "spidey_y_su_superequipo_parte_2",
+      "title": "Spidey y su Superequipo (Parte 2)",
+      "tvdbId": 404491,
+      "episodes": 78,
+      "file": "series/spidey_y_su_superequipo_parte_2.csv"
     },
     {
       "slug": "colgados_en_filadelfia_parte_2",
