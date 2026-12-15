@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TheTVDB - Asistente de traducciones ES (GitHub + CSV)
 // @namespace    https://github.com/ManuFA94/tvdb-es-helper
-// @version      2.5.4
+// @version      2.5.5
 // @description  Panel reutilizable para TheTVDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español y salta al siguiente episodio. Nunca envía el formulario automáticamente.
 // @updateURL    https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
@@ -451,6 +451,9 @@
 
     const initialFields = entry ? findTranslationFields() : { titleEl: null, overviewEl: null };
     const onFormPage = !!(initialFields.titleEl || initialFields.overviewEl);
+    if (entry && onFormPage) {
+      sessionStorage.removeItem('tvdb_es_auto_open');
+    }
     if (entry && onFormPage && /translat|edit/i.test(location.href) && new RegExp(getActiveLang(), 'i').test(location.href)) {
       const tpl = location.href.replace(new RegExp(`/${epId}(?=[/?#]|$)`), '/{id}');
       saveTpl(tpl, getActiveLang(), getActiveEntity());
@@ -462,7 +465,9 @@
       }
     }
 
-    if (entry && !onFormPage && sessionStorage.getItem('tvdb_es_auto_open') === epId) {
+    const alreadyDone = entry ? done.has(doneKey(epId, getActiveLang(), getActiveEntity())) : false;
+    const onTranslateSubpage = /\/translate\b/i.test(location.pathname);
+    if (entry && !onFormPage && !alreadyDone && !onTranslateSubpage && sessionStorage.getItem('tvdb_es_auto_open') === epId) {
       const hopKey = `tvdb_es_hopped_${epId}`;
       if (!sessionStorage.getItem(hopKey)) {
         let transLink = null;
@@ -883,6 +888,7 @@
         if (form.dataset.thHooked) return;
         form.dataset.thHooked = '1';
         form.addEventListener('submit', () => {
+          sessionStorage.removeItem('tvdb_es_auto_open');
           done.add(doneKey(epId, getActiveLang(), getActiveEntity()));
           saveDone(done);
         });
