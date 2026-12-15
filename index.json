@@ -2,25 +2,11 @@
   "updated": "2026-12-15",
   "series": [
     {
-      "slug": "puffin_rock_joined",
-      "title": "Puffin Rock (Joined Order)",
-      "tvdbId": 299994,
-      "episodes": 26,
-      "file": "series/puffin_rock_joined.csv"
-    },
-    {
       "slug": "spidey_y_su_superequipo_dvd_t4_t5",
       "title": "Spidey y su Superequipo (DVD Order T4–T5)",
       "tvdbId": 404491,
       "episodes": 29,
       "file": "series/spidey_y_su_superequipo_dvd_t4_t5.csv"
-    },
-    {
-      "slug": "campeones_oliver_y_benji",
-      "title": "Campeones: Oliver y Benji",
-      "tvdbId": 84045,
-      "episodes": 49,
-      "file": "series/campeones_oliver_y_benji.csv"
     },
     {
       "slug": "lucky_luke",
@@ -766,6 +752,14 @@
       "completed": "2026-12-14"
     },
     {
+      "slug": "puffin_rock_joined",
+      "title": "Puffin Rock (Joined Order)",
+      "tvdbId": 299994,
+      "episodes": 26,
+      "file": "archived/puffin_rock_joined.csv",
+      "completed": "2026-12-15"
+    },
+    {
       "slug": "las_aventuras_de_tintin",
       "title": "Las aventuras de Tintin",
       "tvdbId": 72668,
@@ -787,6 +781,14 @@
       "tvdbId": 346312,
       "episodes": 48,
       "file": "archived/mickey_mouse.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "campeones_oliver_y_benji",
+      "title": "Campeones: Oliver y Benji",
+      "tvdbId": 84045,
+      "episodes": 49,
+      "file": "archived/campeones_oliver_y_benji.csv",
       "completed": "2026-12-15"
     },
     {
