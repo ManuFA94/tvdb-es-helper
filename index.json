@@ -1,6 +1,28 @@
 {
   "updated": "2026-12-15",
-  "series": [],
+  "series": [
+    {
+      "slug": "colegio_abbott_s03e02",
+      "title": "Colegio Abbott (S03E02)",
+      "tvdbId": 402910,
+      "episodes": 1,
+      "file": "series/colegio_abbott_s03e02.csv"
+    },
+    {
+      "slug": "hora_de_aventuras_s07e15",
+      "title": "Hora de aventuras (S07E15)",
+      "tvdbId": 152831,
+      "episodes": 1,
+      "file": "series/hora_de_aventuras_s07e15.csv"
+    },
+    {
+      "slug": "perdidos_s06e18",
+      "title": "Perdidos (S06E18)",
+      "tvdbId": 73739,
+      "episodes": 1,
+      "file": "series/perdidos_s06e18.csv"
+    }
+  ],
   "archived": [
     {
       "slug": "bluey",
