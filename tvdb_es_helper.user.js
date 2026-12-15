@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TheTVDB - Asistente de traducciones ES (GitHub + CSV)
 // @namespace    https://github.com/ManuFA94/tvdb-es-helper
-// @version      2.5.0
+// @version      2.5.1
 // @description  Panel reutilizable para TheTVDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español y salta al siguiente episodio. Nunca envía el formulario automáticamente.
 // @updateURL    https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
@@ -313,16 +313,26 @@
       }
     }
 
+    const MAX_OVERVIEW_LEN = 1000;
+    let overviewTooLong = false;
     if (entry.overview) {
       if (overviewEl) {
         setNativeValue(overviewEl, entry.overview);
-        notes.push('sinopsis OK');
+        if (entry.overview.length > MAX_OVERVIEW_LEN) {
+          overviewTooLong = true;
+          overviewEl.style.outline = '2px solid #f85149';
+          overviewEl.style.outlineOffset = '2px';
+          notes.push(`⚠️ sinopsis ${entry.overview.length}/${MAX_OVERVIEW_LEN} (supera el límite)`);
+        } else {
+          overviewEl.style.outline = '';
+          notes.push(`sinopsis OK (${entry.overview.length}/${MAX_OVERVIEW_LEN})`);
+        }
       } else {
         notes.push('sinopsis NO encontrada');
       }
     }
 
-    const ok = (!entry.title || !!titleEl) && (!entry.overview || !!overviewEl);
+    const ok = (!entry.title || !!titleEl) && (!entry.overview || !!overviewEl) && !overviewTooLong;
     if (ok) {
       const form = (overviewEl || titleEl)?.closest('form');
       const saveBtn = form
