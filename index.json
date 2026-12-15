@@ -331,6 +331,15 @@
       "file": "series/the_westies.csv"
     },
     {
+      "slug": "_fichas_de_series_es",
+      "title": "[FICHAS DE SERIE] Sinopsis principales ES",
+      "tvdbId": 0,
+      "lang": "spa",
+      "entity": "series",
+      "episodes": 9,
+      "file": "series/_fichas_de_series_es.csv"
+    },
+    {
       "slug": "crime_in_progress",
       "title": "Crime in Progress",
       "tvdbId": 471523,

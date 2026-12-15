@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TheTVDB - Asistente de traducciones ES (GitHub + CSV)
 // @namespace    https://github.com/ManuFA94/tvdb-es-helper
-// @version      2.3.0
+// @version      2.4.0
 // @description  Panel reutilizable para TheTVDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español y salta al siguiente episodio. Nunca envía el formulario automáticamente.
 // @updateURL    https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
@@ -24,6 +24,7 @@
   const K_CATALOG = 'tvdb_es_helper_catalog_v2';
   const K_ACTIVE_SERIES = 'tvdb_es_helper_active_series_v2';
   const K_ACTIVE_LANG = 'tvdb_es_helper_active_lang_v2';
+  const K_ACTIVE_ENTITY = 'tvdb_es_helper_active_entity_v2';
 
   // ── Persistencia ──────────────────────────────────────────────────────────
   function loadJSON(key, fallback) {
@@ -49,17 +50,24 @@
   const setActiveSeries = (s) => localStorage.setItem(K_ACTIVE_SERIES, s || '');
   const getActiveLang = () => localStorage.getItem(K_ACTIVE_LANG) || 'spa';
   const setActiveLang = (l) => localStorage.setItem(K_ACTIVE_LANG, (l || 'spa').toLowerCase());
+  const getActiveEntity = () => localStorage.getItem(K_ACTIVE_ENTITY) || 'episode';
+  const setActiveEntity = (e) => localStorage.setItem(K_ACTIVE_ENTITY, e === 'series' ? 'series' : 'episode');
   const isAutoFill = () => localStorage.getItem(K_AUTO) !== '0';
   const setAutoFill = (v) => localStorage.setItem(K_AUTO, v ? '1' : '0');
   const isMinimized = () => localStorage.getItem(K_MIN) === '1';
   const setMinimized = (v) => localStorage.setItem(K_MIN, v ? '1' : '0');
-  const getTpl = (lang) => {
+  const getTpl = (lang, entity) => {
     const l = (lang || getActiveLang() || 'spa').toLowerCase();
+    const ent = entity || getActiveEntity() || 'episode';
+    if (ent === 'series') return localStorage.getItem(`${K_TPL}_series_${l}`) || '';
     return localStorage.getItem(`${K_TPL}_${l}`) || (l === 'spa' ? localStorage.getItem(K_TPL) || '' : '');
   };
-  const saveTpl = (t, lang) => {
+  const saveTpl = (t, lang, entity) => {
     const l = (lang || getActiveLang() || 'spa').toLowerCase();
-    if (t && t.includes('{id}')) localStorage.setItem(`${K_TPL}_${l}`, t);
+    const ent = entity || getActiveEntity() || 'episode';
+    if (!t || !t.includes('{id}')) return;
+    if (ent === 'series') localStorage.setItem(`${K_TPL}_series_${l}`, t);
+    else localStorage.setItem(`${K_TPL}_${l}`, t);
   };
 
   // ── Parser CSV / JSON ─────────────────────────────────────────────────────
@@ -168,7 +176,15 @@
   }
 
   // ── Utilidades DOM TheTVDB ────────────────────────────────────────────────
-  function currentEpisodeId() {
+  function currentTargetId(entity) {
+    const ent = entity || getActiveEntity() || 'episode';
+    if (ent === 'series') {
+      const m = location.pathname.match(/\/series\/(\d+)/);
+      if (m) return m[1];
+      const link = document.querySelector('a[href*="/series/"][href*="translat"]');
+      const m2 = link?.getAttribute('href')?.match(/\/series\/(\d+)/);
+      return m2 ? m2[1] : null;
+    }
     const m = location.pathname.match(/\/episodes\/(\d+)/);
     return m ? m[1] : null;
   }
@@ -317,30 +333,35 @@
     }
   }
 
-  function doneKey(id, lang) {
+  function doneKey(id, lang, entity) {
     const l = (lang || getActiveLang() || 'spa').toLowerCase();
+    const ent = entity || getActiveEntity() || 'episode';
+    if (ent === 'series') return `series:${l}:${id}`;
     return l === 'spa' ? String(id) : `${l}:${id}`;
   }
 
   function nextPending(queue, done, afterId) {
     const lang = getActiveLang();
+    const ent = getActiveEntity();
     const startIdx = afterId ? queue.findIndex((x) => x.id === afterId) : -1;
     for (let i = startIdx + 1; i < queue.length; i++) {
-      if (!done.has(doneKey(queue[i].id, lang))) return queue[i];
+      if (!done.has(doneKey(queue[i].id, lang, ent))) return queue[i];
     }
     for (let i = 0; i <= startIdx; i++) {
-      if (!done.has(doneKey(queue[i].id, lang))) return queue[i];
+      if (!done.has(doneKey(queue[i].id, lang, ent))) return queue[i];
     }
     return null;
   }
 
   function buildNextUrl(nextId, epId) {
     const lang = getActiveLang();
-    const tpl = getTpl(lang);
+    const ent = getActiveEntity();
+    const tpl = getTpl(lang, ent);
     if (tpl) return tpl.replace('{id}', nextId);
     if (epId && /translat|edit/i.test(location.href) && new RegExp(lang, 'i').test(location.href)) {
       return location.href.replace(new RegExp(`/${epId}(?=[/?#]|$)`), `/${nextId}`);
     }
+    if (ent === 'series') return `https://thetvdb.com/series/${nextId}/translate`;
     return `https://thetvdb.com/episodes/${nextId}`;
   }
 
@@ -349,7 +370,7 @@
     let queue = loadQueue();
     let done = loadDone();
     let catalog = loadCatalog();
-    const epId = currentEpisodeId();
+    const epId = currentTargetId(getActiveEntity());
     const byId = () => new Map(queue.map((x) => [x.id, x]));
     let entry = epId ? byId().get(epId) || null : null;
 
@@ -357,7 +378,7 @@
     const onFormPage = !!(initialFields.titleEl || initialFields.overviewEl);
     if (entry && onFormPage && /translat|edit/i.test(location.href) && new RegExp(getActiveLang(), 'i').test(location.href)) {
       const tpl = location.href.replace(new RegExp(`/${epId}(?=[/?#]|$)`), '/{id}');
-      saveTpl(tpl, getActiveLang());
+      saveTpl(tpl, getActiveLang(), getActiveEntity());
     }
 
     if (entry && !onFormPage && sessionStorage.getItem('tvdb_es_auto_open') === epId) {
@@ -416,7 +437,8 @@
 
     function doneInQueueCount() {
       const lang = getActiveLang();
-      return queue.filter((x) => done.has(doneKey(x.id, lang))).length;
+      const ent = getActiveEntity();
+      return queue.filter((x) => done.has(doneKey(x.id, lang, ent))).length;
     }
 
     function render(statusMsg, statusColor) {
@@ -518,8 +540,10 @@
             saveQueue(queue);
             setActiveSeries(meta.title);
             setActiveLang(meta.lang || 'spa');
+            setActiveEntity(meta.entity || 'episode');
             mode = 'main';
-            render(`Cargados ${queue.length} episodios de ${meta.title} (${(meta.lang || 'spa').toUpperCase()}).`, '#3fb950');
+            const entLabel = meta.entity === 'series' ? 'fichas de serie' : 'episodios';
+            render(`Cargados ${queue.length} ${entLabel} de ${meta.title} (${(meta.lang || 'spa').toUpperCase()}).`, '#3fb950');
           } catch (err) {
             render(`Error: ${err.message}`, '#f85149');
           }
@@ -611,11 +635,15 @@
         return;
       }
 
-      // ── Vista Principal (episodio en la cola) ─────────────────────────────
+      // ── Vista Principal (episodio o serie en la cola) ─────────────────────
       const activeLang = getActiveLang();
-      const epDoneKey = doneKey(epId, activeLang);
+      const activeEntity = getActiveEntity();
+      const epDoneKey = doneKey(epId, activeLang, activeEntity);
       const isDone = done.has(epDoneKey);
       const transLink = !onFormPage ? findTranslationLink(epId, activeLang) : null;
+      const fichaUrl = activeEntity === 'series'
+        ? `https://thetvdb.com/series/${epId}/translate`
+        : `https://thetvdb.com/episodes/${epId}`;
 
       box.innerHTML = `
         ${header}
@@ -644,7 +672,7 @@
               ? `<button id="th-next" style="${btnStyle}" title="Atajo: Alt+N">Siguiente (${nextItem.code}) → [Alt+N]</button>`
               : `<span style="color:#3fb950;font-size:12px">¡Último!</span>`
           }
-          <a href="https://thetvdb.com/episodes/${epId}" style="color:#8b949e;font-size:11px;margin-left:auto">Ficha</a>
+          <a href="${fichaUrl}" style="color:#8b949e;font-size:11px;margin-left:auto">Ficha</a>
         </div>
         <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#8b949e;cursor:pointer">
           <input type="checkbox" id="th-auto" ${isAutoFill() ? 'checked' : ''} />
@@ -681,7 +709,7 @@
         if (form.dataset.thHooked) return;
         form.dataset.thHooked = '1';
         form.addEventListener('submit', () => {
-          done.add(doneKey(epId, getActiveLang()));
+          done.add(doneKey(epId, getActiveLang(), getActiveEntity()));
           saveDone(done);
         });
       });
