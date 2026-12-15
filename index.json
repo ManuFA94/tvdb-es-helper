@@ -1,6 +1,14 @@
 {
   "updated": "2026-12-15",
-  "series": [],
+  "series": [
+    {
+      "slug": "perdidos_s06e02",
+      "title": "Perdidos (S06E02)",
+      "tvdbId": 73739,
+      "episodes": 1,
+      "file": "series/perdidos_s06e02.csv"
+    }
+  ],
   "archived": [
     {
       "slug": "bluey",
