@@ -2,120 +2,6 @@
   "updated": "2026-12-15",
   "series": [
     {
-      "slug": "earthflight",
-      "title": "Earthflight",
-      "tvdbId": 254572,
-      "episodes": 6,
-      "file": "series/earthflight.csv"
-    },
-    {
-      "slug": "industry",
-      "title": "Industry",
-      "tvdbId": 371796,
-      "episodes": 6,
-      "file": "series/industry.csv"
-    },
-    {
-      "slug": "la_leyenda_de_vox_machina",
-      "title": "La leyenda de Vox Machina",
-      "tvdbId": 368316,
-      "episodes": 6,
-      "file": "series/la_leyenda_de_vox_machina.csv"
-    },
-    {
-      "slug": "tesoros_perdidos_de_la_biblia",
-      "title": "Tesoros perdidos de La Biblia",
-      "tvdbId": 457525,
-      "episodes": 6,
-      "file": "series/tesoros_perdidos_de_la_biblia.csv"
-    },
-    {
-      "slug": "the_no_1_ladies_detective_agency",
-      "title": "The No. 1 Ladies' Detective Agency",
-      "tvdbId": 81606,
-      "episodes": 6,
-      "file": "series/the_no_1_ladies_detective_agency.csv"
-    },
-    {
-      "slug": "al_este_del_eden_2026",
-      "title": "Al este del Edén (2026)",
-      "tvdbId": 430034,
-      "episodes": 7,
-      "file": "series/al_este_del_eden_2026.csv"
-    },
-    {
-      "slug": "sexo_en_nueva_york",
-      "title": "Sexo en Nueva York",
-      "tvdbId": 76648,
-      "episodes": 7,
-      "file": "series/sexo_en_nueva_york.csv"
-    },
-    {
-      "slug": "war",
-      "title": "War",
-      "tvdbId": 467092,
-      "episodes": 7,
-      "file": "series/war.csv"
-    },
-    {
-      "slug": "elle",
-      "title": "Elle",
-      "tvdbId": 450048,
-      "episodes": 8,
-      "file": "series/elle.csv"
-    },
-    {
-      "slug": "sunny_nights",
-      "title": "Sunny Nights",
-      "tvdbId": 452149,
-      "episodes": 8,
-      "file": "series/sunny_nights.csv"
-    },
-    {
-      "slug": "the_westies",
-      "title": "The Westies",
-      "tvdbId": 461627,
-      "episodes": 8,
-      "file": "series/the_westies.csv"
-    },
-    {
-      "slug": "_fichas_de_series_es",
-      "title": "[FICHAS DE SERIE] Sinopsis principales ES",
-      "tvdbId": 0,
-      "lang": "spa",
-      "entity": "series",
-      "episodes": 9,
-      "file": "series/_fichas_de_series_es.csv"
-    },
-    {
-      "slug": "crime_in_progress",
-      "title": "Crime in Progress",
-      "tvdbId": 471523,
-      "episodes": 9,
-      "file": "series/crime_in_progress.csv"
-    },
-    {
-      "slug": "banshee",
-      "title": "Banshee",
-      "tvdbId": 259765,
-      "episodes": 10,
-      "file": "series/banshee.csv"
-    },
-    {
-      "slug": "luther",
-      "title": "Luther",
-      "tvdbId": 159591,
-      "episodes": 10,
-      "file": "series/luther.csv"
-    },
-    {
-      "slug": "mi_vida_con_los_chicos_walter",
-      "title": "Mi vida con los chicos Walter",
-      "tvdbId": 405817,
-      "episodes": 10,
-      "file": "series/mi_vida_con_los_chicos_walter.csv"
-    },
-    {
       "slug": "maxima",
       "title": "MÁXIMA",
       "tvdbId": 440293,
@@ -680,6 +566,14 @@
       "completed": "2026-12-15"
     },
     {
+      "slug": "earthflight",
+      "title": "Earthflight",
+      "tvdbId": 254572,
+      "episodes": 6,
+      "file": "archived/earthflight.csv",
+      "completed": "2026-12-15"
+    },
+    {
       "slug": "el_elegido",
       "title": "El Elegido (2023)",
       "tvdbId": 392935,
@@ -688,12 +582,76 @@
       "completed": "2026-12-14"
     },
     {
+      "slug": "industry",
+      "title": "Industry",
+      "tvdbId": 371796,
+      "episodes": 6,
+      "file": "archived/industry.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "la_leyenda_de_vox_machina",
+      "title": "La leyenda de Vox Machina",
+      "tvdbId": 368316,
+      "episodes": 6,
+      "file": "archived/la_leyenda_de_vox_machina.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "tesoros_perdidos_de_la_biblia",
+      "title": "Tesoros perdidos de La Biblia",
+      "tvdbId": 457525,
+      "episodes": 6,
+      "file": "archived/tesoros_perdidos_de_la_biblia.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "the_no_1_ladies_detective_agency",
+      "title": "The No. 1 Ladies' Detective Agency",
+      "tvdbId": 81606,
+      "episodes": 6,
+      "file": "archived/the_no_1_ladies_detective_agency.csv",
+      "completed": "2026-12-15"
+    },
+    {
       "slug": "vincent_finch_diario_de_un_ego",
       "title": "Vincent Finch: Diario de un ego",
       "tvdbId": 292875,
       "episodes": 6,
       "file": "archived/vincent_finch_diario_de_un_ego.csv",
       "completed": "2026-12-14"
+    },
+    {
+      "slug": "al_este_del_eden_2026",
+      "title": "Al este del Edén (2026)",
+      "tvdbId": 430034,
+      "episodes": 7,
+      "file": "archived/al_este_del_eden_2026.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "sexo_en_nueva_york",
+      "title": "Sexo en Nueva York",
+      "tvdbId": 76648,
+      "episodes": 7,
+      "file": "archived/sexo_en_nueva_york.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "war",
+      "title": "War",
+      "tvdbId": 467092,
+      "episodes": 7,
+      "file": "archived/war.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "elle",
+      "title": "Elle",
+      "tvdbId": 450048,
+      "episodes": 8,
+      "file": "archived/elle.csv",
+      "completed": "2026-12-15"
     },
     {
       "slug": "estado_de_fuga_1986",
@@ -712,12 +670,70 @@
       "completed": "2026-12-14"
     },
     {
+      "slug": "sunny_nights",
+      "title": "Sunny Nights",
+      "tvdbId": 452149,
+      "episodes": 8,
+      "file": "archived/sunny_nights.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "the_westies",
+      "title": "The Westies",
+      "tvdbId": 461627,
+      "episodes": 8,
+      "file": "archived/the_westies.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "_fichas_de_series_es",
+      "title": "[FICHAS DE SERIE] Sinopsis principales ES",
+      "tvdbId": 0,
+      "lang": "spa",
+      "entity": "series",
+      "episodes": 9,
+      "file": "archived/_fichas_de_series_es.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "crime_in_progress",
+      "title": "Crime in Progress",
+      "tvdbId": 471523,
+      "episodes": 9,
+      "file": "archived/crime_in_progress.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "banshee",
+      "title": "Banshee",
+      "tvdbId": 259765,
+      "episodes": 10,
+      "file": "archived/banshee.csv",
+      "completed": "2026-12-15"
+    },
+    {
       "slug": "la_abadia_de_northanger",
       "title": "La Abadía De Northanger",
       "tvdbId": 382336,
       "episodes": 10,
       "file": "archived/la_abadia_de_northanger.csv",
       "completed": "2026-12-14"
+    },
+    {
+      "slug": "luther",
+      "title": "Luther",
+      "tvdbId": 159591,
+      "episodes": 10,
+      "file": "archived/luther.csv",
+      "completed": "2026-12-15"
+    },
+    {
+      "slug": "mi_vida_con_los_chicos_walter",
+      "title": "Mi vida con los chicos Walter",
+      "tvdbId": 405817,
+      "episodes": 10,
+      "file": "archived/mi_vida_con_los_chicos_walter.csv",
+      "completed": "2026-12-15"
     },
     {
       "slug": "lol_last_one_laughing",
