@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TheTVDB - Asistente de traducciones ES (GitHub + CSV)
 // @namespace    https://github.com/ManuFA94/tvdb-es-helper
-// @version      2.5.3
+// @version      2.5.4
 // @description  Panel reutilizable para TheTVDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español y salta al siguiente episodio. Nunca envía el formulario automáticamente.
 // @updateURL    https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
@@ -437,7 +437,7 @@
 
     const seriesTpl = getTpl(lang, ent, slug);
     if (seriesTpl) return seriesTpl.replace('{id}', nextId);
-    return `https://thetvdb.com/episodes/${nextId}`;
+    return `https://thetvdb.com/dereferrer/episode/${nextId}`;
   }
 
   // ── Interfaz flotante ─────────────────────────────────────────────────────
@@ -465,7 +465,19 @@
     if (entry && !onFormPage && sessionStorage.getItem('tvdb_es_auto_open') === epId) {
       const hopKey = `tvdb_es_hopped_${epId}`;
       if (!sessionStorage.getItem(hopKey)) {
-        const transLink = findTranslationLink(epId);
+        let transLink = null;
+        if (getActiveEntity() === 'episode') {
+          const m = location.pathname.match(/^(\/series\/[^/]+)\/episodes\//);
+          const suffix = getEpSuffix(getActiveLang());
+          if (m && suffix) {
+            transLink = `${location.origin}${m[1]}/episodes/${epId}${suffix}`;
+          }
+        }
+        if (!transLink) transLink = findTranslationLink(epId);
+        if (!transLink && getActiveEntity() === 'episode') {
+          const m = location.pathname.match(/^(\/series\/[^/]+)\/episodes\//);
+          if (m) transLink = `${location.origin}${m[1]}/episodes/${epId}/translate/${getActiveLang()}/0/single`;
+        }
         if (transLink && transLink !== location.href) {
           sessionStorage.setItem(hopKey, '1');
           location.href = transLink;
@@ -801,8 +813,8 @@
       const nextSeriesMeta = !nextItem ? nextSeriesInCatalog() : null;
       const transLink = !onFormPage ? findTranslationLink(epId, activeLang) : null;
       const fichaUrl = activeEntity === 'series'
-        ? `https://thetvdb.com/series/${epId}/translate`
-        : `https://thetvdb.com/episodes/${epId}`;
+        ? `https://thetvdb.com/dereferrer/series/${epId}`
+        : `https://thetvdb.com/dereferrer/episode/${epId}`;
 
       box.innerHTML = `
         ${header}
