@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TheTVDB - Asistente de traducciones ES (GitHub + CSV)
 // @namespace    https://github.com/ManuFA94/tvdb-es-helper
-// @version      2.4.1
+// @version      2.4.2
 // @description  Panel reutilizable para TheTVDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español y salta al siguiente episodio. Nunca envía el formulario automáticamente.
 // @updateURL    https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
@@ -316,8 +316,30 @@
       }
     }
 
+    const ok = (!entry.title || !!titleEl) && (!entry.overview || !!overviewEl);
+    if (ok) {
+      const form = (overviewEl || titleEl)?.closest('form');
+      const saveBtn = form
+        ? [...form.querySelectorAll('button[type="submit"], input[type="submit"], button:not([type="button"])')].find(
+            (el) =>
+              !el.disabled &&
+              isVisible(el) &&
+              /save|guardar|submit|add|update/i.test(el.textContent || el.value || '')
+          ) ||
+          [...form.querySelectorAll('button[type="submit"], input[type="submit"]')].find(
+            (el) => !el.disabled && isVisible(el)
+          )
+        : null;
+      if (saveBtn) {
+        saveBtn.focus({ preventScroll: false });
+        saveBtn.style.outline = '2px solid #3fb950';
+        saveBtn.style.outlineOffset = '2px';
+        notes.push('Save listo (Enter)');
+      }
+    }
+
     return {
-      ok: (!entry.title || !!titleEl) && (!entry.overview || !!overviewEl),
+      ok,
       msg: notes.join(' · ') || 'nada que rellenar',
     };
   }
