@@ -8,36 +8,6 @@
       "file": "series/crime_in_progress.csv"
     },
     {
-      "slug": "legitima_defensa",
-      "title": "Legítima defensa",
-      "episodes": 1,
-      "file": "series/legitima_defensa.csv"
-    },
-    {
-      "slug": "mono_malo",
-      "title": "Mono malo",
-      "episodes": 1,
-      "file": "series/mono_malo.csv"
-    },
-    {
-      "slug": "nathan_al_rescate",
-      "title": "Nathan al rescate",
-      "episodes": 10,
-      "file": "series/nathan_al_rescate.csv"
-    },
-    {
-      "slug": "sticks_cracks_del_golf",
-      "title": "Sticks: Cracks del golf",
-      "episodes": 1,
-      "file": "series/sticks_cracks_del_golf.csv"
-    },
-    {
-      "slug": "planeta_azul",
-      "title": "Planeta Azul",
-      "episodes": 1,
-      "file": "series/planeta_azul.csv"
-    },
-    {
       "slug": "gilly_and_keeves",
       "title": "Gilly and Keeves",
       "episodes": 17,
@@ -2244,6 +2214,45 @@
       "episodes": 1,
       "file": "archived/perdidos_s06e18.csv",
       "completed": "2026-12-15"
+    },
+    {
+      "slug": "legitima_defensa_s02e10",
+      "title": "Legítima defensa",
+      "tvdbId": 451143,
+      "episodes": 1,
+      "file": "archived/legitima_defensa_s02e10.csv",
+      "completed": "2026-12-19"
+    },
+    {
+      "slug": "mono_malo_s02e03",
+      "title": "Mono malo",
+      "tvdbId": 408436,
+      "episodes": 1,
+      "file": "archived/mono_malo_s02e03.csv",
+      "completed": "2026-12-19"
+    },
+    {
+      "slug": "nathan_al_rescate_s02e04_s04e05",
+      "title": "Nathan al rescate",
+      "tvdbId": 267002,
+      "episodes": 10,
+      "file": "archived/nathan_al_rescate_s02e04_s04e05.csv",
+      "completed": "2026-12-19"
+    },
+    {
+      "slug": "planeta_azul_s01e01",
+      "title": "Planeta Azul",
+      "episodes": 1,
+      "file": "archived/planeta_azul_s01e01.csv",
+      "completed": "2026-12-19"
+    },
+    {
+      "slug": "sticks_cracks_del_golf_s02e08",
+      "title": "Sticks: Cracks del golf",
+      "tvdbId": 455562,
+      "episodes": 1,
+      "file": "archived/sticks_cracks_del_golf_s02e08.csv",
+      "completed": "2026-12-19"
     }
   ]
 }
