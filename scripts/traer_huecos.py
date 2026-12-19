@@ -76,6 +76,8 @@ _SPA = re.compile(r'data-language="spa"(?:\s+data-title="([^"]*)")?[^>]*>\s*<p>(
 
 def parse_tvdb(page):
     """(titulo_es, sinopsis_es) de la traducción española de una página de episodio de TheTVDB; ("", "") si no hay."""
+    if 'class="change_translation_text"' not in page:
+        raise ValueError("no es una página de episodio de TheTVDB")
     m = _SPA.search(page)
     if not m:
         return "", ""
@@ -95,11 +97,13 @@ def filter_series(rows, name):
     return [r for r in rows if n in re.sub(r"\W+", "", r[0].lower())]
 
 
-def verify(rows, lookup, pause=1.2):
+def verify(rows, lookup, pause=1.2, limit=0):
     """Descarta las que TheTVDB ya tiene con sinopsis en español y precarga titulo_es cuando solo hay título.
     Devuelve (pendientes, ya_traducidas, no_verificadas). Si no se puede consultar, la fila se conserva."""
     keep, done, unknown = [], 0, 0
     for r in rows:
+        if limit and len(keep) >= limit:
+            break
         try:
             title, overview = lookup(r[2])
         except Exception:
@@ -131,10 +135,15 @@ def auth_headers(key):
     return {"Authorization": f'MediaBrowser Token="{key}"'}
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None  # el token no debe viajar a otro destino
+
+
 def fetch(url, key, since):
     q = "includeOverview=true" + ("&sinceDays=%d" % since if since else "")
     req = urllib.request.Request(url.rstrip("/") + "/Tidyfin/Salud/Episodios?" + q, headers=auth_headers(key))
-    with urllib.request.urlopen(req, timeout=120) as r:
+    with urllib.request.build_opener(_NoRedirect).open(req, timeout=120) as r:
         return json.load(r)
 
 
@@ -147,6 +156,8 @@ def main():
     ap.add_argument("--verificar-tvdb", action="store_true",
                     help="consulta TheTVDB (1 petición por episodio) y descarta los que ya tienen sinopsis en español")
     a = ap.parse_args()
+    if a.since_days < 0 or a.max < 0:
+        ap.error("--since-days y --max deben ser >= 0")
     load_env()
     url, key = os.environ.get("JELLYFIN_URL"), os.environ.get("JELLYFIN_API_KEY")
     if not url or not key:
@@ -166,7 +177,7 @@ def main():
     extra = ""
     if a.verificar_tvdb and rows:
         print(f"Verificando {len(rows)} episodios en TheTVDB (~{len(rows) * 1.2 / 60:.1f} min)...", file=sys.stderr)
-        rows, done, unknown = verify(rows, tvdb_spanish)
+        rows, done, unknown = verify(rows, tvdb_spanish, limit=a.max)
         extra = f", {done} ya traducidos en TheTVDB, {unknown} sin verificar"
     if a.max and len(rows) > a.max:
         extra += f", recortado a {a.max} de {len(rows)}"

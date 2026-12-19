@@ -49,8 +49,8 @@ with tempfile.TemporaryDirectory() as d:
 assert th.auth_headers("k") == {"Authorization": 'MediaBrowser Token="k"'}
 page = '<div class="change_translation_text" data-language="eng" data-title="X"><p>English</p></div><div class="change_translation_text" data-language="spa" data-title="Qu&eacute; tal"   style="display:none"  >\n <p>Una   sinopsis\n&ntilde;and&uacute;.</p></div>'
 assert th.parse_tvdb(page) == ("Qué tal", "Una sinopsis ñandú."), th.parse_tvdb(page)
-assert th.parse_tvdb('<div data-language="eng" data-title="X"><p>E</p></div>') == ("", "")
-assert th.parse_tvdb('<div data-language="spa" data-title="Solo"><p></p></div>') == ("Solo", "")
+assert th.parse_tvdb('<div class="change_translation_text" data-language="eng" data-title="X"><p>E</p></div>') == ("", "")
+assert th.parse_tvdb('<div class="change_translation_text" data-language="spa" data-title="Solo"><p></p></div>') == ("Solo", "")
 assert [r[0] for r in th.filter_series([["Hora de Aventuras"], ["Looney Tunes"]], "hora de aventuras")] == ["Hora de Aventuras"]
 mk = lambda i: ["S", "S01E01", i, "u", "", "", "o", "t", "SinopsisNoEspanol"]
 look = {"1": ("T", "S"), "2": ("Solo título", ""), "3": ("", "")}
@@ -60,4 +60,13 @@ def lk(i):
 keep, done, unk = th.verify([mk("1"), mk("2"), mk("3"), mk("9")], lk, pause=0)
 assert [r[2] for r in keep] == ["2", "3", "9"] and (done, unk) == (1, 1), (keep, done, unk)
 assert keep[0][4] == "Solo título" and keep[0][8].endswith("TVDB:solo-sinopsis") and keep[1][4] == ""
+try:
+    th.parse_tvdb("<html>Just a moment...</html>")
+    raise SystemExit("parse_tvdb debía fallar con una página de bloqueo")
+except ValueError:
+    pass
+calls = []
+def lk2(i): calls.append(i); return ("", "")
+keep, _, _ = th.verify([mk(str(n)) for n in range(10)], lk2, pause=0, limit=3)
+assert len(keep) == 3 and len(calls) == 3, (len(keep), len(calls))
 print("OK traer_huecos")

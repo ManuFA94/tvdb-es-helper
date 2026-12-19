@@ -39,7 +39,7 @@ def build_payload(chat, text, thread=None):
 
 def main():
     load_env()
-    text = " ".join(sys.argv[1:]).strip() or sys.stdin.read().strip()
+    text = " ".join(sys.argv[1:]).strip() or ("" if sys.stdin.isatty() else sys.stdin.read().strip())
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not token or not chat:
         print("Telegram no configurado (TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID); aviso omitido.", file=sys.stderr)
