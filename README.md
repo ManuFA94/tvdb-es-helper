@@ -17,3 +17,13 @@ Asistente en Tampermonkey + catálogo de traducciones al español (`ES`) para re
 - `index.json` — listado de series pendientes (`series`) y completadas (`archived`).
 - `series/<slug>.csv` — CSV por serie pendiente con columnas `serie,season_episode,tvdb_id,titulo_es,sinopsis_es` (opcionalmente `tvdb_url` y `titulo_en`).
 - `archived/<slug>.csv` — CSVs ya procesados y subidos a TheTVDB.
+
+## Flujo asistido (Tidyfin → traducción → helper)
+
+1. Copia `.env.example` a `.env` (ignorado por git; `chmod 600 .env`) y rellénalo: `JELLYFIN_URL`, `JELLYFIN_API_KEY` y, para avisos, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` y, si es un supergrupo con temas, `TELEGRAM_THREAD_ID`. Una variable ya definida en el entorno tiene prioridad.
+2. `python3 -I scripts/traer_huecos.py` genera `incoming/huecos.csv` con los huecos de Tidyfin (Salud → Episodios) que aún no están en `series/` ni `archived/`.
+3. La skill `traducir-tvdb` (`.claude/skills/`) traduce, valida con `scripts/traducir_tvdb.py check` y publica en `series/` + `index.json`.
+4. `scripts/avisar_telegram.py` avisa de lo traducido y de si falta push o revisión. Nunca hace push solo.
+5. Revisas y guardas en TheTVDB con el userscript; Jellyfin refresca después. Test: `python3 -I scripts/test_traer_huecos.py`.
+
+Opciones de `traer_huecos.py`: `--since-days N` (30 por defecto, 0 = todo el histórico), `--serie "texto"`, `--max N` para trabajar por tandas, y `--verificar-tvdb` (1 petición por episodio a TheTVDB) para descartar lo que ya está traducido allí.
