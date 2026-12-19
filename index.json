@@ -308,28 +308,10 @@
       "file": "series/tres_cuerpos.csv"
     },
     {
-      "slug": "looney_tunes_1",
-      "title": "Looney Tunes (1)",
-      "episodes": 50,
-      "file": "series/looney_tunes_1.csv"
-    },
-    {
-      "slug": "looney_tunes_2",
-      "title": "Looney Tunes (2)",
-      "episodes": 50,
-      "file": "series/looney_tunes_2.csv"
-    },
-    {
-      "slug": "looney_tunes_3",
-      "title": "Looney Tunes (3)",
-      "episodes": 50,
-      "file": "series/looney_tunes_3.csv"
-    },
-    {
-      "slug": "looney_tunes_4",
-      "title": "Looney Tunes (4)",
-      "episodes": 40,
-      "file": "series/looney_tunes_4.csv"
+      "slug": "looney_tunes_titulos",
+      "title": "Looney Tunes (títulos)",
+      "episodes": 178,
+      "file": "series/looney_tunes_titulos.csv"
     }
   ],
   "archived": [
@@ -2252,6 +2234,34 @@
       "tvdbId": 455562,
       "episodes": 1,
       "file": "archived/sticks_cracks_del_golf_s02e08.csv",
+      "completed": "2026-12-19"
+    },
+    {
+      "slug": "looney_tunes_1",
+      "title": "Looney Tunes (1)",
+      "episodes": 50,
+      "file": "archived/looney_tunes_1.csv",
+      "completed": "2026-12-19"
+    },
+    {
+      "slug": "looney_tunes_2",
+      "title": "Looney Tunes (2)",
+      "episodes": 50,
+      "file": "archived/looney_tunes_2.csv",
+      "completed": "2026-12-19"
+    },
+    {
+      "slug": "looney_tunes_3",
+      "title": "Looney Tunes (3)",
+      "episodes": 50,
+      "file": "archived/looney_tunes_3.csv",
+      "completed": "2026-12-19"
+    },
+    {
+      "slug": "looney_tunes_4",
+      "title": "Looney Tunes (4)",
+      "episodes": 40,
+      "file": "archived/looney_tunes_4.csv",
       "completed": "2026-12-19"
     }
   ]
