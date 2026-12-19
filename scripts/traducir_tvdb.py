@@ -65,7 +65,10 @@ def check(path, final):
                 errors.append(f"{who}: {col} empieza por comilla de defensa CSV (quítala)")
         orig_s, orig_t = (r.get("sinopsis_orig") or "").strip(), (r.get("titulo_orig") or "").strip()
         if overview and orig_s and norm(overview) == norm(orig_s):
-            errors.append(f"{who}: sinopsis_es es idéntica a sinopsis_orig (sin traducir)")
+            if looks_english(overview):
+                errors.append(f"{who}: sinopsis_es es idéntica a sinopsis_orig (sin traducir)")
+            else:
+                warns.append(f"{who}: sinopsis_es coincide con sinopsis_orig (ya estaba en español; confirma)")
         if final and title and orig_t and norm(title) == norm(orig_t):
             warns.append(f"{who}: titulo_es igual a titulo_orig (confirma que es nombre propio o ya español)")
         if overview and looks_english(overview):
