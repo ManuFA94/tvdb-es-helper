@@ -22,6 +22,9 @@ Entrada: CSV con cabecera `serie,season_episode,tvdb_id,tvdb_url,titulo_es,sinop
 
 ## Reglas
 
+- Tidyfin antepone una comilla `'` a los campos que empiezan por `=`, `+`, `-` o `@` (defensa contra inyección en hojas de cálculo). En `titulo_orig`, `sinopsis_orig` y `serie` **quítala** al leer/copiar: `'-30-` es `-30-`. `check` falla si queda en `titulo_es`/`sinopsis_es`.
+- Si `titulo_es` queda igual a `titulo_orig`, `check --final` avisa: confírmalo con el usuario en el resumen (nombre propio o ya en español) y no lo dejes pasar en silencio.
+- `publish` rechaza colas sin traducciones, `tvdb_id` duplicados y sobrescribir un `series/<slug>.csv` existente (`--overwrite` solo si el usuario lo pide).
 - Una fila sin `tvdb_id` numérico no sirve al helper: avisa, no la rellenes.
 - Nunca rellenes `titulo_es`/`sinopsis_es` con el texto original en inglés para «salir del paso».
 - Si el título original es genérico («Episode 3») y no hay fuente, déjalo en blanco.
