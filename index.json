@@ -1,6 +1,43 @@
 {
-  "updated": "2026-12-15",
-  "series": [],
+  "updated": "2026-12-19",
+  "series": [
+    {
+      "slug": "crime_in_progress",
+      "title": "Crime in Progress",
+      "episodes": 1,
+      "file": "series/crime_in_progress.csv"
+    },
+    {
+      "slug": "legitima_defensa",
+      "title": "Legítima defensa",
+      "episodes": 1,
+      "file": "series/legitima_defensa.csv"
+    },
+    {
+      "slug": "mono_malo",
+      "title": "Mono malo",
+      "episodes": 1,
+      "file": "series/mono_malo.csv"
+    },
+    {
+      "slug": "nathan_al_rescate",
+      "title": "Nathan al rescate",
+      "episodes": 10,
+      "file": "series/nathan_al_rescate.csv"
+    },
+    {
+      "slug": "sticks_cracks_del_golf",
+      "title": "Sticks: Cracks del golf",
+      "episodes": 1,
+      "file": "series/sticks_cracks_del_golf.csv"
+    },
+    {
+      "slug": "planeta_azul",
+      "title": "Planeta Azul",
+      "episodes": 1,
+      "file": "series/planeta_azul.csv"
+    }
+  ],
   "archived": [
     {
       "slug": "bluey",
