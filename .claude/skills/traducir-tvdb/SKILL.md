@@ -9,6 +9,7 @@ Entrada: CSV con cabecera `serie,season_episode,tvdb_id,tvdb_url,titulo_es,sinop
 
 ## Pasos
 
+0. **Sin CSV:** si el usuario no pasa ninguno, ejecuta `python3 -I scripts/traer_huecos.py  # opciones: --since-days N (30 por defecto, 0 = todo), --serie "texto", --max N, --verificar-tvdb (descarta lo que TheTVDB ya tiene con sinopsis en español; si solo hay título lo precarga en titulo_es y marca TVDB:solo-sinopsis en huecos)` (necesita `JELLYFIN_URL` y `JELLYFIN_API_KEY`, del entorno o del `.env` del repo; nunca leas, muestres ni commitees `.env`). Deja `incoming/huecos.csv` con solo los episodios que aún no están en `series/` ni `archived/`. Si dice «Nada nuevo», díselo al usuario y termina. Úsalo como CSV de entrada.
 1. **Rama:** crea `feat/<slug>` antes de tocar nada si estás en `main`.
 2. **Revisa el CSV:** `python3 scripts/traducir_tvdb.py check <csv>` (cabecera, `tvdb_id` numérico, filas sin texto original).
 3. **Rellena `titulo_es` y `sinopsis_es` fila a fila**, editando el CSV (no inventes columnas):
@@ -19,6 +20,7 @@ Entrada: CSV con cabecera `serie,season_episode,tvdb_id,tvdb_url,titulo_es,sinop
 4. **Valida:** `python3 scripts/traducir_tvdb.py check <csv> --final`. Debe quedar sin errores; los avisos (sinopsis vacía, parece inglés) se comentan con el usuario.
 5. **Publica en local:** `python3 scripts/traducir_tvdb.py publish <csv> --slug <slug> --title "<Serie>" [--tvdb-id <id de la serie>]`. Quita `titulo_orig`, `sinopsis_orig` y `huecos`, escribe `series/<slug>.csv` y añade la entrada a `index.json` (`series`).
 6. **No commitees ni subas** salvo que el usuario lo pida. Resume: filas traducidas, filas en blanco y de dónde salió cada sinopsis buscada.
+7. **Avisa por Telegram** (si hay variables, si no se omite solo): `python3 -I scripts/avisar_telegram.py "<mensaje>"` con: N episodios traducidos, M en blanco, rama actual y estado de subida. Estado: `git rev-list --count @{u}..HEAD` (>0 → «pendiente de push»; sin upstream → «rama sin subir»; commits sin hacer → «cambios sin commitear»). Es un aviso: el push y el merge solo los haces si el usuario lo confirma en esta sesión. Recuerda que falta revisar y guardar en TheTVDB con el helper.
 
 ## Reglas
 
