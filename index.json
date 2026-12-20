@@ -1,311 +1,11 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "series": [
     {
       "slug": "crime_in_progress",
       "title": "Crime in Progress",
       "episodes": 1,
       "file": "series/crime_in_progress.csv"
-    },
-    {
-      "slug": "gilly_and_keeves",
-      "title": "Gilly and Keeves",
-      "episodes": 17,
-      "file": "series/gilly_and_keeves.csv"
-    },
-    {
-      "slug": "hora_de_aventuras",
-      "title": "Hora de aventuras",
-      "episodes": 16,
-      "file": "series/hora_de_aventuras.csv"
-    },
-    {
-      "slug": "los_pinguinos_de_madagascar",
-      "title": "Los Pingüinos de Madagascar",
-      "episodes": 9,
-      "file": "series/los_pinguinos_de_madagascar.csv"
-    },
-    {
-      "slug": "mickey_mouse",
-      "title": "Mickey Mouse",
-      "episodes": 9,
-      "file": "series/mickey_mouse.csv"
-    },
-    {
-      "slug": "anthony_bourdain_parts_unknown",
-      "title": "Anthony Bourdain: Parts Unknown",
-      "episodes": 10,
-      "file": "series/anthony_bourdain_parts_unknown.csv"
-    },
-    {
-      "slug": "anthony_bourdain_sin_reservas",
-      "title": "Anthony Bourdain: Sin reservas",
-      "episodes": 6,
-      "file": "series/anthony_bourdain_sin_reservas.csv"
-    },
-    {
-      "slug": "adults",
-      "title": "Adults",
-      "episodes": 3,
-      "file": "series/adults.csv"
-    },
-    {
-      "slug": "backrooms",
-      "title": "Backrooms",
-      "episodes": 3,
-      "file": "series/backrooms.csv"
-    },
-    {
-      "slug": "bluey_cortos",
-      "title": "Bluey: Cortos",
-      "episodes": 4,
-      "file": "series/bluey_cortos.csv"
-    },
-    {
-      "slug": "english_teacher",
-      "title": "English Teacher",
-      "episodes": 4,
-      "file": "series/english_teacher.csv"
-    },
-    {
-      "slug": "enjambre",
-      "title": "Enjambre",
-      "episodes": 3,
-      "file": "series/enjambre.csv"
-    },
-    {
-      "slug": "futurama",
-      "title": "Futurama",
-      "episodes": 4,
-      "file": "series/futurama.csv"
-    },
-    {
-      "slug": "anatomia_de_grey",
-      "title": "Anatomía de Grey",
-      "episodes": 1,
-      "file": "series/anatomia_de_grey.csv"
-    },
-    {
-      "slug": "archer",
-      "title": "Archer",
-      "episodes": 2,
-      "file": "series/archer.csv"
-    },
-    {
-      "slug": "banshee",
-      "title": "Banshee",
-      "episodes": 1,
-      "file": "series/banshee.csv"
-    },
-    {
-      "slug": "black_monday",
-      "title": "Black Monday",
-      "episodes": 1,
-      "file": "series/black_monday.csv"
-    },
-    {
-      "slug": "brooklyn_nine_nine",
-      "title": "Brooklyn Nine-Nine",
-      "episodes": 1,
-      "file": "series/brooklyn_nine_nine.csv"
-    },
-    {
-      "slug": "brothers",
-      "title": "Brothers",
-      "episodes": 1,
-      "file": "series/brothers.csv"
-    },
-    {
-      "slug": "chad_powers",
-      "title": "Chad Powers",
-      "episodes": 1,
-      "file": "series/chad_powers.csv"
-    },
-    {
-      "slug": "conexiones",
-      "title": "Conexiones",
-      "episodes": 1,
-      "file": "series/conexiones.csv"
-    },
-    {
-      "slug": "circulo_cerrado",
-      "title": "Círculo cerrado",
-      "episodes": 2,
-      "file": "series/circulo_cerrado.csv"
-    },
-    {
-      "slug": "daniel_sloss_live_shows",
-      "title": "Daniel Sloss: Live Shows",
-      "episodes": 1,
-      "file": "series/daniel_sloss_live_shows.csv"
-    },
-    {
-      "slug": "el_caso_gabby_petito",
-      "title": "El caso Gabby Petito: Un asesinato americano",
-      "episodes": 1,
-      "file": "series/el_caso_gabby_petito.csv"
-    },
-    {
-      "slug": "el_jefe_de_kingstown",
-      "title": "El Jefe de Kingstown",
-      "episodes": 2,
-      "file": "series/el_jefe_de_kingstown.csv"
-    },
-    {
-      "slug": "farsante",
-      "title": "Farsante",
-      "episodes": 1,
-      "file": "series/farsante.csv"
-    },
-    {
-      "slug": "government_cheese",
-      "title": "Government Cheese",
-      "episodes": 3,
-      "file": "series/government_cheese.csv"
-    },
-    {
-      "slug": "guerra",
-      "title": "Guerra",
-      "episodes": 1,
-      "file": "series/guerra.csv"
-    },
-    {
-      "slug": "ladrones_de_drogas",
-      "title": "Ladrones de drogas",
-      "episodes": 1,
-      "file": "series/ladrones_de_drogas.csv"
-    },
-    {
-      "slug": "las_buenas_madres",
-      "title": "Las buenas madres",
-      "episodes": 1,
-      "file": "series/las_buenas_madres.csv"
-    },
-    {
-      "slug": "legitima_defensa_2",
-      "title": "Legítima defensa",
-      "episodes": 1,
-      "file": "series/legitima_defensa_2.csv"
-    },
-    {
-      "slug": "loot",
-      "title": "Loot",
-      "episodes": 1,
-      "file": "series/loot.csv"
-    },
-    {
-      "slug": "los_ensayos",
-      "title": "Los ensayos",
-      "episodes": 3,
-      "file": "series/los_ensayos.csv"
-    },
-    {
-      "slug": "masacre_en_la_secta",
-      "title": "Masacre en la secta: Un día en Jonestown",
-      "episodes": 1,
-      "file": "series/masacre_en_la_secta.csv"
-    },
-    {
-      "slug": "memoria_de_un_asesino",
-      "title": "Memoria de un asesino",
-      "episodes": 1,
-      "file": "series/memoria_de_un_asesino.csv"
-    },
-    {
-      "slug": "nadie_nos_va_a_extranar",
-      "title": "Nadie nos va a extrañar",
-      "episodes": 1,
-      "file": "series/nadie_nos_va_a_extranar.csv"
-    },
-    {
-      "slug": "no_digas_nada",
-      "title": "No digas nada",
-      "episodes": 2,
-      "file": "series/no_digas_nada.csv"
-    },
-    {
-      "slug": "normal_people",
-      "title": "Normal People",
-      "episodes": 1,
-      "file": "series/normal_people.csv"
-    },
-    {
-      "slug": "operativo_lioness",
-      "title": "Operativo: Lioness",
-      "episodes": 2,
-      "file": "series/operativo_lioness.csv"
-    },
-    {
-      "slug": "querer",
-      "title": "Querer",
-      "episodes": 1,
-      "file": "series/querer.csv"
-    },
-    {
-      "slug": "rey_lobo",
-      "title": "Rey lobo",
-      "episodes": 2,
-      "file": "series/rey_lobo.csv"
-    },
-    {
-      "slug": "rick_y_morty",
-      "title": "Rick y Morty",
-      "episodes": 1,
-      "file": "series/rick_y_morty.csv"
-    },
-    {
-      "slug": "sexo_en_nueva_york",
-      "title": "Sexo en Nueva York",
-      "episodes": 1,
-      "file": "series/sexo_en_nueva_york.csv"
-    },
-    {
-      "slug": "siete_mundos_un_planeta",
-      "title": "Siete mundos, un planeta",
-      "episodes": 2,
-      "file": "series/siete_mundos_un_planeta.csv"
-    },
-    {
-      "slug": "spider_man_la_serie_animada",
-      "title": "Spider-Man: La Serie Animada",
-      "episodes": 1,
-      "file": "series/spider_man_la_serie_animada.csv"
-    },
-    {
-      "slug": "the_bear",
-      "title": "The Bear",
-      "episodes": 1,
-      "file": "series/the_bear.csv"
-    },
-    {
-      "slug": "the_big_cigar",
-      "title": "The Big Cigar: la gran fuga",
-      "episodes": 1,
-      "file": "series/the_big_cigar.csv"
-    },
-    {
-      "slug": "the_crowded_room",
-      "title": "The Crowded Room",
-      "episodes": 1,
-      "file": "series/the_crowded_room.csv"
-    },
-    {
-      "slug": "the_sorrow_and_the_pity",
-      "title": "The Sorrow and the Pity",
-      "episodes": 1,
-      "file": "series/the_sorrow_and_the_pity.csv"
-    },
-    {
-      "slug": "tokyo_vice",
-      "title": "Tokyo Vice",
-      "episodes": 1,
-      "file": "series/tokyo_vice.csv"
-    },
-    {
-      "slug": "tres_cuerpos",
-      "title": "Tres cuerpos",
-      "episodes": 2,
-      "file": "series/tres_cuerpos.csv"
     },
     {
       "slug": "looney_tunes_titulos",
@@ -2263,6 +1963,356 @@
       "episodes": 40,
       "file": "archived/looney_tunes_4.csv",
       "completed": "2026-12-19"
+    },
+    {
+      "slug": "gilly_and_keeves_lote1",
+      "title": "Gilly and Keeves",
+      "episodes": 17,
+      "file": "archived/gilly_and_keeves_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "hora_de_aventuras",
+      "title": "Hora de aventuras",
+      "episodes": 16,
+      "file": "archived/hora_de_aventuras.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "los_pinguinos_de_madagascar",
+      "title": "Los Pingüinos de Madagascar",
+      "episodes": 9,
+      "file": "archived/los_pinguinos_de_madagascar.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "mickey_mouse_lote1",
+      "title": "Mickey Mouse",
+      "episodes": 9,
+      "file": "archived/mickey_mouse_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "anthony_bourdain_parts_unknown_lote1",
+      "title": "Anthony Bourdain: Parts Unknown",
+      "episodes": 10,
+      "file": "archived/anthony_bourdain_parts_unknown_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "anthony_bourdain_sin_reservas",
+      "title": "Anthony Bourdain: Sin reservas",
+      "episodes": 6,
+      "file": "archived/anthony_bourdain_sin_reservas.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "adults_lote1",
+      "title": "Adults",
+      "episodes": 3,
+      "file": "archived/adults_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "backrooms_lote1",
+      "title": "Backrooms",
+      "episodes": 3,
+      "file": "archived/backrooms_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "bluey_cortos_lote1",
+      "title": "Bluey: Cortos",
+      "episodes": 4,
+      "file": "archived/bluey_cortos_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "english_teacher_lote1",
+      "title": "English Teacher",
+      "episodes": 4,
+      "file": "archived/english_teacher_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "enjambre_lote1",
+      "title": "Enjambre",
+      "episodes": 3,
+      "file": "archived/enjambre_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "futurama_lote1",
+      "title": "Futurama",
+      "episodes": 4,
+      "file": "archived/futurama_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "anatomia_de_grey_lote1",
+      "title": "Anatomía de Grey",
+      "episodes": 1,
+      "file": "archived/anatomia_de_grey_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "archer_lote1",
+      "title": "Archer",
+      "episodes": 2,
+      "file": "archived/archer_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "banshee_lote1",
+      "title": "Banshee",
+      "episodes": 1,
+      "file": "archived/banshee_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "black_monday_lote1",
+      "title": "Black Monday",
+      "episodes": 1,
+      "file": "archived/black_monday_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "brooklyn_nine_nine_lote1",
+      "title": "Brooklyn Nine-Nine",
+      "episodes": 1,
+      "file": "archived/brooklyn_nine_nine_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "brothers_lote1",
+      "title": "Brothers",
+      "episodes": 1,
+      "file": "archived/brothers_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "chad_powers_lote1",
+      "title": "Chad Powers",
+      "episodes": 1,
+      "file": "archived/chad_powers_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "conexiones",
+      "title": "Conexiones",
+      "episodes": 1,
+      "file": "archived/conexiones.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "circulo_cerrado_lote1",
+      "title": "Círculo cerrado",
+      "episodes": 2,
+      "file": "archived/circulo_cerrado_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "daniel_sloss_live_shows_lote1",
+      "title": "Daniel Sloss: Live Shows",
+      "episodes": 1,
+      "file": "archived/daniel_sloss_live_shows_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "el_caso_gabby_petito",
+      "title": "El caso Gabby Petito: Un asesinato americano",
+      "episodes": 1,
+      "file": "archived/el_caso_gabby_petito.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "el_jefe_de_kingstown_lote1",
+      "title": "El Jefe de Kingstown",
+      "episodes": 2,
+      "file": "archived/el_jefe_de_kingstown_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "farsante_lote1",
+      "title": "Farsante",
+      "episodes": 1,
+      "file": "archived/farsante_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "government_cheese_lote1",
+      "title": "Government Cheese",
+      "episodes": 3,
+      "file": "archived/government_cheese_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "guerra",
+      "title": "Guerra",
+      "episodes": 1,
+      "file": "archived/guerra.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "ladrones_de_drogas_lote1",
+      "title": "Ladrones de drogas",
+      "episodes": 1,
+      "file": "archived/ladrones_de_drogas_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "las_buenas_madres_lote1",
+      "title": "Las buenas madres",
+      "episodes": 1,
+      "file": "archived/las_buenas_madres_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "legitima_defensa_2",
+      "title": "Legítima defensa",
+      "episodes": 1,
+      "file": "archived/legitima_defensa_2.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "loot_lote1",
+      "title": "Loot",
+      "episodes": 1,
+      "file": "archived/loot_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "los_ensayos_lote1",
+      "title": "Los ensayos",
+      "episodes": 3,
+      "file": "archived/los_ensayos_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "masacre_en_la_secta",
+      "title": "Masacre en la secta: Un día en Jonestown",
+      "episodes": 1,
+      "file": "archived/masacre_en_la_secta.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "memoria_de_un_asesino_lote1",
+      "title": "Memoria de un asesino",
+      "episodes": 1,
+      "file": "archived/memoria_de_un_asesino_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "nadie_nos_va_a_extranar",
+      "title": "Nadie nos va a extrañar",
+      "episodes": 1,
+      "file": "archived/nadie_nos_va_a_extranar.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "no_digas_nada_lote1",
+      "title": "No digas nada",
+      "episodes": 2,
+      "file": "archived/no_digas_nada_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "normal_people_lote1",
+      "title": "Normal People",
+      "episodes": 1,
+      "file": "archived/normal_people_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "operativo_lioness_lote1",
+      "title": "Operativo: Lioness",
+      "episodes": 2,
+      "file": "archived/operativo_lioness_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "querer",
+      "title": "Querer",
+      "episodes": 1,
+      "file": "archived/querer.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "rey_lobo_lote1",
+      "title": "Rey lobo",
+      "episodes": 2,
+      "file": "archived/rey_lobo_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "rick_y_morty_lote1",
+      "title": "Rick y Morty",
+      "episodes": 1,
+      "file": "archived/rick_y_morty_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "sexo_en_nueva_york_lote1",
+      "title": "Sexo en Nueva York",
+      "episodes": 1,
+      "file": "archived/sexo_en_nueva_york_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "siete_mundos_un_planeta_lote1",
+      "title": "Siete mundos, un planeta",
+      "episodes": 2,
+      "file": "archived/siete_mundos_un_planeta_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "spider_man_la_serie_animada",
+      "title": "Spider-Man: La Serie Animada",
+      "episodes": 1,
+      "file": "archived/spider_man_la_serie_animada.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "the_bear_lote1",
+      "title": "The Bear",
+      "episodes": 1,
+      "file": "archived/the_bear_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "the_big_cigar",
+      "title": "The Big Cigar: la gran fuga",
+      "episodes": 1,
+      "file": "archived/the_big_cigar.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "the_crowded_room",
+      "title": "The Crowded Room",
+      "episodes": 1,
+      "file": "archived/the_crowded_room.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "the_sorrow_and_the_pity_lote1",
+      "title": "The Sorrow and the Pity",
+      "episodes": 1,
+      "file": "archived/the_sorrow_and_the_pity_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "tokyo_vice_lote1",
+      "title": "Tokyo Vice",
+      "episodes": 1,
+      "file": "archived/tokyo_vice_lote1.csv",
+      "completed": "2026-12-20"
+    },
+    {
+      "slug": "tres_cuerpos_lote1",
+      "title": "Tres cuerpos",
+      "episodes": 2,
+      "file": "archived/tres_cuerpos_lote1.csv",
+      "completed": "2026-12-20"
     }
   ]
 }
