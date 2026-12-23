@@ -1,13 +1,6 @@
 {
   "updated": "2026-12-23",
-  "series": [
-    {
-      "slug": "correcciones_titulos",
-      "title": "Correcciones de títulos",
-      "episodes": 16,
-      "file": "series/correcciones_titulos.csv"
-    }
-  ],
+  "series": [],
   "archived": [
     {
       "slug": "bluey",
@@ -2337,6 +2330,13 @@
       "tvdbId": 455562,
       "episodes": 1,
       "file": "archived/sticks_cracks_del_golf_s02e09.csv",
+      "completed": "2026-12-23"
+    },
+    {
+      "slug": "correcciones_titulos",
+      "title": "Correcciones de títulos",
+      "episodes": 16,
+      "file": "archived/correcciones_titulos.csv",
       "completed": "2026-12-23"
     }
   ],
