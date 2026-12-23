@@ -40,9 +40,23 @@ def looks_english(text):
     return en > es and en / len(words) > 0.12
 
 
+def tmdb_overviews():
+    """{tvdb_id: sinopsis en español que entregó TMDB}, escrito por traer_huecos.py."""
+    path = ROOT / "incoming" / "tmdb.json"
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return {k: v.get("sinopsis") or "" for k, v in data.items()}
+    except (ValueError, AttributeError):
+        print(f"AVISO {path} ilegible: no se puede comprobar si hay sinopsis copiadas de TMDB")
+        return {}
+
+
 def check(path, final):
     fields, rows = read(path)
     errors, warns = [], []
+    tmdb = tmdb_overviews() if final else {}
     # El helper usa la primera columna titulo_*/sinopsis_*: las _es deben ir antes que cualquier otra.
     if fields[: len(FINAL)] != FINAL:
         errors.append(f"cabecera inesperada: {fields}")
@@ -71,6 +85,9 @@ def check(path, final):
                 warns.append(f"{who}: sinopsis_es coincide con sinopsis_orig (ya estaba en español; confirma)")
         if final and title and orig_t and norm(title) == norm(orig_t):
             warns.append(f"{who}: titulo_es igual a titulo_orig (confirma que es nombre propio o ya español)")
+        source = tmdb.get((r.get("tvdb_id") or "").strip())
+        if overview and source and norm(overview) == norm(source):
+            errors.append(f"{who}: sinopsis_es es copia de la de TMDB (reescríbela)")
         if overview and looks_english(overview):
             warns.append(f"{who}: la sinopsis parece estar en inglés")
         if not final and not (r.get("sinopsis_orig") or "").strip():
@@ -138,4 +155,5 @@ def main():
     sys.exit(check(a.csv, a.final) if a.cmd == "check" else publish(a.csv, a.slug, a.title, a.tvdb_id, a.overwrite))
 
 
-main()
+if __name__ == "__main__":
+    main()

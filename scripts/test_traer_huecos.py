@@ -69,4 +69,60 @@ calls = []
 def lk2(i): calls.append(i); return ("", "")
 keep, _, _ = th.verify([mk(str(n)) for n in range(10)], lk2, pause=0, limit=3)
 assert len(keep) == 3 and len(calls) == 3, (len(keep), len(calls))
+
+# TMDB (sin red)
+tr = lambda c, n, o: {"iso_639_1": "es", "iso_3166_1": c, "data": {"name": n, "overview": o}}
+english = "The trio follows the clue and finds that the killer is in the building"
+assert th.pick_spanish([tr("MX", "Mx", "Sinopsis mx"), tr("ES", "Es", "Sinopsis es")]) == {
+    "titulo": "Es", "titulo_origen": "TMDB es-ES", "sinopsis": "Sinopsis es", "sinopsis_origen": "TMDB es-ES"}
+assert th.pick_spanish([tr("ES", "Episodio 3", ""), tr("MX", "Capítulo 3", english)]) == {}
+assert th.pick_spanish([tr("ES", "Episode 3", english), tr("MX", "Real", "Texto")])["titulo_origen"] == "TMDB es-MX"
+
+def fake_get(path, key, **kw):
+    if path == "/find/1":
+        return {"tv_episode_results": [{"show_id": 5, "season_number": 1, "episode_number": 2}]}
+    if path.endswith("/translations"):
+        assert path == "/tv/5/season/1/episode/2/translations", path
+        return {"translations": [tr("ES", "Título", "Sinopsis")]}
+    return {"tv_episode_results": []}
+assert th.tmdb_spanish("1", "k", fake_get)["titulo"] == "Título" and th.tmdb_spanish("2", "k", fake_get) is None
+
+def tl(i):
+    if i == "9": raise OSError("https://api?api_key=SECRETO")
+    if i == "401": raise th._KeyRejected()
+    if i == "0": return None
+    return {"titulo": "T" + i, "titulo_origen": "TMDB es-" + ("MX" if i == "2" else "ES"), "sinopsis": "S"}
+data = [mk(i) for i in ("1", "2", "9", "0", "401", "3")]
+data.insert(1, ["S", "S01E01", "4", "u", "De TVDB", "", "o", "t", ""])
+found, failed = th.enrich(data, tl, pause=0)
+assert [r[4] for r in data] == ["T1", "De TVDB", "", "", "", "", ""] and all(r[5] == "" for r in data), data
+assert sorted(found) == ["1", "2", "4"] and failed == {"OSError": 1, "no está en TMDB": 1, "clave rechazada": 2}, (found, failed)
+assert "SECRETO" not in str(failed)
+_, failed = th.enrich([mk("9") for _ in range(5)], tl, pause=0)
+assert failed == {"OSError": 3, "abandonado tras 3 fallos seguidos": 2}, failed
+os.environ.pop("TMDB_API_KEY", None)
+data = [mk("1")]
+assert "sin TMDB_API_KEY" in th.add_tmdb(data) and data == [mk("1")]
+
+with tempfile.TemporaryDirectory() as d:
+    p = Path(d) / "c.csv"
+    th.write_csv(p, [mk("1")])
+    assert th.read_rows(p) == [mk("1")]
+    p.write_text("a,b\n1,2\n", encoding="utf-8")
+    try:
+        th.read_rows(p)
+        raise SystemExit("read_rows debía rechazar la cabecera")
+    except ValueError:
+        pass
+    # check --final rechaza la sinopsis copiada de TMDB
+    tv = th._traducir
+    tv.ROOT = Path(d)
+    (Path(d) / "incoming").mkdir()
+    (Path(d) / "incoming" / "tmdb.json").write_text('{"1": {"sinopsis": "Santi cambia, de representante."}}', encoding="utf-8")
+    def final(text):
+        row = mk("1")
+        row[4], row[5] = "T", text
+        th.write_csv(p, [row])
+        return tv.check(p, True)
+    assert final("santi cambia de representante") == 1 and final("Santi busca nuevo agente.") == 0
 print("OK traer_huecos")

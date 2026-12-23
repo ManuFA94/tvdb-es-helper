@@ -2,21 +2,28 @@
 """Trae de Tidyfin (Jellyfin) los episodios con hueco y genera el CSV que espera la skill traducir-tvdb.
 
 Entorno o .env: JELLYFIN_URL (p. ej. http://host:8096) y JELLYFIN_API_KEY. Solo stdlib.
+Con TMDB_API_KEY deja además en incoming/tmdb.json el título y la sinopsis en español que tenga TMDB.
 Formato idéntico al botón «CSV para helper» de Tidyfin (_es vacías, _orig detrás).
 """
 import argparse
 import csv
 import html as htmllib
+import importlib.util
 import json
 import os
 import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Por ruta: con `python3 -I` la carpeta del script no está en sys.path.
+_spec = importlib.util.spec_from_file_location("traducir_tvdb", ROOT / "scripts" / "traducir_tvdb.py")
+_traducir = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_traducir)
 HEADER = ["serie", "season_episode", "tvdb_id", "tvdb_url", "titulo_es", "sinopsis_es",
           "titulo_orig", "sinopsis_orig", "huecos"]
 
@@ -122,6 +129,114 @@ def verify(rows, lookup, pause=1.2, limit=0):
     return keep, done, unknown
 
 
+_GENERIC = re.compile(r"(episodio|episode|cap[ií]tulo)\s*#?\d+", re.I)
+
+
+class _KeyRejected(Exception):
+    pass
+
+
+def tmdb_get(path, key, **params):
+    """JSON de la API v3. La clave va en la URL: no imprimir nunca la URL ni el texto de las excepciones."""
+    url = "https://api.themoviedb.org/3" + path + "?" + urllib.parse.urlencode({**params, "api_key": key})
+    for attempt in (1, 2):
+        try:
+            with urllib.request.build_opener(_NoRedirect).open(url, timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code == 401:
+                raise _KeyRejected() from None
+            if e.code != 429 or attempt == 2:
+                raise
+            wait = e.headers.get("Retry-After", "")
+            time.sleep(min(int(wait), 10) if wait.isdigit() else 2)
+
+
+def pick_spanish(translations):
+    """Elige título y sinopsis por separado, es-ES antes que es-MX. {} si no hay nada aprovechable."""
+    es = {t.get("iso_3166_1"): t.get("data") or {} for t in translations if t.get("iso_639_1") == "es"}
+    found = {}
+    for country in ("ES", "MX"):
+        data = es.get(country, {})
+        title, overview = (data.get("name") or "").strip(), (data.get("overview") or "").strip()
+        if title and not _GENERIC.fullmatch(title) and "titulo" not in found:
+            found.update(titulo=title, titulo_origen="TMDB es-" + country)
+        if overview and not _traducir.looks_english(overview) and "sinopsis" not in found:
+            found.update(sinopsis=overview, sinopsis_origen="TMDB es-" + country)
+    return found
+
+
+def tmdb_spanish(tvdb_id, key, get=tmdb_get):
+    """Texto en español del episodio según TMDB; None si TMDB no conoce ese TVDB id."""
+    eps = get("/find/" + tvdb_id, key, external_source="tvdb_id").get("tv_episode_results")
+    if not eps:
+        return None
+    e = eps[0]
+    path = "/tv/%d/season/%d/episode/%d/translations" % (e["show_id"], e["season_number"], e["episode_number"])
+    return pick_spanish(get(path, key)["translations"])
+
+
+def enrich(rows, lookup, pause=0.05):
+    """Precarga titulo_es (solo es-ES y si está vacío) y devuelve (hallazgos por tvdb_id, {motivo: nº sin consultar}).
+    Nunca escribe la sinopsis en la fila ni descarta filas."""
+    found, failed, streak = {}, {}, 0
+    for i, r in enumerate(rows):
+        try:
+            data = lookup(r[2])
+        except _KeyRejected:
+            failed["clave rechazada"] = len(rows) - i
+            break
+        except Exception as e:  # solo el tipo: el mensaje puede incluir la URL con la clave
+            reason = f"HTTP {e.code}" if isinstance(e, urllib.error.HTTPError) else type(e).__name__
+            failed[reason] = failed.get(reason, 0) + 1
+            streak += 1
+            if streak == 3 and i + 1 < len(rows):
+                failed["abandonado tras 3 fallos seguidos"] = len(rows) - i - 1
+                break
+            continue
+        finally:
+            time.sleep(pause)
+        streak = 0
+        if data is None:
+            failed["no está en TMDB"] = failed.get("no está en TMDB", 0) + 1
+            continue
+        if data:
+            found[r[2]] = data
+        if data.get("titulo_origen") == "TMDB es-ES" and not r[4]:
+            r[4] = data["titulo"]
+    return found, failed
+
+
+def add_tmdb(rows, out=None):
+    """Consulta TMDB, acumula en incoming/tmdb.json y devuelve la frase para el resumen."""
+    key = os.environ.get("TMDB_API_KEY")
+    if not key:
+        return f"; {len(rows)} sin consultar en TMDB (sin TMDB_API_KEY)"
+    out = out or ROOT / "incoming" / "tmdb.json"
+    found, failed = enrich(rows, lambda i: tmdb_spanish(i, key))
+    try:
+        data = json.loads(out.read_text(encoding="utf-8"))
+        assert isinstance(data, dict)
+    except (OSError, ValueError, AssertionError):
+        data = {}
+    data.update(found)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    text = f"; TMDB: {len(found)} con texto en español"
+    if failed:
+        text += ", sin dato: " + ", ".join(f"{n} {why}" for why, n in failed.items())
+    return text
+
+
+def read_rows(path):
+    """Filas de un CSV con la cabecera de huecos.csv (el propio o el del botón de Tidyfin)."""
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        data = list(csv.reader(f))
+    if not data or data[0] != HEADER or any(len(r) != len(HEADER) for r in data[1:]):
+        raise ValueError("cabecera o columnas inesperadas")
+    return data[1:]
+
+
 def write_csv(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
@@ -149,7 +264,8 @@ def fetch(url, key, since):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(ROOT / "incoming" / "huecos.csv"))
+    ap.add_argument("--out", help="por defecto incoming/huecos.csv (con --enriquecer, el propio CSV)")
+    ap.add_argument("--enriquecer", metavar="CSV", help="añade TMDB a un CSV ya exportado, sin consultar Jellyfin")
     ap.add_argument("--since-days", type=int, default=30, help="solo altas recientes; 0 = sin límite de fecha")
     ap.add_argument("--serie", help="solo series cuyo nombre contenga este texto")
     ap.add_argument("--max", type=int, default=0, help="tope de episodios en el CSV (0 = sin tope)")
@@ -159,6 +275,24 @@ def main():
     if a.since_days < 0 or a.max < 0:
         ap.error("--since-days y --max deben ser >= 0")
     load_env()
+    if a.enriquecer:
+        try:
+            rows = read_rows(a.enriquecer)
+        except (OSError, ValueError, csv.Error) as e:
+            print(f"No se pudo leer el CSV: {type(e).__name__}.", file=sys.stderr)
+            return 1
+        extra = ""
+        if a.verificar_tvdb:
+            rows, done, unknown = verify(rows, tvdb_spanish)
+            extra = f", {done} ya traducidos en TheTVDB, {unknown} sin verificar"
+        if not rows:
+            print(f"Nada que traducir{extra}.")
+            return 0
+        extra += add_tmdb(rows)
+        out = Path(a.out or a.enriquecer)
+        write_csv(out, rows)
+        print(f"{len(rows)} episodios -> {out}{extra}.")
+        return 0
     url, key = os.environ.get("JELLYFIN_URL"), os.environ.get("JELLYFIN_API_KEY")
     if not url or not key:
         print("Faltan JELLYFIN_URL y/o JELLYFIN_API_KEY en el entorno o en .env.", file=sys.stderr)
@@ -185,8 +319,10 @@ def main():
     if not rows:
         print(f"Nada nuevo que traducir ({seen} ya conocidos, {no_id} sin TVDB id{extra}).")
         return 0
-    write_csv(Path(a.out), rows)
-    print(f"{len(rows)} episodios -> {a.out} ({seen} ya conocidos, {no_id} sin TVDB id omitidos{extra}).")
+    extra += add_tmdb(rows)
+    out = Path(a.out or ROOT / "incoming" / "huecos.csv")
+    write_csv(out, rows)
+    print(f"{len(rows)} episodios -> {out} ({seen} ya conocidos, {no_id} sin TVDB id omitidos{extra}).")
     return 0
 
 
