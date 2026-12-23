@@ -152,6 +152,13 @@ def tmdb_get(path, key, **params):
             time.sleep(min(int(wait), 10) if wait.isdigit() else 2)
 
 
+def _is_spanish(text):
+    """El inglés muy corto no lo detecta looks_english: se exige además algún rasgo de español."""
+    words = set(re.findall(r"\w+", text.lower()))
+    marked = re.search(r"[áéíóúñ¿¡]", text.lower()) or words & _traducir.ES_WORDS
+    return bool(marked) and not _traducir.looks_english(text)
+
+
 def pick_spanish(translations):
     """Elige título y sinopsis por separado, es-ES antes que es-MX. {} si no hay nada aprovechable."""
     es = {t.get("iso_3166_1"): t.get("data") or {} for t in translations if t.get("iso_639_1") == "es"}
@@ -161,7 +168,7 @@ def pick_spanish(translations):
         title, overview = (data.get("name") or "").strip(), (data.get("overview") or "").strip()
         if title and not _GENERIC.fullmatch(title) and "titulo" not in found:
             found.update(titulo=title, titulo_origen="TMDB es-" + country)
-        if overview and not _traducir.looks_english(overview) and "sinopsis" not in found:
+        if overview and _is_spanish(overview) and "sinopsis" not in found:
             found.update(sinopsis=overview, sinopsis_origen="TMDB es-" + country)
     return found
 
@@ -207,12 +214,12 @@ def enrich(rows, lookup, pause=0.05):
     return found, failed
 
 
-def add_tmdb(rows, out=None):
+def add_tmdb(rows):
     """Consulta TMDB, acumula en incoming/tmdb.json y devuelve la frase para el resumen."""
     key = os.environ.get("TMDB_API_KEY")
     if not key:
         return f"; {len(rows)} sin consultar en TMDB (sin TMDB_API_KEY)"
-    out = out or ROOT / "incoming" / "tmdb.json"
+    out = ROOT / "incoming" / "tmdb.json"
     found, failed = enrich(rows, lambda i: tmdb_spanish(i, key))
     try:
         data = json.loads(out.read_text(encoding="utf-8"))
@@ -264,14 +271,17 @@ def fetch(url, key, since):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", help="por defecto incoming/huecos.csv (con --enriquecer, el propio CSV)")
+    ap.add_argument("--out", help="por defecto incoming/huecos.csv (con --enriquecer, el propio CSV, o <nombre>_pendientes.csv si se descartan filas)")
     ap.add_argument("--enriquecer", metavar="CSV", help="añade TMDB a un CSV ya exportado, sin consultar Jellyfin")
-    ap.add_argument("--since-days", type=int, default=30, help="solo altas recientes; 0 = sin límite de fecha")
+    ap.add_argument("--since-days", type=int, help="solo altas recientes; 0 = sin límite de fecha")
     ap.add_argument("--serie", help="solo series cuyo nombre contenga este texto")
     ap.add_argument("--max", type=int, default=0, help="tope de episodios en el CSV (0 = sin tope)")
     ap.add_argument("--verificar-tvdb", action="store_true",
                     help="consulta TheTVDB (1 petición por episodio) y descarta los que ya tienen sinopsis en español")
     a = ap.parse_args()
+    if a.enriquecer and (a.serie or a.max or a.since_days is not None):
+        ap.error("--enriquecer no admite --serie, --max ni --since-days")
+    a.since_days = 30 if a.since_days is None else a.since_days
     if a.since_days < 0 or a.max < 0:
         ap.error("--since-days y --max deben ser >= 0")
     load_env()
@@ -281,7 +291,7 @@ def main():
         except (OSError, ValueError, csv.Error) as e:
             print(f"No se pudo leer el CSV: {type(e).__name__}.", file=sys.stderr)
             return 1
-        extra = ""
+        extra, total = "", len(rows)
         if a.verificar_tvdb:
             rows, done, unknown = verify(rows, tvdb_spanish)
             extra = f", {done} ya traducidos en TheTVDB, {unknown} sin verificar"
@@ -289,7 +299,9 @@ def main():
             print(f"Nada que traducir{extra}.")
             return 0
         extra += add_tmdb(rows)
-        out = Path(a.out or a.enriquecer)
+        src = Path(a.enriquecer)
+        # Si se han descartado filas, no pisar el CSV original.
+        out = Path(a.out or (src if len(rows) == total else src.with_name(src.stem + "_pendientes.csv")))
         write_csv(out, rows)
         print(f"{len(rows)} episodios -> {out}{extra}.")
         return 0

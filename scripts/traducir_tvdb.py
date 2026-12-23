@@ -13,7 +13,7 @@ FINAL = ["serie", "season_episode", "tvdb_id", "tvdb_url", "titulo_es", "sinopsi
 HEAD = FINAL + ["titulo_orig", "sinopsis_orig", "huecos"]
 MAX_OVERVIEW = 1000  # mismo límite que MAX_OVERVIEW_LEN del userscript
 EN_WORDS = {"the", "and", "with", "his", "her", "their", "after", "while", "when", "into", "from", "that", "this", "of", "to", "is", "are",
-            "a", "an", "in", "on", "for", "by", "as", "at", "who", "whose", "has", "have", "be", "it", "its", "they", "he", "she", "but", "helps"}
+            "an", "in", "on", "for", "by", "as", "at", "who", "whose", "has", "have", "be", "it", "its", "they", "he", "she", "but", "helps"}
 ES_WORDS = {"el", "la", "los", "las", "un", "una", "y", "con", "de", "del", "que", "en", "se", "su", "sus", "por", "para", "al", "lo", "es"}
 
 

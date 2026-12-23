@@ -71,6 +71,9 @@ keep, _, _ = th.verify([mk(str(n)) for n in range(10)], lk2, pause=0, limit=3)
 assert len(keep) == 3 and len(calls) == 3, (len(keep), len(calls))
 
 # TMDB (sin red)
+assert not th._traducir.looks_english("Rick y Morty viajan a otra dimensión a buscar comida.")
+for short in ("Homer gets fired.", "Mabel learns something new about herself today."):
+    assert th.pick_spanish([{"iso_639_1": "es", "iso_3166_1": "ES", "data": {"name": "", "overview": short}}]) == {}, short
 tr = lambda c, n, o: {"iso_639_1": "es", "iso_3166_1": c, "data": {"name": n, "overview": o}}
 english = "The trio follows the clue and finds that the killer is in the building"
 assert th.pick_spanish([tr("MX", "Mx", "Sinopsis mx"), tr("ES", "Es", "Sinopsis es")]) == {
