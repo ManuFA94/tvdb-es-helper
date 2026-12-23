@@ -9,15 +9,15 @@
 **Decisiones del usuario**: los CSV sacados con el botón de Tidyfin también pasan por TMDB (criterio 9); API key gratuita de TMDB en `.env` (`TMDB_API_KEY`, la añade él); el texto oficial en español se reescribe, no se copia; sin fuente en español se traduce del inglés.
 
 ### Criterios de aceptación
-1. [ ] Con `TMDB_API_KEY` definida, `traer_huecos.py` consulta TMDB por el `tvdb_id` del episodio para cada fila que sobrevive a los filtros (y a TheTVDB, con `--verificar-tvdb`), y entrega a la skill, por `tvdb_id`, el título y la sinopsis en español hallados con su origen (`TMDB es-ES` / `TMDB es-MX`). Lo descartado por tener ya sinopsis en TheTVDB no genera peticiones a TMDB.
-2. [ ] No cuenta como texto en español: un campo vacío, una sinopsis en inglés ni un título genérico (`Episodio 3`, `Episode 3`, `Capítulo 3`). `es-ES` tiene prioridad sobre `es-MX`, que solo sirve como material a reescribir en español de España.
-3. [ ] Sin `TMDB_API_KEY`, o con error de TMDB (clave rechazada, sin resultado, 429, red, respuesta no JSON), el script termina con código 0, no pierde filas y dice cuántas quedaron sin consultar y por qué. La clave no aparece en stdout, stderr ni en ningún fichero generado.
-4. [ ] `huecos.csv` conserva su cabecera exacta y el texto de la sinopsis de TMDB nunca se escribe en `sinopsis_es`. Un título `es-ES` no genérico sí se precarga en `titulo_es` si está vacío, sin pisar el de TheTVDB.
-5. [ ] `traducir_tvdb.py check --final` da error si una `sinopsis_es` es idéntica (ignorando mayúsculas y signos) a la sinopsis en español entregada por TMDB para ese episodio.
-6. [ ] La skill fija este orden por episodio: TheTVDB, TMDB, búsqueda web en la plataforma o cadena emisora, traducción de `sinopsis_orig`. La búsqueda web se hace también cuando hay `sinopsis_orig`; lo hallado se reescribe; si no hay texto en español ni en inglés, el campo queda en blanco.
-7. [ ] El resumen de la skill indica para cada fila el origen del título y de la sinopsis (TheTVDB, TMDB es-ES/es-MX, plataforma con su URL, traducción del inglés o en blanco).
-8. [ ] `python3 -I scripts/test_traer_huecos.py` pasa sin red e incluye los casos de 2, 3 y 4; `.env.example` lista `TMDB_API_KEY` y `README.md` explica cómo obtenerla e incluye la atribución exigida: "This product uses the TMDB API but is not endorsed or certified by TMDB."
-9. [ ] Un CSV con la cabecera de `huecos.csv` que no venga de `traer_huecos.py` (botón de Tidyfin) se puede enriquecer con TMDB sin consultar Jellyfin, cumpliendo 1–4; la skill lo hace antes de rellenarlo.
+1. [x] Con `TMDB_API_KEY` definida, `traer_huecos.py` consulta TMDB por el `tvdb_id` del episodio para cada fila que sobrevive a los filtros (y a TheTVDB, con `--verificar-tvdb`), y entrega a la skill, por `tvdb_id`, el título y la sinopsis en español hallados con su origen (`TMDB es-ES` / `TMDB es-MX`). Lo descartado por tener ya sinopsis en TheTVDB no genera peticiones a TMDB.
+2. [x] No cuenta como texto en español: un campo vacío, una sinopsis en inglés ni un título genérico (`Episodio 3`, `Episode 3`, `Capítulo 3`). `es-ES` tiene prioridad sobre `es-MX`, que solo sirve como material a reescribir en español de España.
+3. [x] Sin `TMDB_API_KEY`, o con error de TMDB (clave rechazada, sin resultado, 429, red, respuesta no JSON), el script termina con código 0, no pierde filas y dice cuántas quedaron sin consultar y por qué. La clave no aparece en stdout, stderr ni en ningún fichero generado.
+4. [x] `huecos.csv` conserva su cabecera exacta y el texto de la sinopsis de TMDB nunca se escribe en `sinopsis_es`. Un título `es-ES` no genérico sí se precarga en `titulo_es` si está vacío, sin pisar el de TheTVDB.
+5. [x] `traducir_tvdb.py check --final` da error si una `sinopsis_es` es idéntica (ignorando mayúsculas y signos) a la sinopsis en español entregada por TMDB para ese episodio.
+6. [x] La skill fija este orden por episodio: TheTVDB, TMDB, búsqueda web en la plataforma o cadena emisora, traducción de `sinopsis_orig`. La búsqueda web se hace también cuando hay `sinopsis_orig`; lo hallado se reescribe; si no hay texto en español ni en inglés, el campo queda en blanco.
+7. [x] El resumen de la skill indica para cada fila el origen del título y de la sinopsis (TheTVDB, TMDB es-ES/es-MX, plataforma con su URL, traducción del inglés o en blanco).
+8. [x] `python3 -I scripts/test_traer_huecos.py` pasa sin red e incluye los casos de 2, 3 y 4; `.env.example` lista `TMDB_API_KEY` y `README.md` explica cómo obtenerla e incluye la atribución exigida: "This product uses the TMDB API but is not endorsed or certified by TMDB."
+9. [x] Un CSV con la cabecera de `huecos.csv` que no venga de `traer_huecos.py` (botón de Tidyfin) se puede enriquecer con TMDB sin consultar Jellyfin, cumpliendo 1–4; la skill lo hace antes de rellenarlo.
 
 ### Preguntas abiertas
 Cada una lleva el supuesto con el que están redactados los criterios; aprobar la spec sin más lo acepta.

@@ -37,6 +37,8 @@ def looks_english(text):
         return False
     en = sum(w in EN_WORDS for w in words)
     es = sum(w in ES_WORDS for w in words)
+    if not es:  # «a» también es española: solo cuenta como inglés si no hay ninguna palabra española
+        en += words.count("a")
     return en > es and en / len(words) > 0.12
 
 

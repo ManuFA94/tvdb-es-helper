@@ -128,4 +128,24 @@ with tempfile.TemporaryDirectory() as d:
         th.write_csv(p, [row])
         return tv.check(p, True)
     assert final("santi cambia de representante") == 1 and final("Santi busca nuevo agente.") == 0
+assert th._traducir.looks_english("A wolf uses a decoy to trap Daffy Duck.")
+
+# --enriquecer: no pisa el CSV si se descartan filas y rechaza opciones de Jellyfin
+import sys
+th.load_env = lambda *a, **k: None
+th.add_tmdb = lambda rows: ""
+with tempfile.TemporaryDirectory() as d:
+    p = Path(d) / "c.csv"
+    th.write_csv(p, [mk("1"), mk("2")])
+    original = p.read_bytes()
+    th.verify = lambda rows, lookup: (rows[:1], 1, 0)
+    sys.argv = ["x", "--enriquecer", str(p), "--verificar-tvdb"]
+    assert th.main() == 0 and p.read_bytes() == original
+    assert th.read_rows(Path(d) / "c_pendientes.csv") == [mk("1")]
+    sys.argv = ["x", "--enriquecer", str(p), "--max", "1"]
+    try:
+        th.main()
+        raise SystemExit("debía rechazar --max")
+    except SystemExit as e:
+        assert e.code == 2, e
 print("OK traer_huecos")
