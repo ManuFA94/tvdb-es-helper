@@ -31,10 +31,11 @@ with tempfile.TemporaryDirectory() as d:
     back = list(csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline="")))
     assert back[0] == th.HEADER and back[1][0] == 'Serie, "A"' and back[1][7] == rows[0][7], back[1]
     root = Path(d)
-    (root / "series").mkdir(); (root / "archived").mkdir()
+    (root / "series").mkdir(); (root / "archived").mkdir(); (root / "pendiente").mkdir()
+    (root / "pendiente" / "c.csv").write_text("serie,season_episode,tvdb_id\nC,S01E01,333\n", encoding="utf-8")
     (root / "series" / "a.csv").write_text("serie,season_episode,tvdb_id\nA,S01E01,111\n", encoding="utf-8")
     (root / "archived" / "b.csv").write_text("serie,season_episode,tvdb_id\nB,S01E01,222\n", encoding="utf-8")
-    assert th.known_ids(root) == {"111", "222"}
+    assert th.known_ids(root) == {"111", "222", "333"}
 # idempotencia: lo ya escrito en series/ no vuelve a salir
 rows2, _, seen2 = th.build_rows(items, {"100", "200", "300"})
 assert rows2 == [] and seen2 == 3
