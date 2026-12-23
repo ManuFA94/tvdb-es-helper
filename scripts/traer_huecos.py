@@ -43,7 +43,7 @@ def pick(d, name):
 
 def known_ids(root=ROOT):
     ids = set()
-    for folder in ("series", "archived"):
+    for folder in ("series", "pendiente", "archived"):
         for f in (root / folder).glob("*.csv"):
             with open(f, encoding="utf-8-sig", newline="") as fh:
                 for r in csv.DictReader(fh):

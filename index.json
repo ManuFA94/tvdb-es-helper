@@ -2,37 +2,10 @@
   "updated": "2026-12-23",
   "series": [
     {
-      "slug": "crime_in_progress",
-      "title": "Crime in Progress",
-      "episodes": 1,
-      "file": "series/crime_in_progress.csv"
-    },
-    {
       "slug": "looney_tunes_titulos",
       "title": "Looney Tunes (títulos)",
       "episodes": 178,
-      "file": "series/looney_tunes_titulos.csv"
-    },
-    {
-      "slug": "mono_malo_s02e04",
-      "title": "Mono malo",
-      "tvdbId": 408436,
-      "episodes": 1,
-      "file": "series/mono_malo_s02e04.csv"
-    },
-    {
-      "slug": "solo_asesinatos_en_el_edificio_s06e05",
-      "title": "Solo asesinatos en el edificio",
-      "tvdbId": 399959,
-      "episodes": 1,
-      "file": "series/solo_asesinatos_en_el_edificio_s06e05.csv"
-    },
-    {
-      "slug": "sticks_cracks_del_golf_s02e09",
-      "title": "Sticks: Cracks del golf",
-      "tvdbId": 455562,
-      "episodes": 1,
-      "file": "series/sticks_cracks_del_golf_s02e09.csv"
+      "file": "pendiente/looney_tunes_titulos.csv"
     }
   ],
   "archived": [
@@ -2334,6 +2307,37 @@
       "episodes": 2,
       "file": "archived/tres_cuerpos_lote1.csv",
       "completed": "2026-12-20"
+    },
+    {
+      "slug": "crime_in_progress_s01e02",
+      "title": "Crime in Progress",
+      "episodes": 1,
+      "file": "archived/crime_in_progress_s01e02.csv",
+      "completed": "2026-12-23"
+    },
+    {
+      "slug": "mono_malo_s02e04",
+      "title": "Mono malo",
+      "tvdbId": 408436,
+      "episodes": 1,
+      "file": "archived/mono_malo_s02e04.csv",
+      "completed": "2026-12-23"
+    },
+    {
+      "slug": "solo_asesinatos_en_el_edificio_s06e05",
+      "title": "Solo asesinatos en el edificio",
+      "tvdbId": 399959,
+      "episodes": 1,
+      "file": "archived/solo_asesinatos_en_el_edificio_s06e05.csv",
+      "completed": "2026-12-23"
+    },
+    {
+      "slug": "sticks_cracks_del_golf_s02e09",
+      "title": "Sticks: Cracks del golf",
+      "tvdbId": 455562,
+      "episodes": 1,
+      "file": "archived/sticks_cracks_del_golf_s02e09.csv",
+      "completed": "2026-12-23"
     }
   ]
 }
