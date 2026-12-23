@@ -17,7 +17,7 @@ Asistente en Tampermonkey + catálogo de traducciones al español (`ES`) para re
 - `index.json` — listado de series pendientes (`series`) y completadas (`archived`).
 - `series/<slug>.csv` — CSV por serie pendiente con columnas `serie,season_episode,tvdb_id,titulo_es,sinopsis_es` (opcionalmente `tvdb_url` y `titulo_en`).
 - `archived/<slug>.csv` — CSVs ya procesados y subidos a TheTVDB.
-- `pendiente/<slug>.csv` — CSVs bloqueados que hay que comprobar más tarde; siguen en `series` de `index.json`.
+- `pendiente/<slug>.csv` — CSVs bloqueados que hay que comprobar más tarde; van en la clave `pendiente` de `index.json`, que el helper no muestra.
 
 ## Flujo asistido (Tidyfin → traducción → helper)
 

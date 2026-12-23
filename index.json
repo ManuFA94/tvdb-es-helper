@@ -2,12 +2,6 @@
   "updated": "2026-12-23",
   "series": [
     {
-      "slug": "looney_tunes_titulos",
-      "title": "Looney Tunes (títulos)",
-      "episodes": 178,
-      "file": "pendiente/looney_tunes_titulos.csv"
-    },
-    {
       "slug": "correcciones_titulos",
       "title": "Correcciones de títulos",
       "episodes": 17,
@@ -2344,6 +2338,14 @@
       "episodes": 1,
       "file": "archived/sticks_cracks_del_golf_s02e09.csv",
       "completed": "2026-12-23"
+    }
+  ],
+  "pendiente": [
+    {
+      "slug": "looney_tunes_titulos",
+      "title": "Looney Tunes (títulos)",
+      "episodes": 178,
+      "file": "pendiente/looney_tunes_titulos.csv"
     }
   ]
 }
