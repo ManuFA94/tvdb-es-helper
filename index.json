@@ -1,28 +1,6 @@
 {
   "updated": "2026-12-23",
-  "series": [
-    {
-      "slug": "el_gatopardo_titulos",
-      "title": "El gatopardo",
-      "tvdbId": 439776,
-      "episodes": 6,
-      "file": "series/el_gatopardo_titulos.csv"
-    },
-    {
-      "slug": "dos_familias_titulos",
-      "title": "Dos familias",
-      "tvdbId": 442552,
-      "episodes": 4,
-      "file": "series/dos_familias_titulos.csv"
-    },
-    {
-      "slug": "que_grande_es_el_cine_s2003e32",
-      "title": "¡Qué grande es el cine!",
-      "tvdbId": 344943,
-      "episodes": 1,
-      "file": "series/que_grande_es_el_cine_s2003e32.csv"
-    }
-  ],
+  "series": [],
   "archived": [
     {
       "slug": "bluey",
@@ -2380,6 +2358,30 @@
       "title": "Tokyo Vice",
       "episodes": 1,
       "file": "archived/tokyo_vice_republicar.csv",
+      "completed": "2026-12-23"
+    },
+    {
+      "slug": "el_gatopardo_titulos",
+      "title": "El gatopardo",
+      "tvdbId": 439776,
+      "episodes": 6,
+      "file": "archived/el_gatopardo_titulos.csv",
+      "completed": "2026-12-23"
+    },
+    {
+      "slug": "dos_familias_titulos",
+      "title": "Dos familias",
+      "tvdbId": 442552,
+      "episodes": 4,
+      "file": "archived/dos_familias_titulos.csv",
+      "completed": "2026-12-23"
+    },
+    {
+      "slug": "que_grande_es_el_cine_s2003e32",
+      "title": "¡Qué grande es el cine!",
+      "tvdbId": 344943,
+      "episodes": 1,
+      "file": "archived/que_grande_es_el_cine_s2003e32.csv",
       "completed": "2026-12-23"
     }
   ],
