@@ -6,6 +6,12 @@
       "title": "Looney Tunes (títulos)",
       "episodes": 178,
       "file": "pendiente/looney_tunes_titulos.csv"
+    },
+    {
+      "slug": "correcciones_titulos",
+      "title": "Correcciones de títulos",
+      "episodes": 17,
+      "file": "series/correcciones_titulos.csv"
     }
   ],
   "archived": [
