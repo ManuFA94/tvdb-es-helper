@@ -1,6 +1,152 @@
 {
   "updated": "2026-12-23",
-  "series": [],
+  "series": [
+    {
+      "slug": "anthony_bourdain_parts_unknown_republicar",
+      "title": "Anthony Bourdain: Parts Unknown",
+      "episodes": 10,
+      "file": "series/anthony_bourdain_parts_unknown_republicar.csv"
+    },
+    {
+      "slug": "futurama_republicar",
+      "title": "Futurama",
+      "episodes": 4,
+      "file": "series/futurama_republicar.csv"
+    },
+    {
+      "slug": "backrooms_republicar",
+      "title": "Backrooms",
+      "episodes": 3,
+      "file": "series/backrooms_republicar.csv"
+    },
+    {
+      "slug": "bluey_cortos_republicar",
+      "title": "Bluey: Cortos",
+      "episodes": 3,
+      "file": "series/bluey_cortos_republicar.csv"
+    },
+    {
+      "slug": "el_jefe_de_kingstown_republicar",
+      "title": "El Jefe de Kingstown",
+      "episodes": 2,
+      "file": "series/el_jefe_de_kingstown_republicar.csv"
+    },
+    {
+      "slug": "archer_republicar",
+      "title": "Archer",
+      "episodes": 2,
+      "file": "series/archer_republicar.csv"
+    },
+    {
+      "slug": "english_teacher_republicar",
+      "title": "English Teacher",
+      "episodes": 2,
+      "file": "series/english_teacher_republicar.csv"
+    },
+    {
+      "slug": "operativo_lioness_republicar",
+      "title": "Operativo: Lioness",
+      "episodes": 2,
+      "file": "series/operativo_lioness_republicar.csv"
+    },
+    {
+      "slug": "siete_mundos_un_planeta_republicar",
+      "title": "Siete mundos, un planeta",
+      "episodes": 2,
+      "file": "series/siete_mundos_un_planeta_republicar.csv"
+    },
+    {
+      "slug": "tres_cuerpos_republicar",
+      "title": "Tres cuerpos",
+      "episodes": 2,
+      "file": "series/tres_cuerpos_republicar.csv"
+    },
+    {
+      "slug": "adults_republicar",
+      "title": "Adults",
+      "episodes": 1,
+      "file": "series/adults_republicar.csv"
+    },
+    {
+      "slug": "black_monday_republicar",
+      "title": "Black Monday",
+      "episodes": 1,
+      "file": "series/black_monday_republicar.csv"
+    },
+    {
+      "slug": "brooklyn_nine_nine_republicar",
+      "title": "Brooklyn Nine-Nine",
+      "episodes": 1,
+      "file": "series/brooklyn_nine_nine_republicar.csv"
+    },
+    {
+      "slug": "circulo_cerrado_republicar",
+      "title": "Círculo cerrado",
+      "episodes": 1,
+      "file": "series/circulo_cerrado_republicar.csv"
+    },
+    {
+      "slug": "daniel_sloss_live_shows_republicar",
+      "title": "Daniel Sloss: Live Shows",
+      "episodes": 1,
+      "file": "series/daniel_sloss_live_shows_republicar.csv"
+    },
+    {
+      "slug": "ladrones_de_drogas_republicar",
+      "title": "Ladrones de drogas",
+      "episodes": 1,
+      "file": "series/ladrones_de_drogas_republicar.csv"
+    },
+    {
+      "slug": "las_buenas_madres_republicar",
+      "title": "Las buenas madres",
+      "episodes": 1,
+      "file": "series/las_buenas_madres_republicar.csv"
+    },
+    {
+      "slug": "loot_republicar",
+      "title": "Loot",
+      "episodes": 1,
+      "file": "series/loot_republicar.csv"
+    },
+    {
+      "slug": "memoria_de_un_asesino_republicar",
+      "title": "Memoria de un asesino",
+      "episodes": 1,
+      "file": "series/memoria_de_un_asesino_republicar.csv"
+    },
+    {
+      "slug": "normal_people_republicar",
+      "title": "Normal People",
+      "episodes": 1,
+      "file": "series/normal_people_republicar.csv"
+    },
+    {
+      "slug": "spider_man_la_serie_animada_republicar",
+      "title": "Spider-Man: La Serie Animada",
+      "episodes": 1,
+      "file": "series/spider_man_la_serie_animada_republicar.csv"
+    },
+    {
+      "slug": "the_office_us_republicar",
+      "title": "The Office (US)",
+      "tvdbId": 73244,
+      "episodes": 1,
+      "file": "series/the_office_us_republicar.csv"
+    },
+    {
+      "slug": "the_sorrow_and_the_pity_republicar",
+      "title": "The Sorrow and the Pity",
+      "episodes": 1,
+      "file": "series/the_sorrow_and_the_pity_republicar.csv"
+    },
+    {
+      "slug": "tokyo_vice_republicar",
+      "title": "Tokyo Vice",
+      "episodes": 1,
+      "file": "series/tokyo_vice_republicar.csv"
+    }
+  ],
   "archived": [
     {
       "slug": "bluey",
@@ -1324,7 +1470,7 @@
       "slug": "the_office_us",
       "title": "The Office (US)",
       "tvdbId": 73244,
-      "episodes": 5,
+      "episodes": 4,
       "file": "archived/the_office_us.csv",
       "completed": "2026-12-15"
     },
@@ -1980,13 +2126,6 @@
       "completed": "2026-12-20"
     },
     {
-      "slug": "anthony_bourdain_parts_unknown_lote1",
-      "title": "Anthony Bourdain: Parts Unknown",
-      "episodes": 10,
-      "file": "archived/anthony_bourdain_parts_unknown_lote1.csv",
-      "completed": "2026-12-20"
-    },
-    {
       "slug": "anthony_bourdain_sin_reservas",
       "title": "Anthony Bourdain: Sin reservas",
       "episodes": 6,
@@ -1996,28 +2135,21 @@
     {
       "slug": "adults_lote1",
       "title": "Adults",
-      "episodes": 3,
+      "episodes": 2,
       "file": "archived/adults_lote1.csv",
-      "completed": "2026-12-20"
-    },
-    {
-      "slug": "backrooms_lote1",
-      "title": "Backrooms",
-      "episodes": 3,
-      "file": "archived/backrooms_lote1.csv",
       "completed": "2026-12-20"
     },
     {
       "slug": "bluey_cortos_lote1",
       "title": "Bluey: Cortos",
-      "episodes": 4,
+      "episodes": 1,
       "file": "archived/bluey_cortos_lote1.csv",
       "completed": "2026-12-20"
     },
     {
       "slug": "english_teacher_lote1",
       "title": "English Teacher",
-      "episodes": 4,
+      "episodes": 2,
       "file": "archived/english_teacher_lote1.csv",
       "completed": "2026-12-20"
     },
@@ -2029,13 +2161,6 @@
       "completed": "2026-12-20"
     },
     {
-      "slug": "futurama_lote1",
-      "title": "Futurama",
-      "episodes": 4,
-      "file": "archived/futurama_lote1.csv",
-      "completed": "2026-12-20"
-    },
-    {
       "slug": "anatomia_de_grey_lote1",
       "title": "Anatomía de Grey",
       "episodes": 1,
@@ -2043,31 +2168,10 @@
       "completed": "2026-12-20"
     },
     {
-      "slug": "archer_lote1",
-      "title": "Archer",
-      "episodes": 2,
-      "file": "archived/archer_lote1.csv",
-      "completed": "2026-12-20"
-    },
-    {
       "slug": "banshee_lote1",
       "title": "Banshee",
       "episodes": 1,
       "file": "archived/banshee_lote1.csv",
-      "completed": "2026-12-20"
-    },
-    {
-      "slug": "black_monday_lote1",
-      "title": "Black Monday",
-      "episodes": 1,
-      "file": "archived/black_monday_lote1.csv",
-      "completed": "2026-12-20"
-    },
-    {
-      "slug": "brooklyn_nine_nine_lote1",
-      "title": "Brooklyn Nine-Nine",
-      "episodes": 1,
-      "file": "archived/brooklyn_nine_nine_lote1.csv",
       "completed": "2026-12-20"
     },
     {
@@ -2094,15 +2198,8 @@
     {
       "slug": "circulo_cerrado_lote1",
       "title": "Círculo cerrado",
-      "episodes": 2,
-      "file": "archived/circulo_cerrado_lote1.csv",
-      "completed": "2026-12-20"
-    },
-    {
-      "slug": "daniel_sloss_live_shows_lote1",
-      "title": "Daniel Sloss: Live Shows",
       "episodes": 1,
-      "file": "archived/daniel_sloss_live_shows_lote1.csv",
+      "file": "archived/circulo_cerrado_lote1.csv",
       "completed": "2026-12-20"
     },
     {
@@ -2110,13 +2207,6 @@
       "title": "El caso Gabby Petito: Un asesinato americano",
       "episodes": 1,
       "file": "archived/el_caso_gabby_petito.csv",
-      "completed": "2026-12-20"
-    },
-    {
-      "slug": "el_jefe_de_kingstown_lote1",
-      "title": "El Jefe de Kingstown",
-      "episodes": 2,
-      "file": "archived/el_jefe_de_kingstown_lote1.csv",
       "completed": "2026-12-20"
     },
     {
@@ -2141,31 +2231,10 @@
       "completed": "2026-12-20"
     },
     {
-      "slug": "ladrones_de_drogas_lote1",
-      "title": "Ladrones de drogas",
-      "episodes": 1,
-      "file": "archived/ladrones_de_drogas_lote1.csv",
-      "completed": "2026-12-20"
-    },
-    {
-      "slug": "las_buenas_madres_lote1",
-      "title": "Las buenas madres",
-      "episodes": 1,
-      "file": "archived/las_buenas_madres_lote1.csv",
-      "completed": "2026-12-20"
-    },
-    {
       "slug": "legitima_defensa_2",
       "title": "Legítima defensa",
       "episodes": 1,
       "file": "archived/legitima_defensa_2.csv",
-      "completed": "2026-12-20"
-    },
-    {
-      "slug": "loot_lote1",
-      "title": "Loot",
-      "episodes": 1,
-      "file": "archived/loot_lote1.csv",
       "completed": "2026-12-20"
     },
     {
@@ -2183,13 +2252,6 @@
       "completed": "2026-12-20"
     },
     {
-      "slug": "memoria_de_un_asesino_lote1",
-      "title": "Memoria de un asesino",
-      "episodes": 1,
-      "file": "archived/memoria_de_un_asesino_lote1.csv",
-      "completed": "2026-12-20"
-    },
-    {
       "slug": "nadie_nos_va_a_extranar",
       "title": "Nadie nos va a extrañar",
       "episodes": 1,
@@ -2201,20 +2263,6 @@
       "title": "No digas nada",
       "episodes": 2,
       "file": "archived/no_digas_nada_lote1.csv",
-      "completed": "2026-12-20"
-    },
-    {
-      "slug": "normal_people_lote1",
-      "title": "Normal People",
-      "episodes": 1,
-      "file": "archived/normal_people_lote1.csv",
-      "completed": "2026-12-20"
-    },
-    {
-      "slug": "operativo_lioness_lote1",
-      "title": "Operativo: Lioness",
-      "episodes": 2,
-      "file": "archived/operativo_lioness_lote1.csv",
       "completed": "2026-12-20"
     },
     {
@@ -2246,20 +2294,6 @@
       "completed": "2026-12-20"
     },
     {
-      "slug": "siete_mundos_un_planeta_lote1",
-      "title": "Siete mundos, un planeta",
-      "episodes": 2,
-      "file": "archived/siete_mundos_un_planeta_lote1.csv",
-      "completed": "2026-12-20"
-    },
-    {
-      "slug": "spider_man_la_serie_animada",
-      "title": "Spider-Man: La Serie Animada",
-      "episodes": 1,
-      "file": "archived/spider_man_la_serie_animada.csv",
-      "completed": "2026-12-20"
-    },
-    {
       "slug": "the_bear_lote1",
       "title": "The Bear",
       "episodes": 1,
@@ -2278,27 +2312,6 @@
       "title": "The Crowded Room",
       "episodes": 1,
       "file": "archived/the_crowded_room.csv",
-      "completed": "2026-12-20"
-    },
-    {
-      "slug": "the_sorrow_and_the_pity_lote1",
-      "title": "The Sorrow and the Pity",
-      "episodes": 1,
-      "file": "archived/the_sorrow_and_the_pity_lote1.csv",
-      "completed": "2026-12-20"
-    },
-    {
-      "slug": "tokyo_vice_lote1",
-      "title": "Tokyo Vice",
-      "episodes": 1,
-      "file": "archived/tokyo_vice_lote1.csv",
-      "completed": "2026-12-20"
-    },
-    {
-      "slug": "tres_cuerpos_lote1",
-      "title": "Tres cuerpos",
-      "episodes": 2,
-      "file": "archived/tres_cuerpos_lote1.csv",
       "completed": "2026-12-20"
     },
     {
