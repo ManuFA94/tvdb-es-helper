@@ -2391,6 +2391,21 @@
       "episodes": 1,
       "file": "archived/que_grande_es_el_cine_s2003e32.csv",
       "completed": "2026-12-23"
+    },
+    {
+      "slug": "spider_man_la_serie_animada_bloqueado",
+      "title": "Spider-Man: La Serie Animada",
+      "episodes": 1,
+      "file": "archived/spider_man_la_serie_animada_bloqueado.csv",
+      "completed": "2026-12-23"
+    },
+    {
+      "slug": "the_office_us_bloqueado",
+      "title": "The Office (US)",
+      "tvdbId": 73244,
+      "episodes": 1,
+      "file": "archived/the_office_us_bloqueado.csv",
+      "completed": "2026-12-23"
     }
   ],
   "pendiente": [
@@ -2405,19 +2420,6 @@
       "title": "Hora de aventuras (S04E09)",
       "episodes": 1,
       "file": "pendiente/hora_de_aventuras_s04e09.csv"
-    },
-    {
-      "slug": "spider_man_la_serie_animada_bloqueado",
-      "title": "Spider-Man: La Serie Animada",
-      "episodes": 1,
-      "file": "pendiente/spider_man_la_serie_animada_bloqueado.csv"
-    },
-    {
-      "slug": "the_office_us_bloqueado",
-      "title": "The Office (US)",
-      "tvdbId": 73244,
-      "episodes": 1,
-      "file": "pendiente/the_office_us_bloqueado.csv"
     }
   ]
 }
