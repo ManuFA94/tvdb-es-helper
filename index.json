@@ -4,7 +4,7 @@
     {
       "slug": "correcciones_titulos",
       "title": "Correcciones de títulos",
-      "episodes": 17,
+      "episodes": 16,
       "file": "series/correcciones_titulos.csv"
     }
   ],
@@ -2346,6 +2346,12 @@
       "title": "Looney Tunes (títulos)",
       "episodes": 178,
       "file": "pendiente/looney_tunes_titulos.csv"
+    },
+    {
+      "slug": "hora_de_aventuras_s04e09",
+      "title": "Hora de aventuras (S04E09)",
+      "episodes": 1,
+      "file": "pendiente/hora_de_aventuras_s04e09.csv"
     }
   ]
 }
