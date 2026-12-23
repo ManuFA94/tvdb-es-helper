@@ -1,6 +1,28 @@
 {
   "updated": "2026-12-23",
-  "series": [],
+  "series": [
+    {
+      "slug": "el_gatopardo_titulos",
+      "title": "El gatopardo",
+      "tvdbId": 439776,
+      "episodes": 6,
+      "file": "series/el_gatopardo_titulos.csv"
+    },
+    {
+      "slug": "dos_familias_titulos",
+      "title": "Dos familias",
+      "tvdbId": 442552,
+      "episodes": 4,
+      "file": "series/dos_familias_titulos.csv"
+    },
+    {
+      "slug": "que_grande_es_el_cine_s2003e32",
+      "title": "¡Qué grande es el cine!",
+      "tvdbId": 344943,
+      "episodes": 1,
+      "file": "series/que_grande_es_el_cine_s2003e32.csv"
+    }
+  ],
   "archived": [
     {
       "slug": "bluey",
