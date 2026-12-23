@@ -1,6 +1,14 @@
 {
   "updated": "2026-12-23",
-  "series": [],
+  "series": [
+    {
+      "slug": "apocalipsis_la_primera_guerra_mundial_verdun",
+      "title": "Apocalipsis: La Primera Guerra Mundial",
+      "tvdbId": 279519,
+      "episodes": 2,
+      "file": "series/apocalipsis_la_primera_guerra_mundial_verdun.csv"
+    }
+  ],
   "archived": [
     {
       "slug": "bluey",
