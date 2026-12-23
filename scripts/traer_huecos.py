@@ -154,6 +154,7 @@ def tmdb_get(path, key, **params):
 
 def _is_spanish(text):
     """El inglés muy corto no lo detecta looks_english: se exige además algún rasgo de español."""
+    # LIMIT: una frase corta en español sin tildes ni artículos se descarta y se pasa a la siguiente fuente.
     words = set(re.findall(r"\w+", text.lower()))
     marked = re.search(r"[áéíóúñ¿¡]", text.lower()) or words & _traducir.ES_WORDS
     return bool(marked) and not _traducir.looks_english(text)
