@@ -1,12 +1,11 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "series": [
     {
-      "slug": "apocalipsis_la_primera_guerra_mundial_verdun",
-      "title": "Apocalipsis: La Primera Guerra Mundial",
-      "tvdbId": 279519,
+      "slug": "emily_en_paris_s06",
+      "title": "Emily en París",
       "episodes": 2,
-      "file": "series/apocalipsis_la_primera_guerra_mundial_verdun.csv"
+      "file": "series/emily_en_paris_s06.csv"
     }
   ],
   "archived": [
@@ -2406,6 +2405,14 @@
       "episodes": 1,
       "file": "archived/the_office_us_bloqueado.csv",
       "completed": "2026-12-23"
+    },
+    {
+      "slug": "apocalipsis_la_primera_guerra_mundial_verdun",
+      "title": "Apocalipsis: La Primera Guerra Mundial",
+      "tvdbId": 279519,
+      "episodes": 2,
+      "file": "archived/apocalipsis_la_primera_guerra_mundial_verdun.csv",
+      "completed": "2026-12-24"
     }
   ],
   "pendiente": [
