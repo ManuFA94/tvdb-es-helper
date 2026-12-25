@@ -44,6 +44,16 @@ Comprobado en Pícaros (67697, con es-ES) y A2 (111913, sin ninguna traducción 
 - Criterio 10, más estricto: tras guardar, el userscript relee la edición es-ES y solo marca la película como hecha si TMDB devuelve el texto. Si no puede confirmarlo, lo dice y no salta.
 - Criterio 2: una sinopsis de Jellyfin vacía o recortada («...») se sustituye por la inglesa de TMDB.
 - Prueba real (2026-12-25): sin traducción es-ES, TMDB lleva a `/translate/movie/<id>` y hay que pulsar «Crear traducción». El userscript lo pulsa con la misma cuenta atrás cancelable, una vez por película (2.8.1).
+- Títulos (2.9.0): 9 de las 61 llevan título con fuente que lo da para España; el resto, en blanco. La clave de «hecha» incluye el título, así que esas 9 vuelven a quedar pendientes al recargar la lista, y el guardado se confirma con sinopsis y título. Fuentes:
+  - 130251 El león de Mongolia: https://lumiere.obs.coe.int/movie/254069/
+  - 128049 El moderno mosquetero: https://www.allmovie.com/movie/v102652
+  - 47190 El padre Sergio: https://silentera.com/PSFL/data/O/OtetsSergii1918.html
+  - 184497 El perfecto payaso: https://silentbeauties.blogspot.com/2012/09/the-perfect-clown-1925.html
+  - 174885 Tomasín con vida y sin boda: https://www.allmovie.com/movie/huns-and-hyphens-am72745
+  - 175395 Jaimito juez: https://silentera.com/PSFL/data/R/RentCollector1921.html
+  - 185579 La sexta parte del mundo: https://allmovie.com/movie/v139411
+  - 956443 El asesinato de un periodista: https://www.filmin.es/pelicula/el-asesinato-de-un-periodista
+  - 255666 Doctor Caligari…: https://www.themoviedb.org/movie/255666/titles
 - Lote 1: 61 películas. Fuera 2 con el ID retirado de TMDB (10614 y 1824935) y 1 sin ID.
 
 ### Sin verificar (se prueba con el primer guardado real)

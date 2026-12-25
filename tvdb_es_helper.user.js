@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TheTVDB - Asistente de traducciones ES (GitHub + CSV)
 // @namespace    https://github.com/ManuFA94/tvdb-es-helper
-// @version      2.8.1
+// @version      2.9.0
 // @description  Panel reutilizable para TheTVDB y películas de TMDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español, auto-guarda tras 4s (cancelable con cualquier input) y pasa automáticamente al siguiente episodio/serie.
 // @updateURL    https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
@@ -446,7 +446,9 @@
     }
   }
 
-  function doneKey(id, lang, entity) {
+  // En TMDB, si la fila trae título, la clave lo incluye: añadirlo a una película ya hecha la vuelve a dejar pendiente.
+  function doneKey({ id, title }, lang, entity) {
+    if (IS_TMDB) return title ? `${id}:${title}` : String(id);
     const l = (lang || getActiveLang() || 'spa').toLowerCase();
     const ent = entity || getActiveEntity() || 'episode';
     if (ent === 'series') return `series:${l}:${id}`;
@@ -458,10 +460,10 @@
     const ent = getActiveEntity();
     const startIdx = afterId ? queue.findIndex((x) => x.id === afterId) : -1;
     for (let i = startIdx + 1; i < queue.length; i++) {
-      if (!done.has(doneKey(queue[i].id, lang, ent))) return queue[i];
+      if (!done.has(doneKey(queue[i], lang, ent))) return queue[i];
     }
     for (let i = 0; i <= startIdx; i++) {
-      if (!done.has(doneKey(queue[i].id, lang, ent))) return queue[i];
+      if (!done.has(doneKey(queue[i], lang, ent))) return queue[i];
     }
     return null;
   }
@@ -522,7 +524,7 @@
       }
     }
 
-    const alreadyDone = entry ? done.has(doneKey(epId, getActiveLang(), getActiveEntity())) : false;
+    const alreadyDone = entry ? done.has(doneKey(entry, getActiveLang(), getActiveEntity())) : false;
     const onTranslateSubpage = /\/translate\b/i.test(location.pathname);
     if (entry && !onFormPage && !alreadyDone && !onTranslateSubpage && sessionStorage.getItem('tvdb_es_auto_open') === epId) {
       const hopKey = `tvdb_es_hopped_${epId}`;
@@ -643,7 +645,7 @@
           setActiveLang(nextLang);
           setActiveEntity(nextEntity);
 
-          const firstPending = nextQueue.find((x) => !done.has(doneKey(x.id, nextLang, nextEntity)));
+          const firstPending = nextQueue.find((x) => !done.has(doneKey(x, nextLang, nextEntity)));
           if (firstPending) {
             goNext(firstPending, { switchingSeries: true });
             return;
@@ -663,7 +665,7 @@
     function doneInQueueCount() {
       const lang = getActiveLang();
       const ent = getActiveEntity();
-      return queue.filter((x) => done.has(doneKey(x.id, lang, ent))).length;
+      return queue.filter((x) => done.has(doneKey(x, lang, ent))).length;
     }
 
     function render(statusMsg, statusColor) {
@@ -870,7 +872,7 @@
       // ── Vista Principal (episodio o serie en la cola) ─────────────────────
       const activeLang = getActiveLang();
       const activeEntity = getActiveEntity();
-      const epDoneKey = doneKey(epId, activeLang, activeEntity);
+      const epDoneKey = doneKey(entry, activeLang, activeEntity);
       const isDone = done.has(epDoneKey);
       const nextSeriesMeta = !nextItem ? nextSeriesInCatalog() : null;
       const transLink = !onFormPage && !createBtn ? findTranslationLink(epId, activeLang) : null;
@@ -969,7 +971,7 @@
             return;
           }
           if (isAutoSave() && epId) sessionStorage.setItem('tvdb_es_just_saved', epId);
-          done.add(doneKey(epId, getActiveLang(), getActiveEntity()));
+          done.add(doneKey(entry, getActiveLang(), getActiveEntity()));
           saveDone(done);
         });
       });
@@ -1052,7 +1054,7 @@
             return;
           }
           if (epId) sessionStorage.setItem('tvdb_es_just_saved', epId);
-          done.add(doneKey(epId, getActiveLang(), getActiveEntity()));
+          done.add(doneKey(entry, getActiveLang(), getActiveEntity()));
           saveDone(done);
           saveBtn.click();
         } else {
@@ -1063,11 +1065,14 @@
 
     function markTmdbSaved() {
       sessionStorage.removeItem('tvdb_es_just_saved');
-      done.add(doneKey(epId));
+      done.add(doneKey(entry));
       saveDone(done);
       render('Guardado ✓ (comprobado en TMDB).', '#3fb950');
       scheduleAutoNext();
     }
+
+    const savedInTmdb = (overview, title) =>
+      sameText(overview, entry.overview) && (!entry.title || sameText(title, entry.title));
 
     // Relee la edición es-ES y solo da la película por hecha si TMDB devuelve nuestro texto.
     // Vale tanto si el guardado recarga la página (buildUI la retoma con just_saved) como si no.
@@ -1076,13 +1081,12 @@
       if (confirming || !epId || !entry) return;
       confirming = true;
       sessionStorage.setItem('tvdb_es_just_saved', epId);
-      const { overview } = entry;
       for (let i = 0; i < 3; i++) {
         await new Promise((r) => setTimeout(r, 2500));
         try {
           const res = await fetch(tmdbEditUrl(epId), { cache: 'no-store' });
           const page = res.ok ? new DOMParser().parseFromString(await res.text(), 'text/html') : null;
-          if (sameText(page?.querySelector('#es_ES_overview')?.value, overview)) {
+          if (page && savedInTmdb(page.querySelector('#es_ES_overview')?.value, page.querySelector('#es_ES_translated_title')?.value)) {
             markTmdbSaved();
             return;
           }
@@ -1149,7 +1153,7 @@
 
     const justSaved = IS_TMDB && !!entry && sessionStorage.getItem('tvdb_es_just_saved') === epId;
     // defaultValue es lo que envió TMDB; value puede ser texto sin guardar que Firefox restaura al recargar.
-    if (IS_TMDB && entry && sameText(initialFields.overviewEl?.defaultValue, entry.overview) && (justSaved || !alreadyDone)) {
+    if (IS_TMDB && entry && savedInTmdb(initialFields.overviewEl?.defaultValue, initialFields.titleEl?.defaultValue) && (justSaved || !alreadyDone)) {
       markTmdbSaved();
     } else if (justSaved) {
       render('Comprobando el guardado en TMDB…', '#8b949e');
@@ -1163,7 +1167,7 @@
       sessionStorage.removeItem('tvdb_es_just_saved');
       setTimeout(() => {
         const res = fillForm(entry);
-        const alreadyDoneNow = done.has(doneKey(epId, getActiveLang(), getActiveEntity()));
+        const alreadyDoneNow = done.has(doneKey(entry, getActiveLang(), getActiveEntity()));
         if (res.ok && res.saveBtn && isAutoSave() && !alreadyDoneNow) {
           render(`Auto-rellenado (${res.msg}).`, '#3fb950');
           scheduleAutoSave(res.saveBtn, `Auto-rellenado (${res.msg})`);
