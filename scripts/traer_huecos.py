@@ -167,7 +167,7 @@ def pick_spanish(translations):
     found = {}
     for country in ("ES", "MX"):
         data = es.get(country, {})
-        title, overview = (data.get("name") or "").strip(), (data.get("overview") or "").strip()
+        title, overview = (data.get("name") or data.get("title") or "").strip(), (data.get("overview") or "").strip()
         if title and not _GENERIC.fullmatch(title) and "titulo" not in found:
             found.update(titulo=title, titulo_origen="TMDB es-" + country)
         if overview and _is_spanish(overview) and "sinopsis" not in found:
@@ -216,6 +216,18 @@ def enrich(rows, lookup, pause=0.05):
     return found, failed
 
 
+def save_json(path, found):
+    """Acumula `found` en el JSON de `path`."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        assert isinstance(data, dict)
+    except (OSError, ValueError, AssertionError):
+        data = {}
+    data.update(found)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def add_tmdb(rows):
     """Consulta TMDB, acumula en incoming/tmdb.json y devuelve la frase para el resumen."""
     key = os.environ.get("TMDB_API_KEY")
@@ -223,14 +235,7 @@ def add_tmdb(rows):
         return f"; {len(rows)} sin consultar en TMDB (sin TMDB_API_KEY)"
     out = ROOT / "incoming" / "tmdb.json"
     found, failed = enrich(rows, lambda i: tmdb_spanish(i, key))
-    try:
-        data = json.loads(out.read_text(encoding="utf-8"))
-        assert isinstance(data, dict)
-    except (OSError, ValueError, AssertionError):
-        data = {}
-    data.update(found)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    save_json(out, found)
     text = f"; TMDB: {len(found)} con texto en español"
     if failed:
         text += ", sin dato: " + ", ".join(f"{n} {why}" for why, n in failed.items())
@@ -246,11 +251,11 @@ def read_rows(path):
     return data[1:]
 
 
-def write_csv(path, rows):
+def write_csv(path, rows, header=HEADER):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f, quoting=csv.QUOTE_MINIMAL)
-        w.writerow(HEADER)
+        w.writerow(header)
         w.writerows(rows)
 
 
@@ -264,11 +269,122 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None  # el token no debe viajar a otro destino
 
 
-def fetch(url, key, since):
-    q = "includeOverview=true" + ("&sinceDays=%d" % since if since else "")
-    req = urllib.request.Request(url.rstrip("/") + "/Tidyfin/Salud/Episodios?" + q, headers=auth_headers(key))
+def jellyfin_get(url, key, path):
+    req = urllib.request.Request(url.rstrip("/") + path, headers=auth_headers(key))
     with urllib.request.build_opener(_NoRedirect).open(req, timeout=120) as r:
         return json.load(r)
+
+
+def fetch(url, key, since):
+    q = "includeOverview=true" + ("&sinceDays=%d" % since if since else "")
+    return jellyfin_get(url, key, "/Tidyfin/Salud/Episodios?" + q)
+
+
+_OVERVIEW_GAPS = {"SinopsisNoEspanol", "SinSinopsis"}
+
+
+def _guid(value):
+    return str(value or "").replace("-", "").lower()
+
+
+def known_movie_ids(root=ROOT):
+    """tmdb_id en cola o archivados. Aparte de known_ids: un mismo número es otra cosa en TheTVDB."""
+    ids = set()
+    for folder in ("tmdb", "tmdb/archived"):
+        for f in (root / folder).glob("*.csv"):
+            with open(f, encoding="utf-8-sig", newline="") as fh:
+                ids.update((r.get("tmdb_id") or "").strip() for r in csv.DictReader(fh))
+    return ids
+
+
+def movie_gaps(items):
+    """Películas de /Tidyfin/Salud con hueco de sinopsis."""
+    return [it for it in items if pick(it, "Type") == "Movie" and _OVERVIEW_GAPS & set(pick(it, "Gaps") or [])]
+
+
+def build_movie_rows(movies, details, known):
+    """(filas, sin_tmdb_id, ya_conocidas). `details` son los Items de Jellyfin, con ProviderIds y Overview."""
+    by_id = {_guid(pick(d, "Id")): d for d in details}
+    rows, no_id, seen = [], 0, 0
+    for it in movies:
+        d = by_id.get(_guid(pick(it, "Id")), {})
+        tmdb = str(pick(pick(d, "ProviderIds") or {}, "Tmdb") or "").strip()
+        if not re.fullmatch(r"\d+", tmdb):
+            no_id += 1
+            continue
+        if tmdb in known:
+            seen += 1
+            continue
+        known = known | {tmdb}  # dos versiones de la misma película: una sola fila
+        rows.append([pick(it, "Name") or "", str(pick(it, "Year") or ""), tmdb, "https://www.themoviedb.org/movie/" + tmdb,
+                     "", "", pick(d, "OriginalTitle") or "", pick(d, "Overview") or "", "; ".join(pick(it, "Gaps") or [])])
+    return rows, no_id, seen
+
+
+def verify_movies(rows, lookup, pause=0.05):
+    """Descarta las que TMDB ya tiene con sinopsis es-ES. Devuelve (pendientes, ya_traducidas, material, fallos).
+    Si no se puede consultar, la fila se conserva y el motivo queda en `huecos`."""
+    keep, done, material, failed = [], 0, {}, {}
+    rejected = False
+    for r in rows:
+        why = "clave rechazada" if rejected else ""
+        if not rejected:
+            try:
+                translations = lookup(r[2])
+            except _KeyRejected:
+                rejected, why = True, "clave rechazada"
+            except Exception as e:  # solo el tipo: el mensaje puede incluir la URL con la clave
+                why = f"HTTP {e.code}" if isinstance(e, urllib.error.HTTPError) else type(e).__name__
+            time.sleep(pause)
+        if why:
+            failed[why] = failed.get(why, 0) + 1
+            r[8] += "; TMDB:" + why
+            keep.append(r)
+            continue
+        found = pick_spanish(translations)
+        if found.get("sinopsis_origen") == "TMDB es-ES":
+            done += 1
+            continue
+        if found:
+            material[r[2]] = found
+        if any((t.get("iso_639_1"), t.get("iso_3166_1")) == ("es", "ES") and (t.get("data") or {}).get("overview") for t in translations):
+            r[8] += "; TMDB:es-ES en otro idioma"
+        if not r[7] or r[7].endswith(("...", "…")):  # vacía o recortada: mejor la inglesa completa de TMDB
+            r[7] = next((t["data"]["overview"] for t in translations
+                         if t.get("iso_639_1") == "en" and (t.get("data") or {}).get("overview")), r[7])
+        keep.append(r)
+    return keep, done, material, failed
+
+
+def movies_main(a, url, key):
+    data = jellyfin_get(url, key, "/Tidyfin/Salud?applyExclusions=true")
+    movies = movie_gaps(pick(data, "Items") or [])
+    details = []
+    for i in range(0, len(movies), 50):
+        ids = ",".join(_guid(pick(m, "Id")) for m in movies[i:i + 50])
+        details += pick(jellyfin_get(url, key, "/Items?fields=ProviderIds,Overview,OriginalTitle&ids=" + ids), "Items") or []
+    rows, no_id, seen = build_movie_rows(movies, details, known_movie_ids())
+    extra = f"{seen} ya en cola o archivadas, {no_id} sin ID de TMDB"
+    tmdb_key = os.environ.get("TMDB_API_KEY")
+    if not tmdb_key:
+        extra += f"; {len(rows)} sin consultar en TMDB (sin TMDB_API_KEY)"
+    else:
+        rows, done, material, failed = verify_movies(
+            rows, lambda i: tmdb_get("/movie/" + i + "/translations", tmdb_key)["translations"])
+        extra += f"; {done} ya con sinopsis es-ES en TMDB (refréscalas en Jellyfin)"
+        if failed:
+            extra += "; sin consultar: " + ", ".join(f"{n} {why}" for why, n in failed.items())
+        save_json(ROOT / "incoming" / "tmdb_peliculas.json", material)
+    if a.max and len(rows) > a.max:
+        extra += f"; recortado a {a.max} de {len(rows)}"
+        rows = rows[: a.max]
+    if not rows:
+        print(f"Ninguna película que traducir ({extra}).")
+        return 0
+    out = Path(a.out or ROOT / "incoming" / "peliculas.csv")
+    write_csv(out, rows, _traducir.MOVIE_HEAD)
+    print(f"{len(rows)} películas -> {out} ({extra}).")
+    return 0
 
 
 def main():
@@ -280,7 +396,11 @@ def main():
     ap.add_argument("--max", type=int, default=0, help="tope de episodios en el CSV (0 = sin tope)")
     ap.add_argument("--verificar-tvdb", action="store_true",
                     help="consulta TheTVDB (1 petición por episodio) y descarta los que ya tienen sinopsis en español")
+    ap.add_argument("--peliculas", action="store_true",
+                    help="películas sin sinopsis en español, para TMDB (por defecto en incoming/peliculas.csv)")
     a = ap.parse_args()
+    if a.peliculas and (a.enriquecer or a.serie or a.verificar_tvdb or a.since_days is not None):
+        ap.error("--peliculas solo admite --max y --out")
     if a.enriquecer and (a.serie or a.max or a.since_days is not None):
         ap.error("--enriquecer no admite --serie, --max ni --since-days")
     a.since_days = 30 if a.since_days is None else a.since_days
@@ -312,6 +432,8 @@ def main():
         print("Faltan JELLYFIN_URL y/o JELLYFIN_API_KEY en el entorno o en .env.", file=sys.stderr)
         return 2
     try:
+        if a.peliculas:
+            return movies_main(a, url, key)
         data = fetch(url, key, a.since_days)
     except urllib.error.HTTPError as e:
         print(f"Jellyfin respondió HTTP {e.code}.", file=sys.stderr)

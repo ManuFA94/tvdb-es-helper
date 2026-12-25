@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "series": [
     {
       "slug": "emily_en_paris_s06",
@@ -2427,6 +2427,14 @@
       "title": "Hora de aventuras (S04E09)",
       "episodes": 1,
       "file": "pendiente/hora_de_aventuras_s04e09.csv"
+    }
+  ],
+  "tmdb": [
+    {
+      "slug": "peliculas_lote1",
+      "title": "Películas (lote 1)",
+      "episodes": 61,
+      "file": "tmdb/peliculas_lote1.csv"
     }
   ]
 }
