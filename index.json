@@ -2429,12 +2429,14 @@
       "file": "pendiente/hora_de_aventuras_s04e09.csv"
     }
   ],
-  "tmdb": [
+  "tmdb": [],
+  "tmdb_archived": [
     {
       "slug": "peliculas_lote1",
       "title": "Películas (lote 1)",
       "episodes": 61,
-      "file": "tmdb/peliculas_lote1.csv"
+      "file": "tmdb/archived/peliculas_lote1.csv",
+      "completed": "2026-12-25"
     }
   ]
 }
