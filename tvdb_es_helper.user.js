@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TheTVDB - Asistente de traducciones ES (GitHub + CSV)
 // @namespace    https://github.com/ManuFA94/tvdb-es-helper
-// @version      2.8.0
+// @version      2.8.1
 // @description  Panel reutilizable para TheTVDB y películas de TMDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español, auto-guarda tras 4s (cancelable con cualquier input) y pasa automáticamente al siguiente episodio/serie.
 // @updateURL    https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
@@ -221,7 +221,7 @@
   // ── Utilidades DOM TheTVDB ────────────────────────────────────────────────
   function currentTargetId(entity) {
     const ent = entity || getActiveEntity() || 'episode';
-    if (ent === 'movie') return location.pathname.match(/^\/movie\/(\d+)/)?.[1] || null;
+    if (ent === 'movie') return location.pathname.match(/^\/(?:translate\/)?movie\/(\d+)/)?.[1] || null;
     if (ent === 'series') {
       const m = location.pathname.match(/\/series\/(\d+)/);
       if (m) return m[1];
@@ -231,6 +231,15 @@
     }
     const m = location.pathname.match(/\/episodes\/(\d+)/);
     return m ? m[1] : null;
+  }
+
+  // Sin traducción es-ES, TMDB cambia la edición por /translate/movie/<id>, con un botón para crearla.
+  // «es-ES (» es el idioma que se va a crear; en la lista de los ya traducidos sale como «(es-ES)».
+  function findTmdbCreateButton() {
+    if (!IS_TMDB || !/^\/translate\/movie\//.test(location.pathname) || !/es-ES\s*\(/.test(document.body.textContent)) return null;
+    return [...document.querySelectorAll('a, button, input[type="submit"]')].find(
+      (el) => /^\W*(crear traducci[oó]n|create translation)\W*$/i.test(el.value || el.textContent || '')
+    ) || null;
   }
 
   function isVisible(el) {
@@ -498,6 +507,7 @@
 
     const initialFields = entry ? findTranslationFields() : { titleEl: null, overviewEl: null };
     const onFormPage = !!(initialFields.titleEl || initialFields.overviewEl);
+    const createBtn = entry ? findTmdbCreateButton() : null;
     if (entry && onFormPage) {
       sessionStorage.removeItem('tvdb_es_auto_open');
     }
@@ -863,7 +873,7 @@
       const epDoneKey = doneKey(epId, activeLang, activeEntity);
       const isDone = done.has(epDoneKey);
       const nextSeriesMeta = !nextItem ? nextSeriesInCatalog() : null;
-      const transLink = !onFormPage ? findTranslationLink(epId, activeLang) : null;
+      const transLink = !onFormPage && !createBtn ? findTranslationLink(epId, activeLang) : null;
       const fichaUrl = IS_TMDB
         ? `https://www.themoviedb.org/movie/${epId}?language=es-ES`
         : activeEntity === 'series'
@@ -877,12 +887,14 @@
           <div style="color:#c9d1d9;max-height:95px;overflow:auto;font-size:12px" id="th-ov"></div>
         </div>
         <div id="th-status" style="font-size:11px;color:${statusColor || '#8b949e'};margin-bottom:8px;min-height:14px">
-          ${statusMsg || (onFormPage ? `Formulario detectado (${activeLang.toUpperCase()}).` : IS_TMDB ? 'Esta página no es la edición es-ES: pulsa «Abrir traducción».' : `Abre la traducción (${activeLang.toUpperCase()}) o pulsa el botón.`)}
+          ${statusMsg || (onFormPage ? `Formulario detectado (${activeLang.toUpperCase()}).` : createBtn ? 'TMDB pide crear antes la traducción al español.' : IS_TMDB ? 'Esta página no es la edición es-ES: pulsa «Abrir traducción».' : `Abre la traducción (${activeLang.toUpperCase()}) o pulsa el botón.`)}
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
           ${
             onFormPage
               ? `<button id="th-fill" style="${primaryStyle}">Rellenar</button>`
+              : createBtn
+                ? `<button id="th-create" style="${primaryStyle}">Crear traducción</button>`
               : transLink
                 ? `<a href="${transLink}" style="${primaryStyle};text-decoration:none">Abrir traducción ${activeLang.toUpperCase()}</a>`
                 : `<button id="th-fill" style="${primaryStyle}">Rellenar</button>`
@@ -921,6 +933,10 @@
         const res = fillForm(entry);
         statusEl.textContent = res.msg;
         statusEl.style.color = res.ok ? '#3fb950' : '#f85149';
+      });
+      box.querySelector('#th-create')?.addEventListener('click', () => {
+        cancelAutoSave();
+        createTranslation();
       });
       const btnT = box.querySelector('#th-copy-t');
       btnT.addEventListener('click', () => copyText(entry.title, btnT));
@@ -983,6 +999,14 @@
       }
     }
 
+    // Tras crearla, TMDB lleva a la edición o a la ficha; con auto_open, desde la ficha se salta a la edición.
+    function createTranslation() {
+      sessionStorage.setItem(`tvdb_es_created_${epId}`, '1');
+      sessionStorage.setItem('tvdb_es_auto_open', epId);
+      sessionStorage.removeItem(`tvdb_es_hopped_${epId}`);
+      createBtn.click();
+    }
+
     function scheduleAutoSave(saveBtn, baseMsg) {
       cancelAutoSave();
       if (!saveBtn || !isAutoSave()) return;
@@ -991,14 +1015,14 @@
       const updateStatus = () => {
         const st = box.querySelector('#th-status');
         if (st) {
-          st.textContent = `${baseMsg} · Guardando en ${remaining}s… (cualquier tecla/clic cancela)`;
+          st.textContent = `${baseMsg} · ${createBtn ? 'Creándola' : 'Guardando'} en ${remaining}s… (cualquier tecla/clic cancela)`;
           st.style.color = '#d29922';
         }
       };
 
       const onUserInput = (ev) => {
         if (!ev.isTrusted) return;
-        cancelAutoSave(`${baseMsg} · Auto-guardado cancelado (revisa y pulsa Save/Enter).`);
+        cancelAutoSave(createBtn ? 'Cancelado: pulsa «Crear traducción» para seguir.' : `${baseMsg} · Auto-guardado cancelado (revisa y pulsa Save/Enter).`);
       };
 
       const evts = ['keydown', 'mousedown', 'pointerdown', 'wheel', 'touchstart', 'input'];
@@ -1012,6 +1036,10 @@
         remaining -= 1;
         if (remaining <= 0) {
           cancelAutoSave();
+          if (createBtn) {
+            createTranslation();
+            return;
+          }
           const st = box.querySelector('#th-status');
           if (st) {
             st.textContent = 'Guardando automáticamente…';
@@ -1126,6 +1154,11 @@
     } else if (justSaved) {
       render('Comprobando el guardado en TMDB…', '#8b949e');
       confirmTmdbSave();
+    } else if (createBtn) {
+      // Una vez por película: si TMDB vuelve a enseñar esta página, no se insiste.
+      if (!alreadyDone && !sessionStorage.getItem(`tvdb_es_created_${epId}`)) {
+        scheduleAutoSave(createBtn, 'TMDB pide crear antes la traducción al español');
+      }
     } else if (entry && onFormPage && isAutoFill()) {
       sessionStorage.removeItem('tvdb_es_just_saved');
       setTimeout(() => {
