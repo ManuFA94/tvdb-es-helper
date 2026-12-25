@@ -43,6 +43,7 @@ Comprobado en Pícaros (67697, con es-ES) y A2 (111913, sin ninguna traducción 
 ### Cambios durante la ejecución
 - Criterio 10, más estricto: tras guardar, el userscript relee la edición es-ES y solo marca la película como hecha si TMDB devuelve el texto. Si no puede confirmarlo, lo dice y no salta.
 - Criterio 2: una sinopsis de Jellyfin vacía o recortada («...») se sustituye por la inglesa de TMDB.
+- Prueba real (2026-12-25): sin traducción es-ES, TMDB lleva a `/translate/movie/<id>` y hay que pulsar «Crear traducción». El userscript lo pulsa con la misma cuenta atrás cancelable, una vez por película (2.8.1).
 - Lote 1: 61 películas. Fuera 2 con el ID retirado de TMDB (10614 y 1824935) y 1 sin ID.
 
 ### Sin verificar (se prueba con el primer guardado real)
