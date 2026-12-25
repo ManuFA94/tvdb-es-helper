@@ -1,6 +1,6 @@
 ---
 name: traducir-tvdb
-description: Traduce al español los títulos y sinopsis de episodios de un CSV exportado desde el plugin Tidyfin («CSV para helper») y lo deja listo para tvdb_es_helper.user.js en series/. Úsala cuando el usuario pase un CSV con columnas titulo_es/sinopsis_es vacías y titulo_orig/sinopsis_orig.
+description: Traduce al español los títulos y sinopsis de episodios de un CSV exportado desde el plugin Tidyfin («CSV para helper») y lo deja listo para tvdb_es_helper.user.js en series/. También traduce sinopsis de películas para TMDB. Úsala cuando el usuario pase un CSV con columnas titulo_es/sinopsis_es vacías y titulo_orig/sinopsis_orig, o pida traducir películas sin sinopsis en español.
 ---
 
 # Traducir episodios para TheTVDB
@@ -26,6 +26,17 @@ Entrada: CSV con cabecera `serie,season_episode,tvdb_id,tvdb_url,titulo_es,sinop
 5. **Publica en local:** `python3 scripts/traducir_tvdb.py publish <csv> --slug <slug> --title "<Serie>" [--tvdb-id <id de la serie>]`. Quita `titulo_orig`, `sinopsis_orig` y `huecos`, escribe `series/<slug>.csv` y añade la entrada a `index.json` (`series`).
 6. **No commitees ni subas** salvo que el usuario lo pida. Resume: filas traducidas, filas en blanco y, **por cada fila, el origen del título y de la sinopsis** (TheTVDB, TMDB es-ES/es-MX, plataforma con su URL, traducción del inglés o en blanco).
 7. **Avisa por Telegram** (si hay variables, si no se omite solo): `python3 -I scripts/avisar_telegram.py "<mensaje>"` con: N episodios traducidos, M en blanco, rama actual y estado de subida. Estado: `git rev-list --count @{u}..HEAD` (>0 → «pendiente de push»; sin upstream → «rama sin subir»; commits sin hacer → «cambios sin commitear»). Es un aviso: el push y el merge solo los haces si el usuario lo confirma en esta sesión. Recuerda que falta revisar y guardar en TheTVDB con el helper.
+
+## Películas (TMDB)
+
+Mismos pasos 1 y 4-7, con estas diferencias. Las películas se guardan en TMDB (es-ES) con el mismo userscript; **nunca** se escribe en TMDB desde aquí.
+
+- **Traer:** `python3 -I scripts/traer_huecos.py --peliculas` (admite `--max N`) deja `incoming/peliculas.csv` con las películas de Salud sin sinopsis en español. Cuenta en el resumen las que omite. Las marcadas `TMDB:HTTP 404` en `huecos` ya no existen en TMDB: quítalas del CSV y díselo al usuario.
+- **`titulo_es` se deja en blanco.** TMDB solo admite el título oficial en España; se rellena únicamente si lo encuentras en una fuente oficial, y se cita la URL. Nunca se traduce.
+- **`sinopsis_es`:** traduce `sinopsis_orig` a español de España en pocas líneas, sin spoilers, enlaces, firmas ni datos técnicos o de reparto que no sean el tema de la película. Si `incoming/tmdb_peliculas.json` trae una sinopsis `es-MX`, sirve de material, pero se reescribe. Si no hay de dónde traducir, quita la fila: `check --final` no admite sinopsis vacías.
+- **Publicar:** `publish <csv> --slug <slug> --title "<nombre del lote>"`, sin `--tvdb-id`. Escribe `tmdb/<slug>.csv` y la clave `tmdb` de `index.json`.
+- **Archivar** (cuando el usuario confirme que están guardadas): mueve el CSV a `tmdb/archived/` y su entrada de `tmdb` a `tmdb_archived`, con el `file` nuevo y `completed`. No uses `archived/`: Tidyfin lo lee como episodios de TheTVDB.
+- **Refresco:** la tarea diaria de Tidyfin solo mira episodios; las películas se refrescan con el botón de Salud.
 
 ## Reglas
 

@@ -1,17 +1,25 @@
 // ==UserScript==
 // @name         TheTVDB - Asistente de traducciones ES (GitHub + CSV)
 // @namespace    https://github.com/ManuFA94/tvdb-es-helper
-// @version      2.7.0
-// @description  Panel reutilizable para TheTVDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español, auto-guarda tras 4s (cancelable con cualquier input) y pasa automáticamente al siguiente episodio/serie.
+// @version      2.8.0
+// @description  Panel reutilizable para TheTVDB y películas de TMDB: carga series desde GitHub (index.json + CSV) o pegando CSV/JSON, auto-rellena título y sinopsis en español, auto-guarda tras 4s (cancelable con cualquier input) y pasa automáticamente al siguiente episodio/serie.
 // @updateURL    https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main/tvdb_es_helper.user.js
 // @match        https://thetvdb.com/*
 // @match        https://www.thetvdb.com/*
+// @match        https://www.themoviedb.org/*
 // @grant        none
 // ==/UserScript==
 
 (function () {
   'use strict';
+
+  // En TMDB solo hay películas en es-ES. localStorage es por dominio: cola y hechos no se mezclan con TheTVDB.
+  const IS_TMDB = /(^|\.)themoviedb\.org$/.test(location.hostname);
+  const SITE = IS_TMDB ? 'TMDB' : 'TVDB';
+  const UNIT = IS_TMDB ? 'lista' : 'serie';
+  const tmdbEditUrl = (id) => `https://www.themoviedb.org/movie/${id}/edit?active_nav_item=primary_facts&language=es-ES`;
+  const sameText = (a, b) => (a || '').replace(/\s+/g, ' ').trim() === (b || '').replace(/\s+/g, ' ').trim();
 
   const DEFAULT_REPO_RAW = 'https://raw.githubusercontent.com/ManuFA94/tvdb-es-helper/main';
 
@@ -57,7 +65,7 @@
   const saveDoneSeries = (set) => localStorage.setItem(K_DONE_SERIES, JSON.stringify([...set]));
   const getActiveLang = () => localStorage.getItem(K_ACTIVE_LANG) || 'spa';
   const setActiveLang = (l) => localStorage.setItem(K_ACTIVE_LANG, (l || 'spa').toLowerCase());
-  const getActiveEntity = () => localStorage.getItem(K_ACTIVE_ENTITY) || 'episode';
+  const getActiveEntity = () => IS_TMDB ? 'movie' : localStorage.getItem(K_ACTIVE_ENTITY) || 'episode';
   const setActiveEntity = (e) => localStorage.setItem(K_ACTIVE_ENTITY, e === 'series' ? 'series' : 'episode');
   const isAutoFill = () => localStorage.getItem(K_AUTO) !== '0';
   const setAutoFill = (v) => localStorage.setItem(K_AUTO, v ? '1' : '0');
@@ -140,13 +148,15 @@
 
     const headers = rows[0].map((h) => h.trim().toLowerCase());
     const idx = (names) => headers.findIndex((h) => names.includes(h));
-    const iId = idx(['tvdb_id', 'tvdbid', 'id', 'episode_id']);
+    const iId = idx(IS_TMDB ? ['tmdb_id'] : ['tvdb_id', 'tvdbid', 'id', 'episode_id']);
+    const iMovie = IS_TMDB ? idx(['pelicula']) : -1;
+    const iYear = idx(['anio']);
     const iCode = idx(['season_episode', 'code', 'ep', 'episodio']);
     const iSeries = idx(['serie', 'series', 'show']);
     const iTitle = idx(['titulo_es', 'titulo_en', 'title_es', 'title_en', 'titulo', 'title', 'name']);
     const iOv = idx(['sinopsis_es', 'sinopsis_en', 'overview_es', 'overview_en', 'sinopsis', 'overview']);
 
-    if (iId === -1) throw new Error('Falta columna tvdb_id en el CSV');
+    if (iId === -1) throw new Error(`Falta columna ${IS_TMDB ? 'tmdb_id' : 'tvdb_id'} en el CSV`);
 
     const items = [];
     for (let r = 1; r < rows.length; r++) {
@@ -156,7 +166,10 @@
       items.push({
         id,
         series: (iSeries >= 0 ? (cols[iSeries] || '').trim() : '') || fallbackSeries || '',
-        code: iCode >= 0 ? (cols[iCode] || '').trim() : `TVDB ${id}`,
+        // El nombre viene de fuera y acaba en innerHTML: sin caracteres de marcado.
+        code: iMovie >= 0
+          ? `${cols[iMovie] || ''} (${(iYear >= 0 && cols[iYear]) || '?'})`.replace(/[<>&"]/g, ' ').trim()
+          : iCode >= 0 ? (cols[iCode] || '').trim() : `${SITE} ${id}`,
         title: iTitle >= 0 ? (cols[iTitle] || '').trim() : '',
         overview: iOv >= 0 ? (cols[iOv] || '').trim() : '',
       });
@@ -174,7 +187,7 @@
         : Object.entries(parsed).map(([id, v]) => ({ id, ...v }));
       return arr
         .map((x) => ({
-          id: String(x.tvdb_id || x.tvdbId || x.id || '').trim(),
+          id: String((IS_TMDB ? x.tmdb_id : x.tvdb_id || x.tvdbId || x.id) || '').trim(),
           series: String(x.serie || x.series || fallbackSeries || '').trim(),
           code: String(x.season_episode || x.code || '').trim(),
           title: String(x.titulo_es || x.title || x.name || '').trim(),
@@ -191,7 +204,8 @@
     const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status} al leer index.json`);
     const json = await res.json();
-    const list = Array.isArray(json.series) ? json.series : [];
+    const queues = IS_TMDB ? json.tmdb : json.series;
+    const list = Array.isArray(queues) ? queues : [];
     saveCatalog(list);
     return list;
   }
@@ -207,6 +221,7 @@
   // ── Utilidades DOM TheTVDB ────────────────────────────────────────────────
   function currentTargetId(entity) {
     const ent = entity || getActiveEntity() || 'episode';
+    if (ent === 'movie') return location.pathname.match(/^\/movie\/(\d+)/)?.[1] || null;
     if (ent === 'series') {
       const m = location.pathname.match(/\/series\/(\d+)/);
       if (m) return m[1];
@@ -232,6 +247,13 @@
   }
 
   function findTranslationFields(lang) {
+    if (IS_TMDB) {
+      // Sin es_ES_overview la página no es la edición es-ES: ni se rellena ni se guarda.
+      const usable = (el) => (el && !el.disabled && !el.readOnly && isVisible(el) ? el : null);
+      const ov = usable(document.querySelector('#primary_facts_form #es_ES_overview'));
+      const ti = ov && usable(document.querySelector('#primary_facts_form #es_ES_translated_title'));
+      return { titleEl: ti, overviewEl: ov, langSelect: null };
+    }
     const l = (lang || getActiveLang() || 'spa').toLowerCase();
     const langContainers = [
       document.querySelector(`[data-language="${l}"]`),
@@ -294,6 +316,7 @@
   }
 
   function findTranslationLink(epId, lang) {
+    if (IS_TMDB) return tmdbEditUrl(epId);
     const l = (lang || getActiveLang() || 'spa').toLowerCase();
     const langRe = new RegExp(l, 'i');
     const links = [...document.querySelectorAll('a[href]')];
@@ -315,6 +338,19 @@
     const { titleEl, overviewEl, langSelect } = findTranslationFields(lang);
     const notes = [];
 
+    if (IS_TMDB) {
+      // value puede ser texto nuestro que Firefox restaura; defaultValue es lo que hay en TMDB. Se miran los dos.
+      const foreign = [overviewEl?.value, overviewEl?.defaultValue].some((v) => v?.trim() && !sameText(v, entry.overview));
+      const stop = !entry.overview
+        ? 'la fila no trae sinopsis'
+        : !overviewEl
+          ? 'esta página no es la edición es-ES'
+          : foreign
+            ? '⚠️ TMDB ya tiene otra sinopsis en es-ES: revísala, no se toca'
+            : '';
+      if (stop) return { ok: false, saveBtn: null, msg: stop, stopped: true };
+    }
+
     if (langSelect) {
       const labelRe = lang === 'eng' ? /english|ingl[eé]s/i : /español|spanish/i;
       const opt = [...langSelect.options].find(
@@ -327,8 +363,12 @@
       }
     }
 
+    let titleClash = false;
     if (entry.title) {
-      if (titleEl) {
+      if (IS_TMDB && titleEl?.value.trim() && !sameText(titleEl.value, entry.title)) {
+        titleClash = true;
+        notes.push('⚠️ TMDB ya tiene otro título: revísalo, no se toca');
+      } else if (titleEl) {
         setNativeValue(titleEl, entry.title);
         notes.push('título OK');
       } else {
@@ -355,7 +395,7 @@
       }
     }
 
-    const ok = (!entry.title || !!titleEl) && (!entry.overview || !!overviewEl) && !overviewTooLong;
+    const ok = (!entry.title || !!titleEl) && (!entry.overview || !!overviewEl) && !overviewTooLong && !titleClash;
     let saveBtn = null;
     if (ok) {
       const form = (overviewEl || titleEl)?.closest('form');
@@ -423,6 +463,8 @@
     const slug = opts.seriesSlug !== undefined ? opts.seriesSlug : getActiveSlug();
     const onActiveSeriesPage = !!opts.onActiveSeriesPage;
 
+    if (ent === 'movie') return tmdbEditUrl(nextId);
+
     if (ent === 'series') {
       const tpl = getTpl(lang, ent);
       if (tpl) return tpl.replace('{id}', nextId);
@@ -459,7 +501,7 @@
     if (entry && onFormPage) {
       sessionStorage.removeItem('tvdb_es_auto_open');
     }
-    if (entry && onFormPage && /translat|edit/i.test(location.href) && new RegExp(getActiveLang(), 'i').test(location.href)) {
+    if (!IS_TMDB && entry && onFormPage && /translat|edit/i.test(location.href) && new RegExp(getActiveLang(), 'i').test(location.href)) {
       const tpl = location.href.replace(new RegExp(`/${epId}(?=[/?#]|$)`), '/{id}');
       saveTpl(tpl, getActiveLang(), getActiveEntity());
     } else if (entry && !onFormPage && getActiveEntity() === 'episode') {
@@ -574,13 +616,13 @@
       }
       let nextMeta = nextSeriesInCatalog();
       if (!nextMeta) {
-        render('¡Todas las series del catálogo completadas!', '#3fb950');
+        render(`¡Todas las ${UNIT}s del catálogo completadas!`, '#3fb950');
         return;
       }
       loadingNextSeries = true;
       try {
         while (nextMeta) {
-          render(`Cargando siguiente serie: ${nextMeta.title}…`, '#8b949e');
+          render(`Cargando siguiente ${UNIT}: ${nextMeta.title}…`, '#8b949e');
           const nextQueue = await fetchSeriesCSV(nextMeta);
           const nextLang = (nextMeta.lang || 'spa').toLowerCase();
           const nextEntity = nextMeta.entity === 'series' ? 'series' : 'episode';
@@ -600,9 +642,9 @@
           saveDoneSeries(doneSeries);
           nextMeta = nextSeriesInCatalog();
         }
-        render('¡Todas las series del catálogo completadas!', '#3fb950');
+        render(`¡Todas las ${UNIT}s del catálogo completadas!`, '#3fb950');
       } catch (err) {
-        render(`Error al cargar siguiente serie: ${err.message}`, '#f85149');
+        render(`Error al cargar siguiente ${UNIT}: ${err.message}`, '#f85149');
       } finally {
         loadingNextSeries = false;
       }
@@ -623,7 +665,7 @@
         box.style.width = 'auto';
         box.innerHTML = `
           <div style="display:flex;gap:8px;align-items:center">
-            <strong style="font-size:12px">TVDB ES (${doneCount}/${queue.length})</strong>
+            <strong style="font-size:12px">${SITE} ES (${doneCount}/${queue.length})</strong>
             <button id="th-expand" style="${btnStyle}">Abrir</button>
           </div>
         `;
@@ -638,7 +680,7 @@
       const header = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px">
           <strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${
-            entry ? `${entry.code} · ${entry.series || 'TVDB ' + epId}` : getActiveSeries() || 'TVDB ES Helper'
+            entry ? `${entry.code} · ${entry.series || `${SITE} ${epId}`}` : getActiveSeries() || `${SITE} ES Helper`
           }</strong>
           <div style="display:flex;align-items:center;gap:4px;flex-shrink:0">
             <span style="color:#8b949e;font-size:12px">${doneCount}/${queue.length}</span>
@@ -689,7 +731,7 @@
             <button id="th-load-series" style="${primaryStyle};flex-shrink:0" ${catalog.length ? '' : 'disabled'}>Cargar</button>
           </div>
           <div style="font-size:11px;color:${statusColor || '#8b949e'};min-height:14px">${
-            statusMsg || 'Sincroniza index.json y elige una serie para cargar su cola.'
+            statusMsg || `Sincroniza index.json y elige una ${UNIT} para cargar su cola.`
           }</div>
         `;
         bindHeader();
@@ -699,7 +741,7 @@
           render('Sincronizando index.json…', '#8b949e');
           try {
             catalog = await fetchIndex();
-            render(`Catálogo cargado: ${catalog.length} series disponibles.`, '#3fb950');
+            render(`Catálogo cargado: ${catalog.length} ${UNIT}s disponibles.`, '#3fb950');
           } catch (err) {
             render(`Error: ${err.message}`, '#f85149');
           }
@@ -718,7 +760,7 @@
             setActiveLang(meta.lang || 'spa');
             setActiveEntity(meta.entity || 'episode');
             mode = 'main';
-            const entLabel = meta.entity === 'series' ? 'fichas de serie' : 'episodios';
+            const entLabel = IS_TMDB ? 'películas' : meta.entity === 'series' ? 'fichas de serie' : 'episodios';
             render(`Cargados ${queue.length} ${entLabel} de ${meta.title} (${(meta.lang || 'spa').toUpperCase()}).`, '#3fb950');
           } catch (err) {
             render(`Error: ${err.message}`, '#f85149');
@@ -732,9 +774,9 @@
         box.innerHTML = `
           ${header}
           <div style="font-size:12px;color:#8b949e;margin-bottom:6px">
-            Pega un CSV/JSON (columnas: <code>season_episode,tvdb_id,titulo_es,sinopsis_es</code>) o abre archivo:
+            Pega un CSV/JSON (columnas: <code>${IS_TMDB ? 'pelicula,anio,tmdb_id' : 'season_episode,tvdb_id'},titulo_es,sinopsis_es</code>) o abre archivo:
           </div>
-          <textarea id="th-csv-text" rows="5" placeholder="season_episode,tvdb_id,titulo_es,sinopsis_es"
+          <textarea id="th-csv-text" rows="5" placeholder="${IS_TMDB ? 'pelicula,anio,tmdb_id' : 'season_episode,tvdb_id'},titulo_es,sinopsis_es"
             style="width:100%;box-sizing:border-box;${inputStyle};font-size:11px;font-family:monospace;margin-bottom:6px"></textarea>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
             <button id="th-load-replace" style="${primaryStyle}">Cargar</button>
@@ -753,7 +795,7 @@
           try {
             const parsed = parseInput(raw);
             if (!parsed.length) {
-              render('No se detectó ninguna fila válida con tvdb_id.', '#f85149');
+              render(`No se detectó ninguna fila válida con ${IS_TMDB ? 'tmdb_id' : 'tvdb_id'}.`, '#f85149');
               return;
             }
             if (append) {
@@ -766,7 +808,7 @@
             }
             saveQueue(queue);
             mode = 'main';
-            render(`Cargados ${parsed.length} episodios (cola total: ${queue.length}).`, '#3fb950');
+            render(`Cargados ${parsed.length} ${IS_TMDB ? 'películas' : 'episodios'} (cola total: ${queue.length}).`, '#3fb950');
           } catch (err) {
             render(`Error: ${err.message}`, '#f85149');
           }
@@ -804,8 +846,8 @@
               nextItem
                 ? `<button id="th-next" style="${primaryStyle}" title="Atajo: Alt+N">Ir al siguiente (${nextItem.code}) → [Alt+N]</button>`
                 : nextSeriesMeta
-                  ? `<button id="th-next-series" style="${primaryStyle};max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Atajo: Alt+N">Siguiente serie (${nextSeriesMeta.title}) → [Alt+N]</button>`
-                  : `<span style="color:#3fb950">¡Todas las series completadas!</span>`
+                  ? `<button id="th-next-series" style="${primaryStyle};max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Atajo: Alt+N">Siguiente ${UNIT} (${nextSeriesMeta.title}) → [Alt+N]</button>`
+                  : `<span style="color:#3fb950">¡Todas las ${UNIT}s completadas!</span>`
             }
           </div>
         `;
@@ -822,7 +864,9 @@
       const isDone = done.has(epDoneKey);
       const nextSeriesMeta = !nextItem ? nextSeriesInCatalog() : null;
       const transLink = !onFormPage ? findTranslationLink(epId, activeLang) : null;
-      const fichaUrl = activeEntity === 'series'
+      const fichaUrl = IS_TMDB
+        ? `https://www.themoviedb.org/movie/${epId}?language=es-ES`
+        : activeEntity === 'series'
         ? `https://thetvdb.com/dereferrer/series/${epId}`
         : `https://thetvdb.com/dereferrer/episode/${epId}`;
 
@@ -833,7 +877,7 @@
           <div style="color:#c9d1d9;max-height:95px;overflow:auto;font-size:12px" id="th-ov"></div>
         </div>
         <div id="th-status" style="font-size:11px;color:${statusColor || '#8b949e'};margin-bottom:8px;min-height:14px">
-          ${statusMsg || (onFormPage ? `Formulario detectado (${activeLang.toUpperCase()}).` : `Abre la traducción (${activeLang.toUpperCase()}) o pulsa el botón.`)}
+          ${statusMsg || (onFormPage ? `Formulario detectado (${activeLang.toUpperCase()}).` : IS_TMDB ? 'Esta página no es la edición es-ES: pulsa «Abrir traducción».' : `Abre la traducción (${activeLang.toUpperCase()}) o pulsa el botón.`)}
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
           ${
@@ -852,7 +896,7 @@
             nextItem
               ? `<button id="th-next" style="${btnStyle}" title="Atajo: Alt+N">Siguiente (${nextItem.code}) → [Alt+N]</button>`
               : nextSeriesMeta
-                ? `<button id="th-next-series" style="${primaryStyle};max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${nextSeriesMeta.title} — Atajo: Alt+N">Sig. serie (${nextSeriesMeta.title}) → [Alt+N]</button>`
+                ? `<button id="th-next-series" style="${primaryStyle};max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${nextSeriesMeta.title} — Atajo: Alt+N">Sig. ${UNIT} (${nextSeriesMeta.title}) → [Alt+N]</button>`
                 : `<span style="color:#3fb950;font-size:12px">¡Todo completado!</span>`
           }
           <a href="${fichaUrl}" style="color:#8b949e;font-size:11px;margin-left:auto">Ficha</a>
@@ -899,11 +943,15 @@
       });
 
       document.querySelectorAll('form').forEach((form) => {
-        if (form.dataset.thHooked) return;
+        if (form.dataset.thHooked || (IS_TMDB && form.getAttribute('id') !== 'primary_facts_form')) return;
         form.dataset.thHooked = '1';
         form.addEventListener('submit', () => {
           cancelAutoSave();
           sessionStorage.removeItem('tvdb_es_auto_open');
+          if (IS_TMDB) {
+            confirmTmdbSave();
+            return;
+          }
           if (isAutoSave() && epId) sessionStorage.setItem('tvdb_es_just_saved', epId);
           done.add(doneKey(epId, getActiveLang(), getActiveEntity()));
           saveDone(done);
@@ -970,6 +1018,11 @@
             st.style.color = '#3fb950';
           }
           sessionStorage.removeItem('tvdb_es_auto_open');
+          if (IS_TMDB) {
+            saveBtn.click();
+            confirmTmdbSave();
+            return;
+          }
           if (epId) sessionStorage.setItem('tvdb_es_just_saved', epId);
           done.add(doneKey(epId, getActiveLang(), getActiveEntity()));
           saveDone(done);
@@ -980,16 +1033,50 @@
       }, 1000);
     }
 
+    function markTmdbSaved() {
+      sessionStorage.removeItem('tvdb_es_just_saved');
+      done.add(doneKey(epId));
+      saveDone(done);
+      render('Guardado ✓ (comprobado en TMDB).', '#3fb950');
+      scheduleAutoNext();
+    }
+
+    // Relee la edición es-ES y solo da la película por hecha si TMDB devuelve nuestro texto.
+    // Vale tanto si el guardado recarga la página (buildUI la retoma con just_saved) como si no.
+    let confirming = false;
+    async function confirmTmdbSave() {
+      if (confirming || !epId || !entry) return;
+      confirming = true;
+      sessionStorage.setItem('tvdb_es_just_saved', epId);
+      const { overview } = entry;
+      for (let i = 0; i < 3; i++) {
+        await new Promise((r) => setTimeout(r, 2500));
+        try {
+          const res = await fetch(tmdbEditUrl(epId), { cache: 'no-store' });
+          const page = res.ok ? new DOMParser().parseFromString(await res.text(), 'text/html') : null;
+          if (sameText(page?.querySelector('#es_ES_overview')?.value, overview)) {
+            markTmdbSaved();
+            return;
+          }
+        } catch {
+          // sin red o página a medio recargar: se reintenta
+        }
+      }
+      confirming = false;
+      sessionStorage.removeItem('tvdb_es_just_saved');
+      render('No he podido confirmar que TMDB lo haya guardado. Compruébalo y pulsa «Marcar hecho».', '#f85149');
+    }
+
     function scheduleAutoNext() {
       cancelAutoSave();
       if (!isAutoSave()) return;
       const nextItem = nextPending(queue, done, epId);
       const nextSeriesMeta = !nextItem ? nextSeriesInCatalog() : null;
       if (!nextItem && !nextSeriesMeta) {
-        render('¡Todas las series completadas!', '#3fb950');
+        render(`¡Todas las ${UNIT}s completadas!`, '#3fb950');
         return;
       }
-      const label = nextItem ? nextItem.code : `serie ${nextSeriesMeta.title}`;
+      const label = nextItem ? nextItem.code : `${UNIT} ${nextSeriesMeta.title}`;
       let remaining = 1;
 
       const onUserInput = (ev) => {
@@ -1032,7 +1119,14 @@
       }
     });
 
-    if (entry && onFormPage && isAutoFill()) {
+    const justSaved = IS_TMDB && !!entry && sessionStorage.getItem('tvdb_es_just_saved') === epId;
+    // defaultValue es lo que envió TMDB; value puede ser texto sin guardar que Firefox restaura al recargar.
+    if (IS_TMDB && entry && sameText(initialFields.overviewEl?.defaultValue, entry.overview) && (justSaved || !alreadyDone)) {
+      markTmdbSaved();
+    } else if (justSaved) {
+      render('Comprobando el guardado en TMDB…', '#8b949e');
+      confirmTmdbSave();
+    } else if (entry && onFormPage && isAutoFill()) {
       sessionStorage.removeItem('tvdb_es_just_saved');
       setTimeout(() => {
         const res = fillForm(entry);
@@ -1041,7 +1135,7 @@
           render(`Auto-rellenado (${res.msg}).`, '#3fb950');
           scheduleAutoSave(res.saveBtn, `Auto-rellenado (${res.msg})`);
         } else {
-          render(`Auto-rellenado (${res.msg}). Revisa y pulsa Guardar.`, res.ok ? '#3fb950' : '#f85149');
+          render(res.stopped ? res.msg : `Auto-rellenado (${res.msg}). Revisa y pulsa Guardar.`, res.ok ? '#3fb950' : '#f85149');
         }
       }, 250);
     } else if (entry && !onFormPage && isAutoSave() && sessionStorage.getItem('tvdb_es_just_saved') === epId) {

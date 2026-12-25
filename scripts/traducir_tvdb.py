@@ -11,6 +11,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FINAL = ["serie", "season_episode", "tvdb_id", "tvdb_url", "titulo_es", "sinopsis_es"]
 HEAD = FINAL + ["titulo_orig", "sinopsis_orig", "huecos"]
+# Películas (TMDB): se reconocen por la cabecera.
+MOVIE_FINAL = ["pelicula", "anio", "tmdb_id", "tmdb_url", "titulo_es", "sinopsis_es"]
+MOVIE_HEAD = MOVIE_FINAL + HEAD[len(FINAL):]
 MAX_OVERVIEW = 1000  # mismo límite que MAX_OVERVIEW_LEN del userscript
 EN_WORDS = {"the", "and", "with", "his", "her", "their", "after", "while", "when", "into", "from", "that", "this", "of", "to", "is", "are",
             "an", "in", "on", "for", "by", "as", "at", "who", "whose", "has", "have", "be", "it", "its", "they", "he", "she", "but", "helps"}
@@ -42,9 +45,9 @@ def looks_english(text):
     return en > es and en / len(words) > 0.12
 
 
-def tmdb_overviews():
-    """{tvdb_id: sinopsis en español que entregó TMDB}, escrito por traer_huecos.py."""
-    path = ROOT / "incoming" / "tmdb.json"
+def tmdb_overviews(name="tmdb.json"):
+    """{id: sinopsis en español que entregó TMDB}, escrito por traer_huecos.py."""
+    path = ROOT / "incoming" / name
     if not path.is_file():
         return {}
     try:
@@ -58,22 +61,28 @@ def tmdb_overviews():
 def check(path, final):
     fields, rows = read(path)
     errors, warns = [], []
-    tmdb = tmdb_overviews() if final else {}
+    movies = "tmdb_id" in fields
+    base, head, id_col = (MOVIE_FINAL, MOVIE_HEAD, "tmdb_id") if movies else (FINAL, HEAD, "tvdb_id")
+    tmdb = tmdb_overviews("tmdb_peliculas.json" if movies else "tmdb.json") if final else {}
     # El helper usa la primera columna titulo_*/sinopsis_*: las _es deben ir antes que cualquier otra.
-    if fields[: len(FINAL)] != FINAL:
+    if fields[: len(base)] != base:
         errors.append(f"cabecera inesperada: {fields}")
-    elif not final and fields != HEAD:
-        errors.append(f"cabecera esperada: {HEAD}")
+    elif not final and fields != head:
+        errors.append(f"cabecera esperada: {head}")
     for i, r in enumerate(rows, start=2):
-        who = f"fila {i} ({r.get('serie')} {r.get('season_episode')})"
-        if not re.fullmatch(r"\d+", (r.get("tvdb_id") or "").strip()):
-            errors.append(f"{who}: tvdb_id no numérico")
+        who = f"fila {i} ({r.get(base[0])} {r.get(base[1])})"
+        if not re.fullmatch(r"\d+", (r.get(id_col) or "").strip()):
+            errors.append(f"{who}: {id_col} no numérico")
         title = (r.get("titulo_es") or "").strip()
         overview = (r.get("sinopsis_es") or "").strip()
-        if final and not title:
+        if movies and final and title:
+            warns.append(f"{who}: lleva titulo_es (TMDB solo admite el título oficial en España: confirma la fuente)")
+        if not movies and final and not title:
             warns.append(f"{who}: titulo_es vacío")
         if final and not overview:
-            warns.append(f"{who}: sinopsis_es vacía")
+            (errors if movies else warns).append(f"{who}: sinopsis_es vacía")
+        if movies and re.search(r"https?://|www\.", overview, re.I):
+            errors.append(f"{who}: la sinopsis lleva un enlace (TMDB no los admite)")
         if u16len(overview) > MAX_OVERVIEW:
             errors.append(f"{who}: sinopsis de {u16len(overview)} caracteres (máx. {MAX_OVERVIEW})")
         for col in ("titulo_es", "sinopsis_es"):
@@ -81,17 +90,17 @@ def check(path, final):
                 errors.append(f"{who}: {col} empieza por comilla de defensa CSV (quítala)")
         orig_s, orig_t = (r.get("sinopsis_orig") or "").strip(), (r.get("titulo_orig") or "").strip()
         if overview and orig_s and norm(overview) == norm(orig_s):
-            if looks_english(overview):
+            if movies or looks_english(overview):
                 errors.append(f"{who}: sinopsis_es es idéntica a sinopsis_orig (sin traducir)")
             else:
                 warns.append(f"{who}: sinopsis_es coincide con sinopsis_orig (ya estaba en español; confirma)")
         if final and title and orig_t and norm(title) == norm(orig_t):
             warns.append(f"{who}: titulo_es igual a titulo_orig (confirma que es nombre propio o ya español)")
-        source = tmdb.get((r.get("tvdb_id") or "").strip())
+        source = tmdb.get((r.get(id_col) or "").strip())
         if overview and source and norm(overview) == norm(source):
             errors.append(f"{who}: sinopsis_es es copia de la de TMDB (reescríbela)")
         if overview and looks_english(overview):
-            warns.append(f"{who}: la sinopsis parece estar en inglés")
+            (errors if movies and final else warns).append(f"{who}: la sinopsis parece estar en inglés")
         if not final and not (r.get("sinopsis_orig") or "").strip():
             warns.append(f"{who}: sin sinopsis original, hay que buscarla en español")
     print(f"{len(rows)} filas, {len(errors)} errores, {len(warns)} avisos")
@@ -108,33 +117,38 @@ def publish(path, slug, title, tvdb_id, overwrite=False):
         return 1
     if check(path, True):
         return 1
-    _, rows = read(path)
-    ids = [r["tvdb_id"].strip() for r in rows]
+    fields, rows = read(path)
+    movies = "tmdb_id" in fields
+    if movies and tvdb_id:
+        print("ERROR --tvdb-id no se usa con películas")
+        return 1
+    base, id_col, folder = (MOVIE_FINAL, "tmdb_id", "tmdb") if movies else (FINAL, "tvdb_id", "series")
+    ids = [r[id_col].strip() for r in rows]
     dup = sorted({i for i in ids if ids.count(i) > 1})
     if dup:
-        print("ERROR tvdb_id duplicados:", ", ".join(dup))
+        print(f"ERROR {id_col} duplicados:", ", ".join(dup))
         return 1
     if not any((r["titulo_es"].strip() or r["sinopsis_es"].strip()) for r in rows):
         print("ERROR: ninguna fila tiene traducción; no se publica una cola vacía")
         return 1
     idx_path = ROOT / "index.json"
     idx = json.loads(idx_path.read_text(encoding="utf-8"))  # antes de escribir nada
-    out = ROOT / "series" / f"{slug}.csv"
+    out = ROOT / folder / f"{slug}.csv"
     if out.exists() and not overwrite:
         print(f"ERROR {out.relative_to(ROOT)} ya existe; usa --overwrite para sustituirlo")
         return 1
     out.parent.mkdir(exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
-        w.writerow(FINAL)
+        w.writerow(base)
         for r in rows:
-            w.writerow([re.sub(r"^'(?=[=+\-@])", "", r[c]) if c == "serie" else r[c] for c in FINAL])
-    idx["series"] = [s for s in idx.get("series", []) if s.get("slug") != slug]
+            w.writerow([re.sub(r"^'(?=[=+\-@])", "", r[c]) if c == base[0] else r[c] for c in base])
+    idx[folder] = [s for s in idx.get(folder, []) if s.get("slug") != slug]
     entry = {"slug": slug, "title": title}
     if tvdb_id:
         entry["tvdbId"] = int(tvdb_id)
-    entry.update({"episodes": len(rows), "file": f"series/{slug}.csv"})
-    idx["series"].append(entry)
+    entry.update({"episodes": len(rows), "file": f"{folder}/{slug}.csv"})
+    idx[folder].append(entry)
     idx["updated"] = date.today().isoformat()
     idx_path.write_text(json.dumps(idx, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Escrito {out.relative_to(ROOT)} ({len(rows)} filas) y actualizado index.json")
